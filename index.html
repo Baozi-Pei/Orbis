@@ -105,22 +105,25 @@
     </div>
     <section class="container field-study reveal" id="comparison" aria-labelledby="comparison-title">
       <div class="study-heading">
-        <p class="eyebrow" data-i18n="studyLabel">INTERNAL STUDY / MARS CTX</p>
-        <h3 id="comparison-title" data-i18n="studyTitle">How much of each landform did the model capture?</h3>
-        <p data-i18n="studyMeaning">Pixel recall measures the share of mapped foreground pixels recovered by a model. This matters when you want to keep more of a landform in the mask for review.</p>
+        <p class="eyebrow" data-i18n="studyLabel">INTERNAL BENCHMARK / MARS OPTICAL IMAGERY</p>
+        <h3 id="comparison-title" data-i18n="studyTitle">ECHO ranks first among eight models</h3>
+        <p class="study-score">74.60%</p>
+        <p data-i18n="studyMeaning">Mean Dice across seven landform segmentation tasks. ECHO led on five, including mesas, slope streaks and polygons.</p>
+        <a class="study-link" data-manual-link data-manual-anchor="chapter-04" href="manual/en.html#chapter-04" data-i18n="studyRead">How we measured Dice</a>
       </div>
-      <div class="study-result">
-        <p class="study-metric" data-i18n="studyMetric">Mean pixel recall · 4× DEM coverage</p>
-        <div class="study-line"><strong data-i18n="studyRank">1st of 2</strong><span data-i18n="studyPair">ECHO vs. SegFormer-B5<br>with matched terrain inputs</span></div>
-        <p data-i18n="studyLead">ECHO had higher mean recall on two of three tasks — fan-shaped deposits and lobate debris aprons. Each task carries equal weight in the overall recall average.</p>
-        <p class="study-note" data-i18n="studyLimit">This ranking covers recall in one internal experiment. It does not rank overall accuracy, Dice or precision.</p>
-        <details>
-          <summary data-i18n="studyHow">How we tested</summary>
-          <p data-i18n="studyProtocol">Both models used CTX imagery and measured elevation over four times the optical window’s side length. The comparison used a terrain-adapted SegFormer-B5 with the original MLP decoder. The third task was gullied hillslopes. Test windows contained known mapped features, so the study evaluates delineation around known landforms.</p>
-          <p data-i18n="studyMethod">We held out geographic regions and ran two seeds per task, with 3,000 updates and an effective batch size of four. We chose each threshold by validation Dice, then averaged test recall over seeds and tasks. This is a retrospective comparison. The current desktop release has not been benchmarked separately.</p>
-          <a class="study-link" data-manual-link data-manual-anchor="chapter-04" href="manual/en.html#chapter-04" data-i18n="studyRead">See test conditions and sources in the manual</a>
-        </details>
-      </div>
+      <table class="optical-ranking" aria-labelledby="comparison-title">
+        <thead><tr><th scope="col" data-i18n="studyRank">Rank</th><th scope="col" data-i18n="studyModel">Model</th><th scope="col" data-i18n="studyDice">Mean Dice</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><th scope="row">ECHO</th><td><span class="score-track" aria-hidden="true" style="--score:74.60%"></span>74.60%</td></tr>
+          <tr><td>2</td><th scope="row">SegFormer-B5</th><td><span class="score-track" aria-hidden="true" style="--score:72.68%"></span>72.68%</td></tr>
+          <tr><td>3</td><th scope="row">U-Net (R50)</th><td><span class="score-track" aria-hidden="true" style="--score:69.06%"></span>69.06%</td></tr>
+          <tr><td>4</td><th scope="row">U-Net++ (R50)</th><td><span class="score-track" aria-hidden="true" style="--score:68.97%"></span>68.97%</td></tr>
+          <tr><td>5</td><th scope="row">HRNet-W48 + OCR</th><td><span class="score-track" aria-hidden="true" style="--score:68.31%"></span>68.31%</td></tr>
+          <tr><td>6</td><th scope="row">DeepLabV3+ (R101)</th><td><span class="score-track" aria-hidden="true" style="--score:67.64%"></span>67.64%</td></tr>
+          <tr><td>7</td><th scope="row">MOMO (ViT-S/16)</th><td><span class="score-track" aria-hidden="true" style="--score:66.16%"></span>66.16%</td></tr>
+          <tr><td>8</td><th scope="row">DINOv3 (ViT-S/16)</th><td><span class="score-track" aria-hidden="true" style="--score:64.14%"></span>64.14%</td></tr>
+        </tbody>
+      </table>
     </section>
   </section>
 

@@ -23,11 +23,15 @@ a{color:var(--accent);text-underline-offset:4px}a:focus-visible,button:focus-vis
 
 .reader-main .train-controls img,.reader-main .probe-controls img{display:block;height:auto;max-height:none;object-fit:contain;border:1px solid var(--rule);border-radius:8px;background:white}
 .reader-main .probe-controls img{max-width:640px;margin-inline:auto}
-.reader-main .study-sources{font-size:.92em;line-height:1.65}
-.study-sources a{text-decoration:underline;text-underline-offset:3px}
+.reader-main .optical-ranking{font-variant-numeric:tabular-nums;break-inside:avoid}
+.reader-main .optical-ranking tr>:last-child{text-align:right;white-space:nowrap}
+.reader-main .optical-ranking tr>:first-child{width:16%}
+.reader-main .optical-ranking tbody th{font-weight:inherit;background:transparent}
+.reader-main .optical-ranking tbody tr:first-child{background:#eb63361a;font-weight:700}
 @media print{
  .reader-main .train-controls img{width:100%;height:auto;max-height:none}
- .reader-main .probe-controls img{width:73%;height:auto;max-height:none}
- .reader-main .study-sources{font-size:9pt}
+ .reader-main .probe-controls img{width:65%;height:auto;max-height:none}
+ .reader-main .optical-ranking{margin:7px 0;font-size:9pt}
+ .reader-main .optical-ranking :is(th,td){padding:3px 8px}
  .reader-main section:has(#chapter-04){font-size:10pt;line-height:1.35}
 }

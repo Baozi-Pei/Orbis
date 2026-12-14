@@ -91,18 +91,13 @@ Object.assign(zh, {
  screenshotNote:'录制界面示例。当前架构请参见 ECHO 说明；实际效果取决于任务、数据与分辨率。'
 });
 Object.assign(zh, {
- studyLabel:'内部对照实验 / 火星 CTX 影像',
- studyTitle:'已标注的地貌，模型能找回多少？',
- studyMeaning:'像素召回率衡量已标注的目标像素中，有多少被模型找到了。需要尽量保留地貌范围、再人工核查边界时，可以重点看这个指标。',
- studyMetric:'两款模型平均像素召回率 · 4 倍边长地形窗口',
- studyRank:'第 1 名',
- studyPair:'ECHO 对比 SegFormer-B5<br>两者使用相同的地形输入',
- studyLead:'三项任务中，ECHO 在扇形沉积地貌和舌状岩屑坡两项上的平均召回率更高。计算总平均时，三项任务权重相同。',
- studyLimit:'排名仅适用于这组内部实验的像素召回率，不能推断综合精度、Dice 或精确率排名。',
- studyHow:'查看测试方法',
- studyProtocol:'两款模型都使用 CTX 影像和实测高程，地形窗口边长为光学窗口的 4 倍。对照模型使用保留原始 MLP 解码器、接入地形输入的 SegFormer-B5。第三项任务为沟蚀坡面。测试窗口含有已知地貌，评估的是这些地貌附近的范围勾绘效果。',
- studyMethod:'按地理区域划分数据。每项任务使用两个随机种子，每次训练 3,000 步，有效批量为 4。根据验证集 Dice 选择各自阈值，在测试集上先对种子、再对任务等权平均。这是已有实验的回顾性对照，未单独测试本次桌面版本。',
- studyRead:'在手册中查看测试条件与数据来源'
+ studyLabel:'内部基准测试 / 火星纯光学影像',
+ studyTitle:'<span>ECHO 在八款模型中</span><span>排名第一</span>',
+ studyMeaning:'七项地貌分割任务的平均 Dice。ECHO 在台地、坡纹、多边形地貌等五项任务中得分最高。',
+ studyRead:'查看评分方法',
+ studyRank:'排名',
+ studyModel:'模型',
+ studyDice:'平均 Dice'
 });
 const byId = id => document.getElementById(id);
 const text = key => (language === 'zh' ? zh[key] : english[key]) || english[key] || key;
