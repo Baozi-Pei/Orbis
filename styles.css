@@ -200,3 +200,44 @@ html[lang=zh-CN] h1{font-size:clamp(60px,7vw,106px);line-height:1.15;letter-spac
  .hero-cta{margin-top:18px}
  .hero-monogram{top:100px;font-size:24vw}
 }
+
+/* Download controls use one optical center and a legible tray icon. */
+a[data-installer-link]:is(.nav-download,.button-primary){
+  justify-content:center;align-items:center;gap:10px;line-height:1.2;
+  font-weight:700;letter-spacing:.01em;white-space:nowrap;border-radius:999px;
+  transition:background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+a.nav-download[data-installer-link]{
+  background:var(--white);color:var(--black);height:36px;padding:0 16px;gap:8px;font-size:13px;
+}
+a.nav-download[data-installer-link]:hover{background:#fff;box-shadow:0 0 0 4px #ffffff1f}
+.hero-cta a.button-primary[data-installer-link]{
+  min-height:46px;height:clamp(46px,2.7vw,58px);padding-inline:clamp(20px,1.4vw,30px);font-size:clamp(14px,.83vw,18px);
+}
+.download-panel .download-main[data-installer-link]{width:100%;min-height:48px;height:auto;padding:15px 20px;font-size:14px;white-space:normal;text-align:center}
+.download-glyph{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+a[data-installer-link]:hover .download-glyph{transform:translateY(2px)}
+a[data-installer-link]:focus-visible,.field-study summary:focus-visible,.study-link:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+a[data-installer-link]:focus-visible{outline-color:var(--white)}
+a[data-installer-link][aria-disabled=true]{opacity:.55;cursor:default;pointer-events:none}
+.field-study{margin-top:clamp(56px,6vw,110px);border-top:1px solid #1c1c2033;padding-top:clamp(40px,4vw,74px);display:grid;grid-template-columns:1fr .9fr;gap:clamp(50px,6vw,100px);text-wrap:pretty}
+.field-study .eyebrow{color:var(--muted);margin-bottom:22px}
+.study-heading h3{font:600 clamp(30px,3vw,52px)/1.1 var(--font-display);letter-spacing:-.04em;text-wrap:balance;max-width:17em}
+html[lang=zh-CN] .study-heading h3{line-height:1.32;letter-spacing:-.02em}
+.study-heading p:last-child,.study-result p{font-size:15px;line-height:1.8}
+.study-heading p:last-child{margin-top:20px;max-width:50ch}
+.study-result .study-metric{font-weight:700;font-size:14px}
+.study-line{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;padding:18px 0 22px;border-bottom:1px solid #1c1c2026;margin-bottom:18px}
+.study-line strong{font:600 clamp(33px,3.2vw,56px)/1.1 var(--font-display);letter-spacing:-.04em}
+.study-line span,.study-result .study-note,.study-result details p{font-size:13px;line-height:1.7;color:#56565e}
+.study-result .study-note{margin-top:10px}
+.study-result summary,.study-link{font-weight:700;font-size:14px;cursor:pointer}
+.study-result summary{padding:16px 0;list-style:none;display:flex;gap:12px;align-items:center}
+.study-result summary::-webkit-details-marker{display:none}
+.study-result summary:after{content:'+';font-size:21px;line-height:1}
+.study-result details[open] summary:after{content:'−'}
+.study-result details p{margin-bottom:14px}
+.study-link{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.field-study{grid-template-columns:1fr;gap:28px}.study-heading p:last-child{max-width:none}}
+@media(max-width:520px){.download-panel .download-main[data-installer-link]{font-size:12px;padding-inline:12px}.hero-cta a.button-primary[data-installer-link]{padding-inline:18px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){a[data-installer-link],.download-glyph{transition:none!important;transform:none!important}}

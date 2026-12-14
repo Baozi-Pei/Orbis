@@ -3,13 +3,13 @@ import { discoverRelease } from './release.mjs';
 
 const zh = {
  skip:'跳到正文',navProduct:'工作台',navWorkflow:'工作流程',navImagery:'火星影像',navDownload:'下载',
- heroEyebrow:'行星影像分析',pofDefinition:'行星观测基础模型 · POF',heroTitle1:'POF',heroTitle2:'Workbench.',heroDescription:'行星影像标注、模型训练与批量分割。<br>在同一个工作台中，完成从标签到分割结果的处理。',heroCta:'获取 Windows 版',explore:'探索工作台',
+ heroEyebrow:'行星影像分析',pofDefinition:'行星观测基础模型 · POF',heroTitle1:'POF',heroTitle2:'Workbench.',heroDescription:'行星影像标注、模型训练与批量分割。<br>在同一个工作台中，完成从标签到分割结果的处理。',heroCta:'下载 Windows 版',explore:'探索工作台',
  productEyebrow:'01 / 工作台',productTitle:'影像标注。模型训练。<br>批量分割。',productIntro:'标注地貌，训练模型，处理下一幅影像。让影像、标签和模型在同一个桌面工作台中衔接。',
  tabAnnotate:'标注',tabTrain:'训练',tabPredict:'推理',annotateTitle:'完整画布，精细标注。',annotateDescription:'独立标注窗口可与主工作台同时操作。重新打开时可接着上次的影像，继续编辑已有 mask 或 Shapefile。',annotateNote:'TIFF 与常见图像 · PNG mask 与 SHP',
  trainTitle:'模型的变化，看得见。',trainDescription:'查看训练曲线、验证指标和预测轮廓，按需加入实测地形。为不同任务分别保存数据与模型。',trainNote:'截图中的训练指标与地形为演示内容，不代表实际精度。',
  predictTitle:'从一幅影像，到整批结果。',predictDescription:'使用训练好的模型批量分割影像。查看文件队列、处理阶段和失败信息，按需要组织输出结果。',predictNote:'PNG mask · 矢量结果 · 可选择输出组织方式',
- cap1Title:'面向行星影像',cap1:'原生 CTX 与大幅 TIFF，按视野读取细节，加载过程清晰可见。',cap2Title:'地形信息，按需加入',cap2:'可选 DEM，让地形参与处理流程。',cap3Title:'数据保留在本机',cap3:'在自己的电脑上工作，保留项目文件。',
- workflowEyebrow:'02 / 训练流程',workflowTitle:'从影像标注<br>到模型训练。',workflowDescription:'将影像和标签配对，训练 ECHO 模型，再用独立的验证影像检查结果。',step1Title:'确定研究目标',step1:'导入影像，在项目下建立任务。',step2Title:'检查标签',step2:'在标注画布上核对掩膜，修正目标边界。',step3Title:'训练与验证',step3:'打开数据增强即可运行方向探针。在验证集上比较分割结果。',readManual:'阅读使用手册',loopLabel:'ECHO / 训练',visualCaption:'查看训练曲线和验证样例。',exampleLabel:'流程示意 · 轮廓仅为示意',
+ cap1Title:'先看眼前的区域',cap1:'浏览 CTX 和大幅 TIFF 时，先加载当前视野，再展开周围图幅。移动视野后，加载顺序跟着更新。',cap2Title:'地形信息，按需加入',cap2:'可选 DEM，让地形参与处理流程。',cap3Title:'数据保留在本机',cap3:'在自己的电脑上工作，保留项目文件。',
+ workflowEyebrow:'02 / 训练流程',workflowTitle:'从影像标注<br>到模型训练。',workflowDescription:'将影像和标签配对，训练 ECHO 模型，再用独立的验证影像检查结果。',step1Title:'确定研究目标',step1:'导入影像，在项目下建立任务。',step2Title:'检查标签',step2:'在标注画布上核对掩膜，修正目标边界。',step3Title:'训练与验证',step3:'在「开始训练」旁打开「数据增强」。方向探针会检查旋转影像对验证集 Dice 的影响。',readManual:'阅读使用手册',loopLabel:'ECHO / 训练',visualCaption:'查看训练曲线和验证样例。',exampleLabel:'流程示意 · 轮廓仅为示意',
  imageryEyebrow:'03 / 来自火星的视野',imageryTitle:'从轨道，观测火星。',imageryDescription:'Psyche 飞掠火星后拍摄的南极视野。<br>影像来自 NASA 任务，保留拍摄日期与原始来源。',dawnDate:'火星南极 · PSYCHE 拍摄于 2026 年 5 月 15 日',
    downloadEyebrow:'04 / 下载软件',downloadDescription:'面向 Windows 的行星影像标注与分割软件。',releaseLabel:'最新正式发布',downloadPanelTitle:'获取最新发布版本。',releaseChecking:'正在检查最新发布版本…',viewReleases:'查看发布下载',allReleases:'所有版本与便携包',runtimeLabel:'基础运行环境',runtimeValue:'已包含，无需配置 Python。',gpuLabel:'GPU 加速',gpuValue:'在设置中按需下载。',updatesLabel:'软件更新',updatesValue:'通过 GitHub Releases 发布。',downloadManual:'下载 PDF 使用手册',
  releaseMissing:'安装包尚未在 GitHub Releases 正式发布。你可以先浏览工作台和使用手册；发布后这里会自动提供最新版下载。',releaseError:'暂时无法获取版本信息。仍可直接下载最新版安装包，或稍后重试。',releaseReady:'最新正式版已就绪。选择安装包，或下载便携版。',downloadInstaller:'下载 Windows 安装包',downloadPortable:'下载便携版',
@@ -68,6 +68,7 @@ Object.assign(english, {
  releaseError:'Download information is temporarily unavailable. Refresh this page or view all releases below.',
  faq3A:'DEM is optional in ECHO. Use optical imagery alone, or choose a DEM-capable model and provide measured elevation over a four-times wider footprint. ECHO does not generate super-resolution or monocular terrain.',
  trainDescription:'Train an ECHO model and follow its curves, validation metrics and segmentation previews. With a DEM-capable model, inspect measured terrain over a 4× wider context; without DEM, the segmentation view expands.',
+ cap1Title:'See your current view first',cap1:'Explore CTX and large TIFFs. The viewer loads the visible area first, then nearby tiles, and updates priorities as you pan.',
  cap2Title:'Measured terrain, when available',cap2:'Optional DEM context over 4× the optical window’s side length. Optical-only segmentation works without it.',
  predictDescription:'Run batch segmentation or select tiles on the global Mars map. See each image’s outlines as soon as it finishes, with optional terrain underneath.',
  tutorialIntro:'Three short lessons cover annotation, training and inference. These recorded demonstrations illustrate the workflow; the current release uses ECHO, with optional measured DEM and no generated terrain.',
@@ -88,6 +89,20 @@ Object.assign(zh, {
  trainNote:'录制界面示例。当前 ECHO 使用可选实测 DEM，不生成地形；图示指标不代表所有数据上的精度。',
  exampleLabel:'录制界面示例 · 当前分割核心：ECHO',
  screenshotNote:'录制界面示例。当前架构请参见 ECHO 说明；实际效果取决于任务、数据与分辨率。'
+});
+Object.assign(zh, {
+ studyLabel:'内部对照实验 / 火星 CTX 影像',
+ studyTitle:'已标注的地貌，模型能找回多少？',
+ studyMeaning:'像素召回率衡量已标注的目标像素中，有多少被模型找到了。需要尽量保留地貌范围、再人工核查边界时，可以重点看这个指标。',
+ studyMetric:'两款模型平均像素召回率 · 4 倍边长地形窗口',
+ studyRank:'第 1 名',
+ studyPair:'ECHO 对比 SegFormer-B5<br>两者使用相同的地形输入',
+ studyLead:'三项任务中，ECHO 在扇形沉积地貌和舌状岩屑坡两项上的平均召回率更高。计算总平均时，三项任务权重相同。',
+ studyLimit:'排名仅适用于这组内部实验的像素召回率，不能推断综合精度、Dice 或精确率排名。',
+ studyHow:'查看测试方法',
+ studyProtocol:'两款模型都使用 CTX 影像和实测高程，地形窗口边长为光学窗口的 4 倍。对照模型使用保留原始 MLP 解码器、接入地形输入的 SegFormer-B5。第三项任务为沟蚀坡面。测试窗口含有已知地貌，评估的是这些地貌附近的范围勾绘效果。',
+ studyMethod:'按地理区域划分数据。每项任务使用两个随机种子，每次训练 3,000 步，有效批量为 4。根据验证集 Dice 选择各自阈值，在测试集上先对种子、再对任务等权平均。这是已有实验的回顾性对照，未单独测试本次桌面版本。',
+ studyRead:'在手册中查看测试条件与数据来源'
 });
 const byId = id => document.getElementById(id);
 const text = key => (language === 'zh' ? zh[key] : english[key]) || english[key] || key;
