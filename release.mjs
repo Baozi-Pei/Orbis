@@ -11,7 +11,7 @@ export function selectRelease(release) {
       return !url.search && !url.hash && decodeURI(url.href) === decodeURI(expected);
     } catch { return false; }
   });
-  result.installer = assets.find(a => /(?:setup|installer).*\.exe$/i.test(a.name)) || null;
+  result.installer = assets.find(a => a.name === "Orbis-Setup.exe") || assets.find(a => /(?:setup|installer).*\.exe$/i.test(a.name)) || null;
   result.portable = assets.find(a => /\.zip$/i.test(a.name) && !/(?:manual|gpu|cuda|marsscope|source)/i.test(a.name)) || null;
   return result;
 }

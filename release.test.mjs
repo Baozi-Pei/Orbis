@@ -49,3 +49,12 @@ test('ignores incomplete assets and handles portable-only releases', () => {
   const r = selectRelease({ tag_name: 'v0.2.0', assets: [null, { name: 'Setup.exe' }, asset('portable.zip')] });
   assert.equal(r.installer, null); assert.equal(r.portable.name, 'portable.zip');
 });
+
+test('prefers Orbis over the compatibility installer and ignores the offline manual', () => {
+  const result = selectRelease({tag_name:'v0.2.0', assets:[
+    asset('POF-Workbench-Setup.exe'), asset('Orbis-Manual.zip'),
+    asset('Orbis-Setup.exe'), asset('Orbis-0.2.0-portable.zip')
+  ]});
+  assert.equal(result.installer.name, 'Orbis-Setup.exe');
+  assert.equal(result.portable.name, 'Orbis-0.2.0-portable.zip');
+});

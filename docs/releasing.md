@@ -1,4 +1,4 @@
-# POF 发布与更新
+# Orbis 发布与更新
 
 ## 文件上传位置
 
@@ -14,7 +14,7 @@
 
 1. 将网站文件推送到仓库 `main`。
 2. 打开仓库 **Settings → Pages**，把发布来源设为 **GitHub Actions**。
-3. 在 **Actions → Publish POF website** 中确认部署成功。
+3. 在 **Actions → Publish Orbis website** 中确认部署成功。
 4. 访问 `https://Baozi-Pei.github.io/POF-Releases/`，检查首页和使用手册。
 5. 按下述步骤发布第一个软件版本，再验证实际下载。
 
@@ -26,8 +26,8 @@
 2. 打开仓库 **Releases → Draft a new release**。
 3. 创建对应版本标签，例如 `v0.2.1`；使用标准的三段版本号。
 4. 填写版本标题和本次更新说明。
-5. 上传安装包，文件名必须保持为 **`POF-Workbench-Setup.exe`**。
-6. 如需便携版，再上传 **`POF-Workbench-Portable.zip`**。
+5. 上传 `Orbis-Setup.exe`，同时上传同一文件的旧版兼容副本 **`POF-Workbench-Setup.exe`**。
+6. 如需便携版，再上传 **`Orbis-0.5.0-portable.zip`**。
 7. 等附件完整上传后，发布为正式版本。需要面向普通用户时，不要标为预发布；确认 GitHub 将其设为 Latest。
 8. 打开网站确认显示新版本，并实际下载一次。检查安装包大小和 SHA-256 与本地发布文件一致。
    同时将已核验附件的版本、文件名、大小、SHA-256 和直接下载地址写入网站 `downloads.json`，并更新首页的直接下载链接。待正式附件可公开下载后再部署网页；不要将草稿或尚未上传完成的地址放到网页中。
@@ -37,7 +37,7 @@
 
 ## 更新网页或手册
 
-网页内容提交到 `main`，GitHub Actions 会重新部署。手册在线版位于 `manual/index.html`，截图位于 `manual/manual-images/`，下载版位于 `manual/POF-Workbench-Manual.zip`。修改手册时应同步更新在线版、截图和下载版。
+网页内容提交到 `main`，GitHub Actions 会重新部署。手册在线版位于 `manual/index.html`，截图位于 `manual/manual-images/`，下载版位于 `manual/Orbis-Manual.zip`。修改手册时应同步更新在线版、截图和下载版。
 
 网站会自动读取最新 Release。GitHub API 不可达或限流时使用本站的已验证发布信息，因此每次正式发布仍应同步更新 `downloads.json` 和首页兜底地址。网站脚本、依赖模块和发布信息带部署版本，避免新旧缓存混用。
 

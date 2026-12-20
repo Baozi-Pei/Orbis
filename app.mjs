@@ -2,103 +2,212 @@ import { installMotion } from './motion.mjs';
 import { discoverRelease } from './release.mjs';
 
 const zh = {
- skip:'跳到正文',navProduct:'工作台',navWorkflow:'工作流程',navImagery:'火星影像',navDownload:'下载',
- heroEyebrow:'行星影像分析',pofDefinition:'行星观测基础模型 · POF',heroTitle1:'POF',heroTitle2:'Workbench.',heroDescription:'行星影像标注、模型训练与批量分割。<br>在同一个工作台中，完成从标签到分割结果的处理。',heroCta:'下载 Windows 版',explore:'探索工作台',
- productEyebrow:'01 / 工作台',productTitle:'影像标注。模型训练。<br>批量分割。',productIntro:'标注地貌，训练模型，处理下一幅影像。让影像、标签和模型在同一个桌面工作台中衔接。',
- tabAnnotate:'标注',tabTrain:'训练',tabPredict:'推理',annotateTitle:'完整画布，精细标注。',annotateDescription:'独立标注窗口可与主工作台同时操作。重新打开时可接着上次的影像，继续编辑已有 mask 或 Shapefile。',annotateNote:'TIFF 与常见图像 · PNG mask 与 SHP',
- trainTitle:'模型的变化，看得见。',trainDescription:'查看训练曲线、验证指标和预测轮廓，按需加入实测地形。为不同任务分别保存数据与模型。',trainNote:'截图中的训练指标与地形为演示内容，不代表实际精度。',
- predictTitle:'从一幅影像，到整批结果。',predictDescription:'使用训练好的模型批量分割影像。查看文件队列、处理阶段和失败信息，按需要组织输出结果。',predictNote:'PNG mask · 矢量结果 · 可选择输出组织方式',
- cap1Title:'先看眼前的区域',cap1:'浏览 CTX 和大幅 TIFF 时，先加载当前视野，再展开周围图幅。移动视野后，加载顺序跟着更新。',cap2Title:'地形信息，按需加入',cap2:'可选 DEM，让地形参与处理流程。',cap3Title:'数据保留在本机',cap3:'在自己的电脑上工作，保留项目文件。',
- workflowEyebrow:'02 / 训练流程',workflowTitle:'从影像标注<br>到模型训练。',workflowDescription:'将影像和标签配对，训练 ECHO 模型，再用独立的验证影像检查结果。',step1Title:'确定研究目标',step1:'导入影像，在项目下建立任务。',step2Title:'检查标签',step2:'在标注画布上核对掩膜，修正目标边界。',step3Title:'训练与验证',step3:'在「开始训练」旁打开「数据增强」。方向探针会检查旋转影像对验证集 Dice 的影响。',readManual:'阅读使用手册',loopLabel:'ECHO / 训练',visualCaption:'查看训练曲线和验证样例。',exampleLabel:'流程示意 · 轮廓仅为示意',
- imageryEyebrow:'03 / 来自火星的视野',imageryTitle:'从轨道，观测火星。',imageryDescription:'Psyche 飞掠火星后拍摄的南极视野。<br>影像来自 NASA 任务，保留拍摄日期与原始来源。',dawnDate:'火星南极 · PSYCHE 拍摄于 2026 年 5 月 15 日',
-   downloadEyebrow:'04 / 下载软件',downloadDescription:'面向 Windows 的行星影像标注与分割软件。',releaseLabel:'最新正式发布',downloadPanelTitle:'获取最新发布版本。',releaseChecking:'正在检查最新发布版本…',viewReleases:'查看发布下载',allReleases:'所有版本与便携包',runtimeLabel:'基础运行环境',runtimeValue:'已包含，无需配置 Python。',gpuLabel:'GPU 加速',gpuValue:'在设置中按需下载。',updatesLabel:'软件更新',updatesValue:'通过 GitHub Releases 发布。',downloadManual:'下载 PDF 使用手册',
- releaseMissing:'安装包尚未在 GitHub Releases 正式发布。你可以先浏览工作台和使用手册；发布后这里会自动提供最新版下载。',releaseError:'暂时无法获取版本信息。仍可直接下载最新版安装包，或稍后重试。',releaseReady:'最新正式版已就绪。选择安装包，或下载便携版。',downloadInstaller:'下载 Windows 安装包',downloadPortable:'下载便携版',
- faqEyebrow:'使用前了解',faqTitle:'几个常见问题。',faq1Q:'必须有 GPU 吗？',faq1A:'基础包可以使用 CPU。进行训练和推理时，兼容的 NVIDIA GPU 可以提升速度。GPU 运行库可在设置中下载和配置。',faq2Q:'可以使用已有标签吗？',faq2A:'可以打开 PNG mask 或 Shapefile 标签进行修改。在设置中选择保存格式，默认输出 PNG mask。',faq3Q:'必须提供 DEM 吗？',faq3A:'DEM 是可选的。ECHO 未添加 DEM 时使用光学影像分割；添加有效 DEM 后，读取光学窗口边长 4 倍范围的实测地形，不再生成超分地形。',faq4Q:'POF 与 NASA 有合作关系吗？',faq4A:'POF Workbench 由南方科技大学行星与人工智能实验室开发。NASA 影像均标注任务与来源，影像使用不代表 NASA 对本软件的认可或背书。',lab:'南方科技大学行星与人工智能实验室 开发',manual:'使用手册',credits:'影像来源',footerNote:'行星影像标注与分割。',screenshotTitle:'POF Workbench · 界面预览',screenshotNote:'训练截图中的指标与地形为演示数据。'
+  "skip": "跳到正文",
+  "navProduct": "工作台",
+  "navWorkflow": "工作流程",
+  "navImagery": "火星影像",
+  "navDownload": "下载",
+  "heroEyebrow": "行星影像分析",
+  "pofDefinition": "行星影像分析",
+  "heroTitle1": "行星地貌制图。",
+  "heroDescription": "用分割描出边界，用识别定位目标。<br>在地图上圈定研究区，逐一审核结果。",
+  "heroCta": "下载 Windows 版",
+  "explore": "探索工作台",
+  "productEyebrow": "01 / 工作台",
+  "productTitle": "在地图上划定研究区，<br>审核并导出成果。",
+  "productIntro": "选定区域后，在原始影像上分割或识别。跨图幅合并结果，逐一核对地貌目标。",
+  "tabAnnotate": "成果审核",
+  "tabTrain": "模型设置",
+  "tabPredict": "批量识别",
+  "annotateTitle": "对照原图，逐一核实。",
+  "annotateDescription": "选择候选目标，检查轮廓，按 A 确认、D 排除、R 恢复待审核。只导出已确认的目标。",
+  "annotateNote": "示例工程 · 模拟结果",
+  "trainTitle": "设置常用模型和设备。",
+  "trainDescription": "选择默认计算设备和识别模型规格。分割训练可使用纯光学影像，或加入覆盖 4 倍边长的 DEM。",
+  "trainNote": "用于新建配置",
+  "predictTitle": "先试一幅，再跑整批。",
+  "predictDescription": "预览识别结果、查看队列进度，单独重试失败的影像。合并后可直接进入成果审核。",
+  "predictNote": "示例工程 · 模拟结果",
+  "cap1Title": "先看眼前的区域",
+  "cap1": "浏览 CTX 和大幅 TIFF 时，先加载当前视野，再展开周围图幅。移动视野后，加载顺序跟着更新。",
+  "cap2Title": "实测地形，按需加入",
+  "cap2": "可选光学窗口边长 4 倍范围的 DEM 上下文，也可只用光学影像分割。",
+  "cap3Title": "数据保留在本机",
+  "cap3": "在自己的电脑上工作，保留项目文件。",
+  "workflowEyebrow": "02 / 训练流程",
+  "workflowTitle": "从影像标注<br>到模型训练。",
+  "workflowDescription": "将影像和标签配对，训练 ECHO 模型，再用独立的验证影像检查结果。",
+  "step1Title": "确定研究目标",
+  "step1": "为一个研究目标建立工程，添加影像和标签。",
+  "step2Title": "检查标签",
+  "step2": "在标注画布上核对掩膜，修正目标边界。",
+  "step3Title": "训练与验证",
+  "step3": "在「开始训练」旁打开「数据增强」。方向探针会检查旋转影像对验证集 Dice 的影响。",
+  "readManual": "阅读使用手册",
+  "loopLabel": "ECHO / 训练",
+  "visualCaption": "查看训练曲线和验证样例。",
+  "exampleLabel": "早期训练界面 · 示例记录",
+  "imageryEyebrow": "03 / 来自火星的视野",
+  "imageryTitle": "从轨道，观测火星。",
+  "imageryDescription": "Psyche 飞掠火星后拍摄的南极视野。<br>影像来自 NASA 任务，保留拍摄日期与原始来源。",
+  "dawnDate": "火星南极 · PSYCHE 拍摄于 2026 年 5 月 15 日",
+  "downloadEyebrow": "04 / 下载软件",
+  "downloadDescription": "下载 Windows 版 Orbis，可选择安装包或便携包。",
+  "releaseLabel": "最新正式发布",
+  "downloadPanelTitle": "获取最新发布版本。",
+  "releaseChecking": "正在检查最新发布版本…",
+  "viewReleases": "查看发布下载",
+  "allReleases": "所有版本与便携包",
+  "runtimeLabel": "基础运行环境",
+  "runtimeValue": "已包含，无需配置 Python。",
+  "gpuLabel": "GPU 加速",
+  "gpuValue": "在设置中按需下载。",
+  "updatesLabel": "软件更新",
+  "updatesValue": "通过 GitHub Releases 发布。",
+  "downloadManual": "下载 PDF 使用手册",
+  "releaseMissing": "安装包尚未在 GitHub Releases 正式发布。你可以先浏览工作台和使用手册；发布后这里会自动提供最新版下载。",
+  "releaseError": "暂时无法读取下载信息，请刷新页面，或查看下方的所有版本。",
+  "releaseReady": "最新正式版已就绪。选择安装包，或下载便携版。",
+  "downloadInstaller": "下载 Windows 安装包",
+  "downloadPortable": "下载便携版",
+  "faqEyebrow": "使用前了解",
+  "faqTitle": "几个常见问题。",
+  "faq1Q": "必须有 GPU 吗？",
+  "faq1A": "基础包可以使用 CPU。进行训练和推理时，兼容的 NVIDIA GPU 可以提升速度。GPU 运行库可在设置中下载和配置。",
+  "faq2Q": "可以使用已有标签吗？",
+  "faq2A": "可以打开 PNG mask 或 Shapefile 标签进行修改。在设置中选择保存格式，默认输出 PNG mask。",
+  "faq3Q": "必须提供 DEM 吗？",
+  "faq3A": "ECHO 的 DEM 输入是可选的。可以只使用光学影像；选择支持 DEM 的模型后，也可提供四倍边长范围的实测地形。ECHO 不生成超分或单目地形。",
+  "faq4Q": "Orbis 与 NASA 有合作关系吗？",
+  "faq4A": "Orbis 由南方科技大学行星与人工智能实验室（PAI）开发。首页 NASA 影像仅作为视觉背景，使用影像不代表 NASA 对本软件的认可或背书。",
+  "lab": "南方科技大学 · 行星与人工智能实验室 PAI 开发",
+  "manual": "使用手册",
+  "credits": "影像来源",
+  "footerNote": "行星地貌制图、分割与识别。",
+  "screenshotTitle": "Orbis · 界面预览",
+  "screenshotNote": "审核和识别示例使用模拟数据。",
+  "echoCompatibility": "原影像和标签可继续使用。启用 ECHO 前的旧版分割模型需重新训练。",
+  "navAbout": "关于 Orbis",
+  "navManual": "使用手册",
+  "paiShort": "行星与人工智能实验室 · PAI",
+  "paiName": "行星与人工智能实验室 · PAI",
+  "university": "南方科技大学",
+  "tabProject": "模型库",
+  "projectTitle": "按用途找模型。",
+  "projectDescription": "用 ECHO 分割地貌边界，用 YOLO26-OBB 识别旋转框目标，或用 ACD 查找圆形撞击坑。",
+  "projectNote": "YOLO 需先使用自己的标注训练。",
+  "aboutEyebrow": "03 / ECHO 分割核心",
+  "aboutTitle": "ECHO。<br>从影像出发。",
+  "aboutDescription": "Orbis 现采用 ECHO（Elevation-Conditioned Hierarchical Optics）分割核心。MiT-B5 光学编码器与 U 形卷积解码器直接从影像中分割任务目标，实测地形可按需加入。",
+  "aboutWorkbench": "影像、标签、模型与运行记录统一保存在工程中。",
+  "pofFuture": "需要逐个定位目标时，可用识别标注绘制旋转框。",
+  "aboutGuide": "了解模型与 DEM 的使用方式",
+  "semanticTitle": "MiT-B5 光学编码器",
+  "semanticDescription": "读取影像第一波段并归一化，提取四级分辨率的层次特征。",
+  "detailTitle": "U 形卷积解码器",
+  "detailDescription": "逐级恢复目标轮廓，便于在原始影像上检查像素级分割结果。",
+  "terrainTitle": "实测 DEM · 可选",
+  "terrainDescription": "读取光学窗口边长 4 倍范围的地形，将相对高程、坡度和有效区特征注入编码器最深的两级。",
+  "outputTitle": "从概率到分割结果",
+  "outputDescription": "默认提供预览、mask 和地理矢量。大体积 TIFF 按需保存，多幅结果可合并成一个 Shapefile。",
+  "terrainNote": "4 倍指 DEM 覆盖范围，不是超分辨率；ECHO 不生成地形。尺度选择受训练采样与有效验证上下文限制，不保证未见尺度上的效果。",
+  "scaleTitle": "让数据决定推理尺度。",
+  "scaleDescription": "训练时采样不同大小的原图窗口，在独立验证区域比较单尺度与金字塔方案，将选定窗口和融合权重随模型保存，供推理直接使用。",
+  "manualFeatureTitle": "图文使用手册",
+  "manualFeatureDescription": "从安装、标注，到训练与推理，按模块查看操作说明。",
+  "openTutorial": "查看教程",
+  "navTutorial": "快速教程",
+  "tutorialEyebrow": "快速教程 / 火星 CTX 影像",
+  "tutorialTitle": "用火星方山练一遍。",
+  "tutorialIntro": "以下为早期版本录制的操作示例，当前界面和操作请参考 Orbis 手册。",
+  "tutorialPlay": "开始本章",
+  "tutorialClose": "返回官网",
+  "tutorialOpen": "打开完整教程",
+  "tutorialNote": "录制流程演示 · 结果仅作示例 · 当前核心：ECHO",
+  "lessonAnnotation": "标注",
+  "lessonAnnotationDetail": "描出方山轮廓，保存为 mask。",
+  "lessonTraining": "训练",
+  "lessonTrainingDetail": "配对影像与标签，启动训练并查看曲线。",
+  "lessonInference": "推理",
+  "lessonInferenceDetail": "批量运行，检查分割结果和输出文件。",
+  "releaseVerified": "已验证版本可用，可直接下载安装包或便携版。",
+  "studyLabel": "内部基准测试 / 火星纯光学影像",
+  "studyTitle": "<span>ECHO 在八款模型中</span><span>排名第一</span>",
+  "studyMeaning": "七项地貌分割任务的平均 Dice。ECHO 在台地、坡纹、多边形地貌等五项任务中得分最高。",
+  "studyRead": "查看评分方法",
+  "studyRank": "排名",
+  "studyModel": "模型",
+  "studyDice": "平均 Dice"
 };
 const english = Object.fromEntries([...document.querySelectorAll('[data-i18n]')].map(el => [el.dataset.i18n, el.innerHTML]));
 Object.assign(english, {
- echoCompatibility:'ECHO 0.3 uses a new segmentation core. Older POF model weights are incompatible; keep your images and labels and retrain.',
- trainTitle:'Watch your model take shape.',trainDescription:'Follow training curves, validation metrics and predicted contours, with optional measured terrain. Keep separate data and models for each task.',trainNote:'Training metrics and terrain in this screenshot are demonstration data, not measured performance.',
- predictTitle:'From one image to a whole collection.',predictDescription:'Run batch segmentation with a trained model. Follow the file queue, processing stages and error details, and organize the outputs your way.',predictNote:'PNG masks · Vector outputs · Configurable output organization',
- releaseMissing:'The installer has not been published on GitHub Releases yet. Explore the workbench and manual for now; the latest download will appear here when a release is published.',releaseError:'Release details could not be reached right now. You can still try the direct installer download or retry later.',releaseReady:'The latest stable release is ready. Choose the installer or the portable package.',downloadInstaller:'Download Windows installer',downloadPortable:'Download portable edition'
-});
-Object.assign(zh, {
- echoCompatibility:'ECHO 0.3 已更换分割核心，不兼容旧 POF 模型权重；原影像与标签可继续使用，模型需重新训练。',
- navAbout:'关于 POF',navManual:'使用手册',paiShort:'行星与人工智能实验室 · PAI',paiName:'行星与人工智能实验室 · PAI',university:'南方科技大学',tabProject:'项目',
- projectTitle:'按项目组织，按任务工作。',projectDescription:'一个项目下管理多个识别任务，各自保存影像、标签、模型与轮次记录。',projectNote:'项目与任务 · 独立数据与模型',
- trainNote:'界面中的指标对应截图里的具体训练，不代表所有数据上的模型精度。',exampleLabel:'实际软件界面 · 指标仅对应图示训练',screenshotNote:'截图来自实际使用；效果与训练数据、任务和影像分辨率有关。',
- aboutEyebrow:'03 / ECHO 分割核心',aboutTitle:'ECHO。<br>从影像出发。',aboutDescription:'POF Workbench 现采用 ECHO（Elevation-Conditioned Hierarchical Optics）分割核心。MiT-B5 光学编码器与 U 形卷积解码器直接从影像中分割任务目标，实测地形可按需加入。',aboutWorkbench:'训练与批量推理使用同一 ECHO 模型体系。每项任务独立保存标签、模型与验证记录。',pofFuture:'识别与更多行星影像任务将作为后续功能扩展。',aboutGuide:'了解模型与 DEM 的使用方式',
- semanticTitle:'MiT-B5 光学编码器',semanticDescription:'读取影像第一波段并归一化，提取四级分辨率的层次特征。',detailTitle:'U 形卷积解码器',detailDescription:'逐级恢复目标轮廓，便于在原始影像上检查像素级分割结果。',terrainTitle:'实测 DEM · 可选',terrainDescription:'读取光学窗口边长 4 倍范围的地形，将相对高程、坡度和有效区特征注入编码器最深的两级。',outputTitle:'从概率到分割结果',outputDescription:'默认提供预览、mask 和地理矢量。大体积 TIFF 按需保存，多幅结果可合并成一个 Shapefile。',terrainNote:'4 倍指 DEM 覆盖范围，不是超分辨率；ECHO 不生成地形。尺度选择受训练采样与有效验证上下文限制，不保证未见尺度上的效果。',
- scaleTitle:'让数据决定推理尺度。',scaleDescription:'训练时采样不同大小的原图窗口，在独立验证区域比较单尺度与金字塔方案，将选定窗口和融合权重随模型保存，供推理直接使用。',
- manualFeatureTitle:'图文使用手册',manualFeatureDescription:'从安装、标注，到训练与推理，按模块查看操作说明。',lab:'南方科技大学 · 行星与人工智能实验室 PAI 开发',
- faq4A:'POF Workbench 由南方科技大学行星与人工智能实验室（PAI）开发。首页 NASA 影像仅作为视觉背景，使用影像不代表 NASA 对本软件的认可或背书。'
-});
-Object.assign(english, {
- navAbout:'About POF',navManual:'User manual',paiShort:'Planetary and Artificial Intelligence Laboratory · PAI',pofDefinition:'Planetary Observation Foundation · POF',paiName:'Planetary and Artificial Intelligence Laboratory · PAI',university:'Southern University of Science and Technology',tabProject:'Projects',
- projectTitle:'One project. Distinct tasks.',projectDescription:'Organize multiple research targets within a project, keeping each task’s images, labels, models and training rounds separate.',projectNote:'Projects and tasks · Separate data and models',
- trainNote:'Metrics shown belong to the pictured training run and are not a general accuracy claim.',exampleLabel:'Actual interface · metrics belong to the displayed run',screenshotNote:'Actual interface screenshots; results depend on training data, task and image resolution.',
- lab:'Developed by PAI · Southern University of Science and Technology',pofFuture:'Recognition and additional planetary-image tasks remain planned extensions.',
- faq4A:'POF Workbench is developed by the Planetary and Artificial Intelligence Laboratory (PAI) at Southern University of Science and Technology. NASA imagery is credited visual context; its use does not imply NASA endorsement.'
-});
-Object.assign(english, {
- openTutorial:'Explore the tutorials', navTutorial:'Tutorials', tutorialEyebrow:'QUICK TUTORIALS / MARS CTX', tutorialTitle:'Learn with Mesa.',
- tutorialIntro:'Follow one Martian landform through three short lessons, from drawing a label to checking a batch segmentation result. Click through at your own pace.',
- tutorialPlay:'Explore lesson', tutorialClose:'Back to website', tutorialOpen:'Open full walkthrough',
- tutorialNote:'Mars CTX imagery · Demonstration results',
- lessonAnnotation:'Annotation', lessonAnnotationDetail:'Outline a mesa and save a mask.',
- lessonTraining:'Training', lessonTrainingDetail:'Pair data, start training and read the curves.',
- lessonInference:'Inference', lessonInferenceDetail:'Run a batch and inspect segmentation masks.'
-});
-Object.assign(zh, {
- openTutorial:'查看教程', navTutorial:'快速教程', tutorialEyebrow:'快速教程 / 火星 CTX 影像', tutorialTitle:'用火星方山练一遍。',
- tutorialIntro:'三段短教程，从描出第一座方山，到检查整批影像的分割结果。点击推进，按自己的节奏学。',
- tutorialPlay:'开始本章', tutorialClose:'返回官网', tutorialOpen:'打开完整教程',
- tutorialNote:'火星 CTX 影像 · 演示结果',
- lessonAnnotation:'标注', lessonAnnotationDetail:'描出方山轮廓，保存为 mask。',
- lessonTraining:'训练', lessonTrainingDetail:'配对影像与标签，启动训练并查看曲线。',
- lessonInference:'推理', lessonInferenceDetail:'批量运行，检查分割结果和输出文件。'
+  "echoCompatibility": "Keep your original imagery and labels. Models trained before ECHO require retraining.",
+  "trainTitle": "Choose your defaults.",
+  "trainDescription": "Set the compute device and the default detector size. ECHO can use optical imagery alone or add elevation over a four-times wider area.",
+  "trainNote": "Defaults for new configurations",
+  "predictTitle": "Test one image first.",
+  "predictDescription": "Preview detections, check the queue and retry failed images. Review the merged catalog before counting objects.",
+  "predictNote": "Example project · simulated results",
+  "releaseMissing": "The installer has not been published on GitHub Releases yet. Explore the workbench and manual for now; the latest download will appear here when a release is published.",
+  "releaseError": "Download information is temporarily unavailable. Refresh this page or view all releases below.",
+  "releaseReady": "The latest stable release is ready. Choose the installer or the portable package.",
+  "downloadInstaller": "Download Windows installer",
+  "downloadPortable": "Download portable edition",
+  "navAbout": "About Orbis",
+  "navManual": "User manual",
+  "paiShort": "Planetary and Artificial Intelligence Laboratory · PAI",
+  "pofDefinition": "Planetary mapping",
+  "paiName": "Planetary and Artificial Intelligence Laboratory · PAI",
+  "university": "Southern University of Science and Technology",
+  "tabProject": "Models",
+  "projectTitle": "Find the right model.",
+  "projectDescription": "Filter by segmentation or detection. Choose ECHO for masks, YOLO26-OBB for rotated boxes or ACD for circular craters.",
+  "projectNote": "Train a YOLO variant on your labels before prediction.",
+  "exampleLabel": "Earlier training interface · example run",
+  "screenshotNote": "The review and detection examples use simulated data.",
+  "lab": "Developed by PAI · Southern University of Science and Technology",
+  "pofFuture": "For individual objects, choose Detection and draw rotated boxes.",
+  "faq4A": "Orbis is developed by the Planetary and Artificial Intelligence Laboratory (PAI) at Southern University of Science and Technology. NASA imagery is credited visual context; its use does not imply NASA endorsement.",
+  "openTutorial": "Explore the tutorials",
+  "navTutorial": "Tutorials",
+  "tutorialEyebrow": "QUICK TUTORIALS / MARS CTX",
+  "tutorialTitle": "Learn with Mesa.",
+  "tutorialIntro": "These earlier recordings illustrate the workflow. See the Orbis manual for current controls.",
+  "tutorialPlay": "Explore lesson",
+  "tutorialClose": "Back to website",
+  "tutorialOpen": "Open full walkthrough",
+  "tutorialNote": "Recorded workflow demonstration · Illustrative results · Current core: ECHO",
+  "lessonAnnotation": "Annotation",
+  "lessonAnnotationDetail": "Outline a mesa and save a mask.",
+  "lessonTraining": "Training",
+  "lessonTrainingDetail": "Pair data, start training and read the curves.",
+  "lessonInference": "Inference",
+  "lessonInferenceDetail": "Run a batch and inspect segmentation masks.",
+  "releaseVerified": "Verified release available. Download the installer or portable edition directly.",
+  "faq3A": "DEM is optional in ECHO. Use optical imagery alone, or choose a DEM-capable model and provide measured elevation over a four-times wider footprint. ECHO does not generate super-resolution or monocular terrain.",
+  "cap1Title": "See your current view first",
+  "cap1": "Explore CTX and large TIFFs. The viewer loads the visible area first, then nearby tiles, and updates priorities as you pan.",
+  "cap2Title": "Measured terrain, when available",
+  "cap2": "Optional DEM context over 4× the optical window’s side length. Optical-only segmentation works without it.",
+  "heroDescription": "Trace boundaries or detect individual objects.<br>Train on your imagery and review results on the map.",
+  "productTitle": "From a map selection<br>to a reviewed catalog.",
+  "productIntro": "Draw a study area on the global map. Run segmentation or detection on the original images, then review candidates across overlapping scenes.",
+  "tabAnnotate": "Review",
+  "tabTrain": "Settings",
+  "tabPredict": "Detection",
+  "annotateTitle": "Inspect each candidate.",
+  "annotateDescription": "Check the original image and outline side by side with the candidate list. Accept or exclude objects before exporting a GeoPackage.",
+  "annotateNote": "Example project · simulated results",
+  "step1": "Create a project for one target and add your images.",
+  "aboutWorkbench": "A project keeps your imagery, labels, models and run history together.",
+  "footerNote": "Planetary mapping, segmentation and detection.",
+  "downloadDescription": "Orbis for Windows. Install the desktop app or unpack the portable build."
 });
 let language = 'en';
 try { if (localStorage.getItem('pof-site-language') === 'zh') language = 'zh'; } catch {}
 let releaseState = 'checking';
 let release = null;
 let selectedView = 'annotate';
-Object.assign(english, {
- releaseVerified:'Verified release available. Download the installer or portable edition directly.',
- releaseError:'Download information is temporarily unavailable. Refresh this page or view all releases below.',
- faq3A:'DEM is optional in ECHO. Use optical imagery alone, or choose a DEM-capable model and provide measured elevation over a four-times wider footprint. ECHO does not generate super-resolution or monocular terrain.',
- trainDescription:'Train an ECHO model and follow its curves, validation metrics and segmentation previews. With a DEM-capable model, inspect measured terrain over a 4× wider context; without DEM, the segmentation view expands.',
- cap1Title:'See your current view first',cap1:'Explore CTX and large TIFFs. The viewer loads the visible area first, then nearby tiles, and updates priorities as you pan.',
- cap2Title:'Measured terrain, when available',cap2:'Optional DEM context over 4× the optical window’s side length. Optical-only segmentation works without it.',
- predictDescription:'Run batch segmentation or select tiles on the global Mars map. See each image’s outlines as soon as it finishes, with optional terrain underneath.',
- tutorialIntro:'Three short lessons cover annotation, training and inference. These recorded demonstrations illustrate the workflow; the current release uses ECHO, with optional measured DEM and no generated terrain.',
- tutorialNote:'Recorded workflow demonstration · Illustrative results · Current core: ECHO',
- trainNote:'Recorded interface example. Current ECHO uses optional measured DEM, not generated terrain; illustrated metrics are not a general accuracy claim.',
- exampleLabel:'Recorded interface example · Current segmentation core: ECHO',
- screenshotNote:'Recorded interface examples. See the ECHO section for the current architecture; results depend on task, data and resolution.'
-});
-Object.assign(zh, {
- releaseVerified:'已验证版本可用，可直接下载安装包或便携版。',
- releaseError:'暂时无法读取下载信息，请刷新页面，或查看下方的所有版本。',
- faq3A:'ECHO 的 DEM 输入是可选的。可以只使用光学影像；选择支持 DEM 的模型后，也可提供四倍边长范围的实测地形。ECHO 不生成超分或单目地形。',
- trainDescription:'训练 ECHO 模型，查看曲线、验证指标和分割样例。使用支持 DEM 的模型时，可并排查看光学窗口边长 4 倍范围的实测地形；不使用 DEM 时放大分割视图。',
- cap2Title:'实测地形，按需加入',cap2:'可选光学窗口边长 4 倍范围的 DEM 上下文，也可只用光学影像分割。',
- predictDescription:'批量分割影像，也可在火星全球视图圈选要处理的图幅。每幅结果完成后即可在地图查看轮廓，还可叠加地形。',
- tutorialIntro:'三段短教程介绍标注、训练与推理。录制演示用于说明操作流程；当前版本采用 ECHO，可选实测 DEM，不再生成地形。',
- tutorialNote:'录制流程演示 · 结果仅作示例 · 当前核心：ECHO',
- trainNote:'录制界面示例。当前 ECHO 使用可选实测 DEM，不生成地形；图示指标不代表所有数据上的精度。',
- exampleLabel:'录制界面示例 · 当前分割核心：ECHO',
- screenshotNote:'录制界面示例。当前架构请参见 ECHO 说明；实际效果取决于任务、数据与分辨率。'
-});
-Object.assign(zh, {
- studyLabel:'内部基准测试 / 火星纯光学影像',
- studyTitle:'<span>ECHO 在八款模型中</span><span>排名第一</span>',
- studyMeaning:'七项地貌分割任务的平均 Dice。ECHO 在台地、坡纹、多边形地貌等五项任务中得分最高。',
- studyRead:'查看评分方法',
- studyRank:'排名',
- studyModel:'模型',
- studyDice:'平均 Dice'
-});
 const byId = id => document.getElementById(id);
 const text = key => (language === 'zh' ? zh[key] : english[key]) || english[key] || key;
 function translate() {
@@ -107,20 +216,21 @@ function translate() {
  byId('language').textContent = language === 'zh' ? 'EN' : '中文';
  byId('language').setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换为中文');
  document.querySelectorAll('[data-manual-link]').forEach(a => a.href = (language === 'zh' ? 'manual/index.html' : 'manual/en.html') + (a.dataset.manualAnchor ? `#${a.dataset.manualAnchor}` : ''));
-  document.querySelectorAll('[data-manual-download]').forEach(a => a.href = `manual/POF-Workbench-Manual-${language.toUpperCase()}.pdf`);
-  document.title = language === 'zh' ? 'POF Workbench — 行星影像工作台' : 'POF Workbench — Planetary image annotation and segmentation';
- renderView(false); renderRelease(); renderTutorial();
+  document.querySelectorAll('[data-manual-download]').forEach(a => a.href = `manual/Orbis-Manual-${language.toUpperCase()}.pdf`);
+  document.title = language === 'zh' ? 'Orbis — 行星影像工作台' : 'Orbis — Planetary mapping, segmentation and detection';
+ renderView(true); renderRelease(); renderTutorial();
 }
 byId('language').addEventListener('click', () => { language = language === 'en' ? 'zh' : 'en'; try { localStorage.setItem('pof-site-language', language); } catch {} translate(); });
 const views = {
- project:{src:'assets/projects.webp',alt:'POF project and task overview in dark appearance',number:'02'},
- annotate: { src:'assets/annotation.webp', alt:'POF annotation canvas and floating editing tools', number:'01' },
- train: { src:'assets/training.webp', alt:'Recorded POF training interface; see the ECHO section for the current model architecture', number:'03' },
- predict: { src:'assets/predict.webp', alt:'POF batch inference workspace and file queue', number:'04' }
+ annotate: { src:'assets/orbis-review.png', alt:'Orbis candidate review', number:'01' },
+ project: { src:'assets/orbis-models.png', zh:'assets/orbis-models-zh.png', alt:'Orbis model library', number:'02' },
+ train: { src:'assets/orbis-settings-en.png', zh:'assets/orbis-settings.png', alt:'Orbis model and compute settings', number:'03' },
+ predict: { src:'assets/orbis-detection.png', alt:'Orbis detection queue', number:'04' }
 };
 let imageRequest = 0;
 function renderView(changeImage = true) {
- const view = views[selectedView];
+ const view = {...views[selectedView]};
+ if (language === "zh" && view.zh) view.src = view.zh;
  if (changeImage) {
   const request = ++imageRequest;
   const target = byId('product-image');
@@ -157,7 +267,7 @@ tabButtons.forEach(button => {
  });
 });
 const dialog = byId('image-dialog');
-byId('product-enlarge').addEventListener('click', () => { byId('dialog-image').src = views[selectedView].src; byId('dialog-image').alt = views[selectedView].alt; dialog.showModal(); });
+byId('product-enlarge').addEventListener('click', () => { byId('dialog-image').src = byId('product-image').src; byId('dialog-image').alt = views[selectedView].alt; dialog.showModal(); });
 document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click',()=>{ byId('dialog-image').src=button.dataset.preview; byId('dialog-image').alt=button.querySelector('img').alt; dialog.showModal(); }));
 byId('close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
@@ -239,7 +349,7 @@ function renderTutorial() {
  byId('tutorial-note').textContent = text('tutorialNote');
  tutorialPlay.href = byId('tutorial-open').href = lessonURL();
  if (tutorialFrame) {
-  tutorialFrame.title = `POF Workbench · ${text(lesson.title)}`;
+  tutorialFrame.title = `Orbis · ${text(lesson.title)}`;
   if (tutorialFrame.src !== lessonURL(true)) tutorialFrame.src = lessonURL(true);
  }
 }
@@ -260,7 +370,7 @@ tutorialPlay.addEventListener('click', event => {
  tutorialDialog.showModal();
  tutorialFrame = document.createElement('iframe');
  tutorialFrame.src = lessonURL(true);
- tutorialFrame.title = `POF Workbench · ${text(lessons[currentLesson].title)}`;
+ tutorialFrame.title = `Orbis · ${text(lessons[currentLesson].title)}`;
  tutorialFrame.allowFullscreen = true;
  tutorialScreen.append(tutorialFrame);
  tutorialPoster.hidden = true;
