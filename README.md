@@ -27,9 +27,9 @@ The workflow tests release selection, stages only public website files and deplo
 Create a stable GitHub Release and attach the signed/verified Windows installer and, optionally, a portable ZIP. Recommended names:
 
 - `Orbis-Setup.exe`
-- `Orbis-0.5.0-portable.zip`
+- `Orbis-0.4.1-portable.zip`
 
-The website resolves the release's asset URLs automatically. Publish an identical installer as `POF-Workbench-Setup.exe` for older clients. The desktop updater requires a tag such as `v0.5.0`, a version newer than the installed application, and the SHA-256 digest supplied by GitHub for the fully uploaded asset. No separate update JSON manifest is currently required. If GitHub has not supplied the digest yet, the application postpones the update.
+The website resolves the release's asset URLs automatically. Publish an identical installer as `POF-Workbench-Setup.exe` for older clients. The desktop updater requires a tag such as `v0.4.1`, a version newer than the installed application, and the SHA-256 digest supplied by GitHub for the fully uploaded asset. No separate update JSON manifest is currently required. If GitHub has not supplied the digest yet, the application postpones the update.
 
 See [the release guide](docs/releasing.md) for the complete publishing checklist and the difference between application releases and website/manual updates.
 
