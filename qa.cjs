@@ -28,7 +28,7 @@ for (const lang of ['zh','en']){
  assert.equal(await sel('#hero-title').textContent(),'Orbis');
  assert.equal(await sel('.optical-ranking tbody tr').count(),8);
  assert.equal(await sel('.guide').count(),5);
- assert.deepEqual(await sel('[data-field-guide]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),Array(3).fill('manual/guide-'+lang+'.html'));
+ assert.deepEqual(await sel('[data-field-guide]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),Array(6).fill('manual/guide-'+lang+'.html'));
  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
  for(const a of await sel('a[href^="manual/"]').all())assert.ok(fs.existsSync((await a.getAttribute('href')).split('#')[0]));
  for(const tab of await sel('.view-tabs button').all()){

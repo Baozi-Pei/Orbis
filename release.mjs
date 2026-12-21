@@ -1,4 +1,4 @@
-// The verified fallback currently points to the last public Workbench release.
+// Accept new Orbis releases and legacy bridge links.
 const repositories = ['Orbis', 'POF-Releases'];
 export function selectRelease(release) {
   const result = { version: 'GitHub Releases', installer: null, portable: null };

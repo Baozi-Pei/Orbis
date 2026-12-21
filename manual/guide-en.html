@@ -26,14 +26,14 @@
 <a href="#accuracy"><small>16</small>Compare segmentation masks</a>
 <a href="#accuracy-result"><small>17</small>Interpret the scores</a>
 <a href="#boxes"><small>18</small>Verify detections</a></nav>
-<main><header id="start"><div class="meta">ORBIS　/　0.4.4 PREVIEW</div><h1>Orbis field guide</h1><p>This guide covers the 0.4.4 test build. The public 0.3.43 installer lacks the new survey tools. To get started in the test build, inspect the simulated craters, check the statistics and draw an elevation profile. No training is needed.</p>
+<main><header id="start"><div class="meta">ORBIS　/　0.4.4</div><h1>Orbis field guide</h1><p>To get started, inspect the simulated craters, check the statistics and draw an elevation profile. No training is needed.</p>
 <div class="jump"><a href="#stats">Try the demo ↓</a><a href="#project">Use my images</a><a href="#map">Select a region</a><a href="#models">Choose a model</a><a href="#review">Review results</a><a href="#accuracy">Check accuracy</a></div>
 <p>Use segmentation to measure outlines and areas. Use detection to locate and count objects. If you already have polygons in a GPKG or SHP file, skip to Landforms.</p>
 <p class="hint">Press Ctrl + F to find a topic. Click an image to enlarge it and Esc to close it. File paths in the demo will differ from yours.</p></header>
 <section id="stats">
     <div class="meta">01 / 18　·　Try the demo</div>
     <h2>Run your first analysis</h2><p class="path">Evaluation & stats → Landforms</p>
-    <ol><li>In the 0.4.4 test build, open Mars · DEMO or create a project in Evaluation &amp; stats → Demo.</li><li>Select results.gpkg for the outlines and terrain.tif for elevation. Keep the survey area at 629.1456 km².</li><li>Set the figure language and click Analyze. Leave overlap removal off for this exercise.</li></ol>
+    <ol><li>In Orbis 0.4.4, open Mars · DEMO or create a project in Evaluation &amp; stats → Demo.</li><li>Select results.gpkg for the outlines and terrain.tif for elevation. Keep the survey area at 629.1456 km².</li><li>Set the figure language and click Analyze. Leave overlap removal off for this exercise.</li></ol>
     <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Run your first analysis"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-stats.png" alt="Run your first analysis"></button>
     <p class="note">The six simulated images and their predictions are for practice only.</p>
     </section>
@@ -77,7 +77,7 @@
     <h2>Select a study area</h2><p class="path">Global map → Regional inference</p>
     <ol><li>Match the map body to your project. Add georeferenced imagery under data and layers, then select the layer.</li><li>Choose the inference tool. Drag a rectangle or click polygon vertices. Right-click to undo and double-click to finish. Choose segmentation or detection, then select a model and start the queue.</li><li>In Review, choose the region and merge its results before checking predictions.</li></ol>
     <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Select a study area"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-map.png" alt="Select a study area"></button>
-    <p class="note">Ordinary selection includes whole images. Split regions crossing ±180° for this test build.</p>
+    <p class="note">Ordinary selection includes whole images. Split regions crossing ±180° in this version.</p>
     </section>
 <section id="label-home">
     <div class="meta">08 / 18　·　Prepare your data</div>
@@ -103,7 +103,7 @@
 <section id="models">
     <div class="meta">11 / 18　·　Train and predict</div>
     <h2>Choose a model</h2><p class="path">Models → Library</p>
-    <ol><li>ECHO starts segmentation training. YOLO26-OBB starts oriented detection training in the test build.</li><li>For craters, try a built-in ACD detector. Mercury uses lunar weights and needs separate validation.</li><li>Choose a trained model for your own target. Import only supported files from trusted sources.</li></ol>
+    <ol><li>ECHO starts segmentation training. Rotated RTMDet trains from scratch on your boxes. Reuse your labels and retrain legacy YOLO detectors.</li><li>For craters, try a built-in ACD detector. Mercury uses lunar weights and needs separate validation.</li><li>Choose a trained model for your own target. Import only supported files from trusted sources.</li></ol>
     <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Choose a model"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-models.png" alt="Choose a model"></button>
     <p class="note">Check the compute device in Settings. A detected GPU may still need runtime libraries.</p>
     </section>
@@ -124,7 +124,7 @@
 <section id="detect-train">
     <div class="meta">14 / 18　·　Train and predict</div>
     <h2>Train an object detector</h2><p class="path">Detection → Training</p>
-    <ol><li>Confirm rotated boxes. Training and validation sets are split by source image.</li><li>Name your model. Start with m, try n for lower memory use, and compare x if resources allow.</li><li>Check the inputs with a short run. Once training finishes, select your project model for prediction.</li></ol>
+    <ol><li>Confirm rotated boxes. Training and validation sets are split by source image.</li><li>Name your model. Start with M, try Tiny for lower memory use, or compare L. The best validation F1 at 0.25 confidence and 0.5 rotated IoU determines which checkpoint is kept.</li><li>Check the inputs with a short run. Once training finishes, select your project model for prediction.</li></ol>
     <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Train an object detector"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-detect-train.png" alt="Train an object detector"></button>
     <p class="note">Two positive images meet a minimum input requirement. You still need independent evaluation data.</p>
     </section>

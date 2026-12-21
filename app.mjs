@@ -24,7 +24,7 @@ const zh = {
   "navImagery": "火星影像",
   "navDownload": "下载",
   "heroEyebrow": "行星影像分析",
-  "pofDefinition": "行星遥感  /  0.4.4 预览",
+  "pofDefinition": "行星遥感  /  0.4.4",
   "heroTitle1": "Orbis",
   "heroDescription": "标注轨道影像，绘制行星地貌图。",
   "heroCta": "下载 Windows 版",
@@ -65,9 +65,9 @@ const zh = {
   "exampleLabel": "早期训练界面 · 示例记录",
   "dawnDate": "火星南极 · PSYCHE 拍摄于 2026 年 5 月 15 日",
   "downloadEyebrow": "下载与文档",
-  "downloadDescription": "当前公开下载为 POF Workbench 0.3.43。下方教程演示 Orbis 0.4.4 测试版，包含新版识别、区域审核和科研分析。",
+  "downloadDescription": "Orbis 0.4.4 支持旋转框识别、区域审核和地貌统计。使用旧版通用识别模型的工程需要用原标注重新训练。",
   "releaseLabel": "最新正式发布",
-  "downloadPanelTitle": "POF Workbench",
+  "downloadPanelTitle": "Orbis",
   "releaseChecking": "正在检查正式版…",
   "viewReleases": "查看发布下载",
   "allReleases": "版本记录",
@@ -77,7 +77,7 @@ const zh = {
   "gpuValue": "在设置中按需下载。",
   "updatesLabel": "软件更新",
   "updatesValue": "通过 GitHub Releases 发布。",
-  "downloadManual": "Orbis 0.4.1 手册 · PDF",
+  "downloadManual": "Orbis 0.4.4 图文教程 · PDF",
   "releaseMissing": "安装包尚未在 GitHub Releases 正式发布。你可以先浏览工作台和使用手册；发布后这里会自动提供最新版下载。",
   "releaseError": "暂时无法读取下载信息，请刷新页面，或查看下方的所有版本。",
   "releaseReady": "选择安装包，或解压便携版直接运行。",
@@ -107,8 +107,8 @@ const zh = {
   "university": "南方科技大学",
   "tabProject": "模型库",
   "projectTitle": "模型库",
-  "projectDescription": "用 ECHO 分割地貌边界，用 YOLO26-OBB 识别旋转框目标，或用 ACD 查找圆形撞击坑。",
-  "projectNote": "YOLO 需先使用自己的标注训练。",
+  "projectDescription": "用 ECHO 分割地貌边界，用 Rotated RTMDet 识别旋转框目标，或用 ACD 查找圆形撞击坑。",
+  "projectNote": "RTMDet 使用工程标注从头训练，ACD 可直接使用。",
   "aboutEyebrow": "分割模型",
   "aboutTitle": "ECHO",
   "aboutDescription": "ECHO 从光学影像提取地貌边界。如果有实测高程数据，还能利用目标周围的地形来辅助分割。",
@@ -170,17 +170,17 @@ Object.assign(english, {
   "navAbout": "ECHO model",
   "navManual": "User manual",
   "paiShort": "Planetary and Artificial Intelligence Laboratory · PAI",
-  "pofDefinition": "Planetary mapping  /  0.4.4 preview",
+  "pofDefinition": "Planetary mapping  /  0.4.4",
   "paiName": "Planetary and Artificial Intelligence Laboratory · PAI",
   "university": "Southern University of Science and Technology",
   "tabProject": "Models",
   "projectTitle": "Model library",
-  "projectDescription": "Filter by segmentation or detection. Choose ECHO for masks, YOLO26-OBB for rotated boxes or ACD for circular craters.",
-  "projectNote": "Train a YOLO variant on your labels before prediction.",
+  "projectDescription": "Filter by segmentation or detection. Choose ECHO for masks, Rotated RTMDet for rotated boxes or ACD for circular craters.",
+  "projectNote": "Train RTMDet on your labels or run ACD directly.",
   "exampleLabel": "Earlier training interface · example run",
   "screenshotNote": "The review and detection examples use simulated data.",
   "lab": "Developed by PAI · Southern University of Science and Technology",
-  "pofFuture": "In the preview, use rotated boxes to locate individual objects.",
+  "pofFuture": "Use rotated boxes to locate individual objects.",
   "faq4A": "Orbis is developed by the Planetary and Artificial Intelligence Laboratory (PAI) at Southern University of Science and Technology. NASA imagery is credited visual context; its use does not imply NASA endorsement.",
   "openTutorial": "Explore the tutorials",
   "navTutorial": "Tutorials",
@@ -215,8 +215,8 @@ Object.assign(english, {
   "step1": "Create a project for one target and add your images.",
   "aboutWorkbench": "Train on optical imagery alone or pair it with a digital elevation model (DEM).",
   "footerNote": "Planetary mapping for Windows",
-  "downloadDescription": "The public download is POF Workbench 0.3.43. The guide previews detection, regional review and survey tools in the Orbis 0.4.4 test build.",
-  "productEyebrow": "Workspace  /  0.4.4 preview",
+  "downloadDescription": "Orbis 0.4.4 adds rotated detection, regional review and survey tools. Retrain earlier general detectors with your existing labels.",
+  "productEyebrow": "Workspace  /  0.4.4",
   "workflowEyebrow": "Segmentation workflow",
   "workflowTitle": "Segmentation training",
   "workflowDescription": "Train ECHO on optical images and matching labels. Elevation data is optional.",
@@ -227,12 +227,12 @@ Object.assign(english, {
   "studyLabel": "Internal benchmark  /  Mars optical imagery",
   "studyMeaning": "Eight models were tested on seven segmentation tasks. ECHO led on five, including mesas, slope streaks and polygons.",
   "downloadTitle": "Windows downloads",
-  "downloadPanelTitle": "POF Workbench",
+  "downloadPanelTitle": "Orbis",
   "downloadEyebrow": "Downloads & documentation",
   "manualFeatureTitle": "Orbis 0.4.4 field guide",
   "manualFeatureDescription": "18 worked examples with screenshots in English and Chinese.",
-  "downloadManual": "Orbis 0.4.1 manual · PDF",
-  "releaseChecking": "Windows installer · v0.3.43",
+  "downloadManual": "Orbis 0.4.4 field guide · PDF",
+  "releaseChecking": "Windows installer · v0.4.4",
   "allReleases": "Release history",
   "faqEyebrow": "Support",
   "faqTitle": "Common questions",
@@ -261,7 +261,7 @@ function translate() {
  document.querySelectorAll('[data-field-guide]').forEach(a => a.href = 'manual/guide-' + language + '.html');
  document.querySelectorAll('[data-manual-link]').forEach(a => a.href = (language === 'zh' ? 'manual/index.html' : 'manual/en.html') + (a.dataset.manualAnchor ? `#${a.dataset.manualAnchor}` : ''));
  document.querySelectorAll('[data-legacy-download]').forEach(a => a.href = `manual/POF-Workbench-Manual-${language.toUpperCase()}.pdf`);
- document.querySelectorAll('[data-manual-download]').forEach(a => a.href = `manual/Orbis-Manual-${language.toUpperCase()}.pdf`);
+ document.querySelectorAll('[data-manual-download]').forEach(a => a.href = `manual/Orbis-0.4.4-Guide-${language.toUpperCase()}.pdf`);
   document.title = language === 'zh' ? 'Orbis — 行星影像工作台' : 'Orbis — Planetary mapping, segmentation and detection';
  renderView(true); renderRelease(); renderTutorial();
 }
@@ -347,7 +347,6 @@ function renderRelease() {
  if(newer){
   byId('all-releases').href='https://github.com/Baozi-Pei/Orbis/releases';
   document.querySelector('[data-i18n="downloadPanelTitle"]').textContent='Orbis';
-  document.querySelector('[data-i18n="downloadDescription"]').textContent=language==='zh'?'下载 Orbis 的最新 Windows 正式版。':'Download the latest public version of Orbis for Windows.';
  }
  byId('portable-download').hidden=Boolean(release && !release.portable);
  const primary=release?.installer || release?.portable;

@@ -26,15 +26,15 @@
 <a href="#accuracy"><small>16</small>核对分割掩膜</a>
 <a href="#accuracy-result"><small>17</small>看懂精度与召回</a>
 <a href="#boxes"><small>18</small>核对识别框与整理科研成果</a></nav>
-<main><header id="start"><div class="meta">ORBIS　/　0.4.4　测试版预览</div>
-<h1>Orbis 使用指南</h1><p>本教程对应 0.4.4 测试版，公开下载的 0.3.43 不含新版科研分析。第一次用，先拿示例里的撞击坑练习。看一张统计图，核对几个候选，再画一条穿过坑心的高程剖面。全程不用训练模型。</p>
+<main><header id="start"><div class="meta">ORBIS　/　0.4.4</div>
+<h1>Orbis 使用指南</h1><p>第一次用，先拿示例里的撞击坑练习。看一张统计图，核对几个候选，再画一条穿过坑心的高程剖面。全程不用训练模型。</p>
 <div class="jump"><a href="#stats">跟着示例做 ↓</a><a href="#project">我有原图</a><a href="#map">圈定研究区</a><a href="#models">我有标注或模型</a><a href="#review">审核预测</a><a href="#accuracy">验证精度</a></div>
 <p>想量面积和边界，选「分割」。想定位和计数，选「识别」。已有地貌面文件（GPKG 或 SHP），直接去「地貌统计」。</p>
 <p class="hint">按 Ctrl + F 查找功能，点击截图放大，Esc 退出。截图使用独立的模拟示例，文件路径以你自己的工程为准。</p></header>
 <section id="stats">
     <div class="meta">01 / 18　·　先用示例跑一遍</div>
     <h2>做第一张统计图</h2><p class="path">评估与统计 → 地貌统计</p>
-    <ol><li>打开 Orbis 0.4.4 测试版，在最近工程中打开 Mars · DEMO。没有示例时，去「评估与统计 → 示例工程」创建一份。</li><li>进入「地貌统计」。示例会带入 results.gpkg（地貌轮廓）、terrain.tif（地形高程）和 629.1456 km²（有效覆盖面积）。如果之前做过审核，请重新选择这两个文件。</li><li>图件语言可选中文或英文。保留示例默认值，暂不勾选重叠去重，点「开始统计」。</li></ol>
+    <ol><li>打开 Orbis 0.4.4，在最近工程中打开 Mars · DEMO。没有示例时，去「评估与统计 → 示例工程」创建一份。</li><li>进入「地貌统计」。示例会带入 results.gpkg（地貌轮廓）、terrain.tif（地形高程）和 629.1456 km²（有效覆盖面积）。如果之前做过审核，请重新选择这两个文件。</li><li>图件语言可选中文或英文。保留示例默认值，暂不勾选重叠去重，点「开始统计」。</li></ol>
     <button class="shot" title="点击放大" aria-label="点击放大 · 做第一张统计图"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-stats.png" alt="做第一张统计图"></button>
     <p class="note">这一步不需要训练，也不用联网。示例中的影像和预测是模拟数据。</p>
     </section>
@@ -104,7 +104,7 @@
 <section id="models">
     <div class="meta">11 / 18　·　训练和推理</div>
     <h2>判断手里的模型能否直接使用</h2><p class="path">模型资源 → 模型库</p>
-    <ol><li>ECHO 用于分割训练。YOLO26-OBB 用于旋转框识别训练。仅有训练起点时，模型还没学过你的研究目标。</li><li>ACD 是内置撞击坑识别模型，可以直接试跑。核对天体，水星选项复用月球权重，需要单独验证。</li><li>自己已经训练过的结果在对应任务里选择。外部模型只导入可信、受支持的格式。</li></ol>
+    <ol><li>ECHO 用于分割训练。Rotated RTMDet 使用工程标注从头训练旋转框模型。旧版 YOLO 权重需要重新训练，原标注可以继续用。</li><li>ACD 是内置撞击坑识别模型，可以直接试跑。核对天体，水星选项复用月球权重，需要单独验证。</li><li>自己已经训练过的结果在对应任务里选择。外部模型只导入可信、受支持的格式。</li></ol>
     <button class="shot" title="点击放大" aria-label="点击放大 · 判断手里的模型能否直接使用"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-models.png" alt="判断手里的模型能否直接使用"></button>
     <p class="note">设置 → 模型与计算可选计算设备。检测到显卡不等于 GPU 运行库已配置，先用 CPU 跑小样例也可以。</p>
     </section>
@@ -125,7 +125,7 @@
 <section id="detect-train">
     <div class="meta">14 / 18　·　训练和推理</div>
     <h2>训练自己的识别模型</h2><p class="path">识别 → 模型训练</p>
-    <ol><li>先在识别标注里确认旋转框。模型训练页会检查可用标注，按原图划分训练和验证。</li><li>输入模型名，先用默认 m。显存紧张可选 n，x 更大，需要另做比较。</li><li>先用少量训练检查数据能否正常读取。完成后选择对应工程模型，进入识别的批量推理。</li></ol>
+    <ol><li>先在识别标注里确认旋转框。模型训练页会检查可用标注，按原图划分训练和验证。</li><li>输入模型名，默认使用 M。显存紧张可选 Tiny，显存充足可对比 L。每轮以置信度 0.25 和旋转框 IoU 0.5 验证，保留 F1 最高的模型。</li><li>先用少量训练检查数据能否正常读取。完成后选择对应工程模型，进入识别的批量推理。</li></ol>
     <button class="shot" title="点击放大" aria-label="点击放大 · 训练自己的识别模型"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-detect-train.png" alt="训练自己的识别模型"></button>
     <p class="note">两张原图是最低门槛。要评估泛化，还要准备独立的影像和地区。</p>
     </section>
