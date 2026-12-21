@@ -7,7 +7,8 @@
   <meta name="description" content="Orbis for Windows. Annotate planetary imagery, train models and map landforms. Preview Orbis 0.4.1 or download the stable POF Workbench release.">
   <meta property="og:title" content="Orbis — Planetary mapping, segmentation and detection">
   <meta property="og:description" content="Annotate planetary images, train segmentation models and process image collections in one desktop workbench.">
-  <meta property="og:image" content="https://Baozi-Pei.github.io/POF-Releases/assets/social.jpg">
+  <link rel="canonical" href="https://baozi-pei.github.io/Orbis/">
+  <meta property="og:image" content="https://baozi-pei.github.io/Orbis/assets/social.jpg">
   <meta property="og:type" content="website">
   <title>Orbis — Planetary mapping, segmentation and detection</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=theme-20261110">
@@ -20,20 +21,21 @@
 <header class="site-header">
   <a class="brand" href="#top" aria-label="Orbis home"><img src="assets/logo.png" width="37" height="37" alt=""><span>Orbis</span></a>
   <nav class="desktop-nav" aria-label="Main navigation">
-    <a href="#workbench" data-i18n="navProduct">Workbench</a><a href="#tutorial" data-i18n="navTutorial">Tutorials</a><a href="#workflow" data-i18n="navWorkflow">Training</a><a href="#about" data-i18n="navAbout">ECHO</a><a href="manual/en.html" data-manual-link data-i18n="navManual">User manual</a>
+    <a href="#workbench" data-i18n="navProduct">Workbench</a><a href="#tutorial" data-i18n="navTutorial">Tutorials</a><a href="#about" data-i18n="navAbout">ECHO</a><a href="manual/en.html" data-manual-link data-i18n="navManual">User manual</a>
   </nav>
   <div class="header-actions"><button class="language" id="language" type="button" aria-label="Switch to Chinese">中文</button><a class="nav-download" href="#download"><span data-i18n="navDownload">Download</span><svg class="download-glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button></div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#workbench" data-i18n="navProduct">Workbench</a><a href="#tutorial" data-i18n="navTutorial">Tutorials</a><a href="#workflow" data-i18n="navWorkflow">Training</a><a href="#about" data-i18n="navAbout">ECHO</a><a href="manual/en.html" data-manual-link data-i18n="navManual">User manual</a><a href="#download" data-i18n="navDownload">Download</a></nav>
 </header>
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="sky" aria-hidden="true"></div>
     <div class="hero-system" aria-hidden="true">
       <div class="hero-image"><img src="assets/mars-viking.jpg" width="2048" height="2048" fetchpriority="high" alt=""></div>
       <div class="orbit"><i></i></div>
     </div>
     <div class="container hero-frame">
       <div class="hero-content">
-        <p class="eyebrow"><span class="signal-dot"></span><span data-i18n="pofDefinition">Planetary mapping &nbsp; / &nbsp; 0.4.1 preview</span></p>
+        <p class="eyebrow"><span data-i18n="pofDefinition">Planetary mapping &nbsp; / &nbsp; 0.4.1 preview</span></p>
         <h1 id="hero-title" data-i18n="heroTitle1">Orbis</h1>
         <p class="hero-description" data-i18n="heroDescription">Annotate orbital images and map planetary landforms.</p>
         <div class="hero-cta">
@@ -44,8 +46,13 @@
       <div class="shortcuts">
         <a href="#tutorial" data-i18n="quickStart">Tutorials</a>
         <a href="#comparison" data-i18n="quickCompare">Benchmarks</a>
-        <a href="#workflow" data-i18n="quickTrain">Training</a>
-        <a class="scene-credit" href="credits.html#viking">Mars &nbsp; / &nbsp; Viking &nbsp; · &nbsp; NASA/JPL/USGS</a>
+        <a href="#workflow" data-i18n="quickTrain">Training guide</a>
+        <div class="scene-meta">
+          <a class="scene-credit" href="credits.html#viking">Mars &nbsp; / &nbsp; Viking</a>
+          <button class="motion-control" type="button" aria-label="Pause motion" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/><path d="M6 4L16 10 6 16Z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -154,7 +161,7 @@
 </main>
 <div class="end-scene">
   <div class="panorama"><img loading="lazy" src="assets/martian-dawn.webp" width="1837" height="1006" alt="Martian terrain seen by Curiosity"></div>
-<footer class="site-footer container"><div class="footer-brand"><a class="brand" href="#top"><img src="assets/logo.png" width="34" height="34" alt=""><span>Orbis</span></a><p data-i18n="lab">Developed by PAI · Southern University of Science and Technology</p></div><div class="footer-links"><a href="https://github.com/Baozi-Pei/POF-Releases" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a href="#tutorial" data-i18n="navTutorial">Tutorials</a><a href="manual/en.html" data-manual-link data-i18n="manual">User manual</a><a href="credits.html" data-i18n="credits">Image credits</a></div><p class="footer-bottom"><img src="assets/sustech-logo.png" width="1262" height="319" alt="SUSTech"><span>2026</span></p></footer>
+<footer class="site-footer container"><div class="footer-brand"><a class="brand" href="#top"><img src="assets/logo.png" width="34" height="34" alt=""><span>Orbis</span></a><p data-i18n="lab">Developed by PAI · Southern University of Science and Technology</p></div><div class="footer-links"><a href="https://github.com/Baozi-Pei/Orbis" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a href="#tutorial" data-i18n="navTutorial">Tutorials</a><a href="manual/en.html" data-manual-link data-i18n="manual">User manual</a><a href="credits.html" data-i18n="credits">Image credits</a></div><p class="footer-bottom"><img src="assets/sustech-logo.png" width="1262" height="319" alt="SUSTech"><span>2026</span></p></footer>
 </div>
 <dialog id="tutorial-dialog" class="tutorial-dialog" aria-labelledby="tutorial-dialog-title">
  <header class="tutorial-dialog-header">

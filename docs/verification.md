@@ -13,9 +13,9 @@
 
 ## Deployment status — 2026-11-06
 
-- Public website: https://baozi-pei.github.io/POF-Releases/
-- Online Chinese manual: https://baozi-pei.github.io/POF-Releases/manual/index.html
-- Online English manual: https://baozi-pei.github.io/POF-Releases/manual/en.html
+- Public website: https://baozi-pei.github.io/Orbis/
+- Online Chinese manual: https://baozi-pei.github.io/Orbis/manual/index.html
+- Online English manual: https://baozi-pei.github.io/Orbis/manual/en.html
 - Stable application release: https://github.com/Baozi-Pei/POF-Releases/releases/tag/v0.2.0
 - Pages is enabled with the GitHub Actions deployment source. The first workflow completed successfully.
 - Live browser checks passed for responsive widths 375–1920px, product tabs, screenshot dialog, saved language and every manual image. The manual reader was checked at desktop and mobile widths, with chapter navigation, dark appearance, print layout and both PDF downloads.

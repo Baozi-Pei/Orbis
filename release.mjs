@@ -1,4 +1,5 @@
-const RELEASE_ROOT = 'https://github.com/Baozi-Pei/POF-Releases/releases/download/';
+// The verified fallback currently points to the last public Workbench release.
+const repositories = ['Orbis', 'POF-Releases'];
 export function selectRelease(release) {
   const result = { version: 'GitHub Releases', installer: null, portable: null };
   if (!release || release.draft || release.prerelease || !Array.isArray(release.assets)) return result;
@@ -7,8 +8,9 @@ export function selectRelease(release) {
     if (!a || a.state !== 'uploaded' || !Number.isSafeInteger(a.size) || a.size <= 0 || typeof a.name !== 'string' || typeof a.browser_download_url !== 'string') return false;
     try {
       const url = new URL(a.browser_download_url);
-      const expected = `${RELEASE_ROOT}${encodeURIComponent(release.tag_name)}/${encodeURIComponent(a.name)}`;
-      return !url.search && !url.hash && decodeURI(url.href) === decodeURI(expected);
+      const assetPath = `${encodeURIComponent(release.tag_name)}/${encodeURIComponent(a.name)}`;
+      return !url.search && !url.hash && repositories.some(repo =>
+        decodeURI(url.href) === decodeURI(`https://github.com/Baozi-Pei/${repo}/releases/download/${assetPath}`));
     } catch { return false; }
   });
   result.installer = assets.find(a => a.name === "Orbis-Setup.exe") || assets.find(a => /(?:setup|installer).*\.exe$/i.test(a.name)) || null;
@@ -35,7 +37,10 @@ export async function discoverRelease({fetcher=globalThis.fetch, timeoutMs=6000,
     try {
       const response=await fetcher(url,{headers:{Accept:'application/json'},cache:'no-cache',signal:controller.signal});
       if (!response.ok) return null;
-      const selected=selectRelease(await response.json());
+      const data=await response.json();
+      const selected=selectRelease(Array.isArray(data)
+        ? data.find(release=>release && !release.draft && !release.prerelease)
+        : data);
       return selected.installer || selected.portable ? selected : null;
     } catch { return null; }
     finally {clearTimeout(timer);}
@@ -45,7 +50,7 @@ export async function discoverRelease({fetcher=globalThis.fetch, timeoutMs=6000,
   const snapshot=read(snapshotUrl).then(value=>{
     if(value && (!current || newer(value,current))) {current={...value,source:'snapshot'};onSnapshot(current);}
   });
-  const live=read('https://api.github.com/repos/Baozi-Pei/POF-Releases/releases/latest').then(value=>{
+  const live=read('https://api.github.com/repos/Baozi-Pei/Orbis/releases?per_page=10').then(value=>{
     if(value && (!current || newer(value,current) || value.version===current.version)) current={...value,source:'github'};
   });
   await Promise.all([snapshot,live]);

@@ -58,3 +58,13 @@ test('prefers Orbis over the compatibility installer and ignores the offline man
   assert.equal(result.installer.name, 'Orbis-Setup.exe');
   assert.equal(result.portable.name, 'Orbis-0.2.0-portable.zip');
 });
+
+test('Orbis serves new releases and preserves the last Workbench snapshot',async()=>{
+ const release=structuredClone(stable);
+ for (const item of release.assets) item.browser_download_url=item.browser_download_url.replace('POF-Releases','Orbis');
+ const result=await discoverRelease({fetcher:async url=>({
+  ok:true, json:async()=>String(url).includes('repos/Baozi-Pei/Orbis/releases') ? [{...release,draft:true},release] : stable
+ })});
+ assert.match(result.installer.browser_download_url,/Baozi-Pei\/Orbis\/releases/);
+ assert.equal(selectRelease(JSON.parse(JSON.stringify(release).replaceAll('/Orbis/', '/Orbis-backup/'))).installer,null);
+});

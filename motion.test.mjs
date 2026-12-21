@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { sceneMotion, readingProgress, satellitePosition } from './motion.mjs';
+import { visibleArc, sceneMotion, readingProgress, satellitePosition } from './motion.mjs';
 test('scene movement is bounded even outside the hero', () => {
  assert.deepEqual(sceneMotion(-100,900),sceneMotion(0,900));
  assert.deepEqual(sceneMotion(2000,900),sceneMotion(900,900));
@@ -34,5 +34,13 @@ test('navigation and accessibility references have unique destinations', () => {
  assert.equal(destinations.size, ids.length);
  for (const [,id] of page.matchAll(/(?:href="#|aria-(?:controls|labelledby)=")([^"]+)"/g)) {
   assert.ok(destinations.has(id), id);
+ }
+});
+
+test('the cropped orbit has room to travel on mobile and desktop',()=>{
+ for (const [width,height,diameter,cx,top,tilt] of [[1440,880,1843,1483,79,-12],[390,810,1260,455,437,-6]]) {
+  const [start,end]=visibleArc({width,height,cx,cy:top+.44*diameter,rx:.54*diameter,ry:.48*diameter,tilt:tilt*Math.PI/180,nav:74});
+  assert.ok(end-start > 20);
+  assert.ok(start>180 && end<295);
  }
 });

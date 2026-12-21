@@ -4,18 +4,24 @@
 
 | 内容 | 上传位置 | 什么时候需要更新 |
 | --- | --- | --- |
-| Windows 安装包 | `Baozi-Pei/POF-Releases` → Releases → 发布版本的附件 | 每次发布软件新版本 |
+| Windows 安装包 | `Baozi-Pei/Orbis` → Releases → 发布版本的附件 | 每次发布软件新版本 |
 | 便携 ZIP | 同一 Release 的附件 | 需要提供便携版时 |
 | 网页、使用手册和截图 | 本仓库 `main` 分支 | 修改网页或手册时 |
 
-仓库地址：https://github.com/Baozi-Pei/POF-Releases
+仓库地址：https://github.com/Baozi-Pei/Orbis
+
+## 旧版用户的过渡更新
+
+旧版安装器会检查下载链接里的仓库名和文件名。保留 `Baozi-Pei/POF-Releases` 的历史版本、最新正式版接口和原路径 `/POF-Releases/downloads.json`。
+
+首次公开新版时，在 Orbis 发布正式包。用同一份构建在旧仓库发布同版本号的 `POF-Workbench-Setup.exe`，并分别用各自仓库的链接及 SHA-256 更新两个站点的 downloads.json。过渡安装包中的更新器应已切换到 Orbis。用旧客户端验证升级和再次检查更新，再停止给旧仓库发新包。长期保留最后一份过渡安装包。未正式发布前，官网继续链接已核验的 0.3.43。
 
 ## 首次上线
 
 1. 将网站文件推送到仓库 `main`。
 2. 打开仓库 **Settings → Pages**，把发布来源设为 **GitHub Actions**。
 3. 在 **Actions → Publish Orbis website** 中确认部署成功。
-4. 访问 `https://Baozi-Pei.github.io/POF-Releases/`，检查首页和使用手册。
+4. 访问 `https://Baozi-Pei.github.io/Orbis/`，检查首页和使用手册。
 5. 按下述步骤发布第一个软件版本，再验证实际下载。
 
 上述是首次配置步骤。后续网页提交到 `main` 后会自动部署。

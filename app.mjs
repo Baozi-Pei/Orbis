@@ -2,9 +2,9 @@ import { installMotion } from './motion.mjs';
 import { discoverRelease } from './release.mjs';
 
 const zh = {
-  "quickStart": "交互教程",
-  "quickTrain": "模型训练",
-  "quickCompare": "模型对比",
+  "quickStart": "火星台地标注",
+  "quickTrain": "训练指南",
+  "quickCompare": "八款模型对比",
   "tutorialEntry": "交互教程",
   "tutorialHint": "火星台地标注与分割",
   "workflowEntry": "模型训练",
@@ -98,7 +98,7 @@ const zh = {
   "screenshotTitle": "Orbis · 界面预览",
   "screenshotNote": "审核和识别示例使用模拟数据。",
   "echoCompatibility": "旧版分割权重升级至 ECHO 后需要重新训练。影像与标注可以继续使用。",
-  "navAbout": "ECHO",
+  "navAbout": "ECHO 模型",
   "navManual": "使用手册",
   "paiShort": "行星与人工智能实验室 · PAI",
   "paiName": "行星与人工智能实验室 · PAI",
@@ -165,7 +165,7 @@ Object.assign(english, {
   "releaseReady": "Run the installer or unzip the portable edition.",
   "downloadInstaller": "Download installer",
   "downloadPortable": "Portable edition",
-  "navAbout": "ECHO",
+  "navAbout": "ECHO 模型",
   "navManual": "User manual",
   "paiShort": "Planetary and Artificial Intelligence Laboratory · PAI",
   "pofDefinition": "Planetary mapping  /  0.4.1 preview",
@@ -342,6 +342,7 @@ function renderRelease() {
  byId('installer-label').textContent = text('downloadInstaller');
  const newer=release?.installer?.name==='Orbis-Setup.exe';
  if(newer){
+  byId('all-releases').href='https://github.com/Baozi-Pei/Orbis/releases';
   document.querySelector('[data-i18n="downloadPanelTitle"]').textContent='Orbis';
   document.querySelector('[data-i18n="downloadDescription"]').textContent=language==='zh'?'下载 Orbis 的最新 Windows 正式版。':'Download the latest public version of Orbis for Windows.';
  }

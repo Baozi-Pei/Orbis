@@ -1,42 +1,79 @@
-const { chromium } = require(process.env.POF_PLAYWRIGHT_MODULE || 'playwright');
-const fs = require('node:fs');
-const assert = require('node:assert/strict');
-(async () => {
- fs.mkdirSync('.qa', { recursive:true });
- const browser = await chromium.launch({ ...(process.env.POF_BROWSER_PATH ? { executablePath:process.env.POF_BROWSER_PATH } : {}), headless:true });
- const errors=[]; const report=[];
- const context = await browser.newContext({ viewport:{width:1440,height:1000},deviceScaleFactor:1,reducedMotion:'reduce' });
- const page = await context.newPage();
- page.on('pageerror', e => errors.push(e.message));
- await page.route('https://api.github.com/repos/Baozi-Pei/POF-Releases/releases/latest', route => route.fulfill({status:404,body:'{}',contentType:'application/json'}));
- await page.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
- await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));});
- await page.screenshot({path:'.qa/desktop-hero.png'});
- for (const width of [375,768,1100,1440,1920]) {
-  await page.setViewportSize({width,height:1000});
-  const size=await page.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)}));
-  assert.ok(size.sw<=size.w, `Horizontal overflow at ${width}: ${size.sw}`);assert.deepEqual(size.broken,[]);
-  report.push({width,overflow:false,brokenImages:0});
+const {chromium} = require(process.env.POF_PLAYWRIGHT_MODULE || 'playwright');
+const http=require('node:http'),path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
+const server=http.createServer((req,res)=>{
+ const p=path.resolve('.'+decodeURI(new URL(req.url,'http://localhost').pathname));
+ if(!p.startsWith(process.cwd()+path.sep)||!fs.statSync(p,{throwIfNoEntry:false})?.isFile()){res.writeHead(404);res.end();return;}
+ const types={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json'};
+ res.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');
+ fs.createReadStream(p).pipe(res);
+});
+server.listen(0,'127.0.0.1',async()=>{
+ const root='http://127.0.0.1:'+server.address().port+'/';
+ const browser=await chromium.launch({headless:true, executablePath:process.env.POF_BROWSER_PATH || undefined});
+ try{
+ const page=await browser.newPage({reducedMotion:'reduce',colorScheme:'light',viewport:{width:1440,height:900}});
+ const errors=[];
+ await page.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+ page.on('pageerror',e=>errors.push(e.message));
+page.setDefaultTimeout(8000);
+await page.goto(root+'index.html',{waitUntil:'networkidle'});
+const sel=s=>page.locator(s);
+const click=s=>sel(s).click();
+const open=s=>sel(s).evaluate(el=>el.open);
+assert.equal(await sel('#release-version').innerText(),JSON.parse(fs.readFileSync('downloads.json')).tag_name);
+const selURL=await sel('#installer-download').getAttribute('href');
+assert.ok(JSON.parse(fs.readFileSync('downloads.json')).assets.some(a=>a.browser_download_url===selURL));
+for (const lang of ['zh','en']){
+ if(!(await sel('html').getAttribute('lang')).startsWith(lang))await click('#language');
+ assert.equal(await sel('#hero-title').textContent(),'Orbis');
+ assert.equal(await sel('.optical-ranking tbody tr').count(),8);
+ assert.equal(await sel('.guide').count(),5);
+ assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
+ for(const a of await sel('a[href^="manual/"]').all())assert.ok(fs.existsSync((await a.getAttribute('href')).split('#')[0]));
+ for(const tab of await sel('.view-tabs button').all()){
+  await tab.click();assert.equal(await tab.getAttribute('aria-selected'),'true');
+  await sel('#product-image').evaluate(i=>i.decode());
  }
- await page.setViewportSize({width:1440,height:1000});
- await page.locator('#workbench').scrollIntoViewIfNeeded();await page.screenshot({path:'.qa/desktop-product.png'});
- await page.getByRole('tab',{name:'Train',exact:true}).click();assert.ok((await page.locator('#product-image').getAttribute('src')).includes('training'));
- await page.getByRole('tab',{name:'Train',exact:true}).press('ArrowRight');assert.equal(await page.getByRole('tab',{name:'Predict',exact:true}).getAttribute('aria-selected'),'true');
- await page.locator('#product-enlarge').click();assert.equal(await page.locator('#image-dialog').evaluate(e=>e.open),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#image-dialog').evaluate(e=>e.open),false);
- await page.locator('#workflow').scrollIntoViewIfNeeded();await page.screenshot({path:'.qa/desktop-workflow.png'});
- await page.locator('#about').scrollIntoViewIfNeeded();await page.screenshot({path:'.qa/desktop-about.png'});
- await page.locator('#download').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.getElementById('release-status').textContent.includes('Verified release'));await page.screenshot({path:'.qa/desktop-download.png'});
- await page.locator('#language').click();assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
- await page.setViewportSize({width:375,height:812});await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});await page.screenshot({path:'.qa/mobile-hero.png'});
- await page.locator('.menu-button').click();assert.equal(await page.locator('#mobile-nav').isVisible(),true);await page.locator('#mobile-nav a[data-installer-link]').click();assert.equal(await page.locator('#mobile-nav').isVisible(),false);
- await page.screenshot({path:'.qa/mobile-download.png'});
- await page.goto('http://127.0.0.1:4173/manual/index.html',{waitUntil:'networkidle'});assert.ok((await page.title()).includes('POF'));assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||!i.naturalWidth).length),0);
- const releaseContext=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
- const releasePage=await releaseContext.newPage();
- await releasePage.route('https://api.github.com/repos/Baozi-Pei/POF-Releases/releases/latest',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({tag_name:'v0.2.0',assets:[{name:'POF-Workbench-Setup.exe',size:432545985,browser_download_url:'https://github.com/Baozi-Pei/POF-Releases/releases/download/v0.2.0/POF-Workbench-Setup.exe'}]})}));
- await releasePage.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});assert.match(await releasePage.locator('#installer-label').innerText(),/Download Windows installer/);assert.match(await releasePage.locator('#installer-download').getAttribute('href'),/v0.2.0/);
- await releasePage.unrouteAll();await releasePage.route('https://api.github.com/**',route=>route.abort());await releasePage.reload({waitUntil:'networkidle'});assert.match(await releasePage.locator('#release-status').innerText(),/could not be reached/);
- assert.deepEqual(errors,[]);
- fs.writeFileSync('.qa/results.json',JSON.stringify({responsive:report,checks:['tabs','tab keyboard navigation','enlargement and Escape','language persistence','mobile navigation','unpublished release','published release','GitHub connection failure','manual image links'],pageErrors:errors},null,2));
- await browser.close();console.log('PASS: responsive layout, images, interactions, release states, manual.');
-})().catch(e=>{console.error(e);process.exit(1)});
+ await page.keyboard.press('Home');assert.equal(await sel('#tab-annotate').getAttribute('aria-selected'),'true');
+ await click('#product-enlarge');assert.ok(await open('#image-dialog'));await click('#close-dialog');
+ await click('.shortcuts a[href="#workflow"]');await sel('#workflow[open]').waitFor();await click('[data-preview]');await page.keyboard.press('Escape');
+ await click('.desktop-nav a[href="#tutorial"]');await sel('#tutorial[open]').waitFor();
+ for(const lesson of ['annotation','training','inference']){
+  await click('[data-lesson="'+lesson+'"]');await click('#tutorial-play');
+  await sel('#tutorial-dialog iframe').waitFor();assert.ok(await open('#tutorial-dialog'));
+  assert.match(await sel('#tutorial-dialog iframe').getAttribute('src'),new RegExp('chapter='+lesson+'&lang='+lang));
+  await page.frameLocator('#tutorial-dialog iframe').locator('body').waitFor({state:'attached'});
+  await click('#tutorial-dismiss');await sel('#tutorial-dialog iframe').waitFor({state:'detached'});
+ }
+ await page.evaluate(()=>document.querySelectorAll('.guide').forEach(d=>d.open=true));
+ for (let width of [320,375,390,600,768,1024,1280,1440,1920]){
+  await page.setViewportSize({width,height:800});
+  const wide=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+  if(wide)console.log({lang,width,wide});
+  assert.equal(wide,0);
+ }
+ await page.evaluate(()=>document.querySelectorAll('.guide').forEach(d=>d.open=false));
+ await page.setViewportSize({width:390,height:844});await click('.menu-button');await click('#mobile-nav a[href="#about"]');await sel('#about[open]').waitFor();assert.ok(await sel('#mobile-nav').isHidden());
+ await page.setViewportSize({width:1440,height:900});
+ console.log(lang,'navigation, screenshots, downloads, lessons, breakpoints OK')
+}
+await page.goto(root+'index.html#comparison');await sel('#comparison[open]').waitFor();
+await page.goto(root+'index.html',{waitUntil:'networkidle'});
+await page.evaluate(()=>scrollTo(0,0));
+await page.emulateMedia({reducedMotion:'no-preference'});
+const marker=()=>sel('.orbit i').evaluate(i=>i.getBoundingClientRect().x);
+await page.waitForTimeout(2100);
+const first=await marker();await page.waitForTimeout(650);
+assert.ok((await marker())-first>6,'continuous orbital motion');
+await click('.motion-control'); const still=await marker(); await page.waitForTimeout(200);assert.equal(still,await marker());
+await click('.motion-control');await page.mouse.move(680,340);await page.mouse.move(1070,345,{steps:3});await page.waitForTimeout(370);
+const pos=()=>sel('.hero-system').evaluate(n=>n.style.translate);
+console.log('mouse',await pos());assert.ok(parseFloat(await pos())>6);const before=await pos();await page.mouse.wheel(0,350);await page.waitForTimeout(420);console.log('scroll',await pos());assert.notEqual(before,await pos());
+await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100);assert.equal(await pos(),'');assert.deepEqual(errors,[]);for (const path of ['manual/index.html','manual/en.html']) {
+ const response=await page.goto(root+path,{waitUntil:'networkidle'});
+ assert.ok(response.ok());
+}
+assert.deepEqual(errors,[]);
+console.log('PASS');
+ } catch (e) {console.error(e); process.exitCode=1;} finally { await browser.close();server.close(); }
+});

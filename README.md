@@ -2,9 +2,11 @@
 
 Public product website, installers, updates and release notes. This repository does **not** contain the Orbis desktop application's source code.
 
+[Orbis](https://github.com/Baozi-Pei/Orbis) is the main repository. Previous Workbench clients still use [POF-Releases](https://github.com/Baozi-Pei/POF-Releases) for release metadata and historical downloads.
+
 ## Website
 
-Visit **https://baozi-pei.github.io/POF-Releases/** for the product website and online manual. Download Windows packages from [the latest stable release](https://github.com/Baozi-Pei/POF-Releases/releases/latest).
+Visit **https://baozi-pei.github.io/Orbis/** for the product website and online manual. The current public installer is hosted on the [legacy update channel](https://github.com/Baozi-Pei/POF-Releases/releases/latest).
 
 - Cinematic Mars imagery with original NASA credits and publication dates.
 - Actual Orbis interface previews for review, model selection, settings and batch detection.
@@ -42,7 +44,7 @@ node --test release.test.mjs motion.test.mjs
 
 Open `http://localhost:4173/`. A local HTTP server is required for browser ES modules.
 
-`qa.cjs` is an optional Playwright browser check. Install Playwright in your own development environment and set `POF_BROWSER_PATH` if necessary. Public deployments require no npm install or frontend build.
+`qa.cjs` is an optional Playwright browser check. Run `node qa.cjs` with Playwright installed. Set `POF_BROWSER_PATH` if necessary. Public deployments require no npm install or frontend build.
 
 ## Credits
 
