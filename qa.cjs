@@ -74,6 +74,22 @@ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100)
  assert.ok(response.ok());
 }
 assert.deepEqual(errors,[]);
+// Reproduce the 4K desktop at 150% Windows scaling with an empty image cache.
+const hidpi=await browser.newPage({viewport:{width:2536,height:1290},deviceScaleFactor:1.5,locale:'en'});
+const requests=[];
+await hidpi.route('**/*',route=>{
+ const url=route.request().url();
+ if (url.includes('/assets/mars-viking')) requests.push(url);
+ return url.startsWith(root) ? route.continue() : route.abort();
+});
+await hidpi.goto(root+'index.html',{waitUntil:'domcontentloaded'});
+const source=await hidpi.locator('.hero-image img').evaluate(async img=>{
+ await img.decode();
+ return img.currentSrc;
+});
+assert.ok(source.endsWith('/mars-viking-6787.jpg'),source);
+assert.deepEqual(requests,[source], 'preload and img should fetch one matching resolution');
+await hidpi.close();
 console.log('PASS');
  } catch (e) {console.error(e); process.exitCode=1;} finally { await browser.close();server.close(); }
 });

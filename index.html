@@ -12,7 +12,10 @@
   <meta property="og:type" content="website">
   <title>Orbis — Planetary mapping, segmentation and detection</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=theme-20261110">
-  <link rel="preload" href="assets/mars-viking.jpg" as="image" fetchpriority="high">
+  <!-- The globe is max(1260px, 128vw) at 1.012 scale, including its offscreen area. -->
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="assets/mars-viking.jpg 2048w, assets/mars-viking-3072.jpg 3072w, assets/mars-viking-4096.jpg 4096w, assets/mars-viking-6787.jpg 6787w"
+        imagesizes="(max-width: 984px) 1276px, 129.54vw">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.mjs"></script>
 </head>
@@ -30,7 +33,11 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="sky" aria-hidden="true"></div>
     <div class="hero-system" aria-hidden="true">
-      <div class="hero-image"><img src="assets/mars-viking.jpg" width="2048" height="2048" fetchpriority="high" alt=""></div>
+      <div class="hero-image">
+        <img src="assets/mars-viking.jpg" width="6787" height="6787" fetchpriority="high"
+             srcset="assets/mars-viking.jpg 2048w, assets/mars-viking-3072.jpg 3072w, assets/mars-viking-4096.jpg 4096w, assets/mars-viking-6787.jpg 6787w"
+             sizes="(max-width: 984px) 1276px, 129.54vw" alt="">
+      </div>
       <div class="orbit"><i></i></div>
     </div>
     <div class="container hero-frame">

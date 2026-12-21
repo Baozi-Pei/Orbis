@@ -165,7 +165,7 @@ Object.assign(english, {
   "releaseReady": "Run the installer or unzip the portable edition.",
   "downloadInstaller": "Download installer",
   "downloadPortable": "Portable edition",
-  "navAbout": "ECHO 模型",
+  "navAbout": "ECHO model",
   "navManual": "User manual",
   "paiShort": "Planetary and Artificial Intelligence Laboratory · PAI",
   "pofDefinition": "Planetary mapping  /  0.4.1 preview",
