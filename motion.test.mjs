@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sceneMotion, readingProgress } from './motion.mjs';
+import { sceneMotion, readingProgress, satellitePosition } from './motion.mjs';
 test('scene movement is bounded even outside the hero', () => {
  assert.deepEqual(sceneMotion(-100,900),sceneMotion(0,900));
  assert.deepEqual(sceneMotion(2000,900),sceneMotion(900,900));
@@ -16,4 +16,12 @@ test('reading progress handles short pages and invalid geometry',()=>{
  assert.equal(readingProgress(-10,1000,800),0);
  assert.equal(readingProgress(NaN,1000,800),0);
  assert.ok(Number.isFinite(sceneMotion(NaN,0).landscape));
+});
+
+test('the marker follows the elliptical track during entry and scroll', () => {
+ for (let angle=222; angle<=262; angle++) {
+  const {x,y} = satellitePosition(angle);
+  assert.ok(Math.abs(Math.hypot(x-50,y-50)-50) < 1e-8);
+  assert.ok(y < 17);
+ }
 });

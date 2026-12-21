@@ -1,63 +1,83 @@
 const unit = value => Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
+
 export function sceneMotion(scroll, height, narrow = false) {
- const progress = unit(scroll / Math.max(1, height));
- return { landscape: progress * (narrow ? 22 : 58), wordmark: progress * (narrow ? 76 : 230) };
+ const depth = unit(scroll / Math.max(1, height));
+ const distance = depth * (narrow ? 60 : 160);
+ return { landscape: distance, wordmark: distance * 1.45 };
 }
+
+export function satellitePosition(degrees) {
+ const angle = degrees * Math.PI / 180;
+ return { x: 50 + 50 * Math.cos(angle), y: 50 + 50 * Math.sin(angle) };
+}
+
 export function readingProgress(scroll, height, viewport) {
  return height > viewport ? unit(scroll / (height - viewport)) : 0;
 }
+
 export function installMotion() {
- const root = document.documentElement;
- const media = matchMedia('(prefers-reduced-motion: reduce)');
  const hero = document.querySelector('.hero');
  if (!hero) return;
- const wordmark = document.querySelector('.hero-monogram');
- const landscape = document.querySelector('.hero-image img');
- const foreground = document.querySelector('.hero-foreground');
- const workflow = document.querySelector('#workflow');
- const steps = [...document.querySelectorAll('.workflow-steps li')];
- const progress = document.createElement('div');
- progress.className = 'reading-progress'; progress.setAttribute('aria-hidden','true');
- document.querySelector('.site-header').append(progress);
- let pending = false;
- function paint() {
-  pending = false;
-  const y = scrollY;
-  progress.style.transform = `scaleX(${readingProgress(y, root.scrollHeight, innerHeight)})`;
-  if (media.matches) {
-   for (const el of [wordmark, landscape, foreground]) el?.style.removeProperty('transform');
-   return;
-  }
-  const scene = sceneMotion(y, hero.offsetHeight, innerWidth < 768);
-  // The photo and its clipped foreground must always use the same transform.
-  const shared = `translate3d(0,${scene.landscape}px,0) scale(1.015)`;
-  landscape.style.transform = shared; foreground.style.transform = shared;
-  wordmark.style.transform = `translate3d(0,${scene.wordmark}px,0)`;
-  // Keep the active step tied to the actual row entering the reading zone. The
-  // previous section-wide formula compressed all three rows into a short span,
-  // so the page could appear to jump straight to step 03.
-  // Place the reading anchor below the heading. This gives the first row a
-  // visible dwell period instead of activating it only as it exits the top.
-  const anchor = innerHeight * .6;
-  let current = 0;
-  steps.forEach((step, i) => {
-   const rect = step.getBoundingClientRect();
-   if (rect.top + rect.height / 2 <= anchor) current = i;
-  });
-  steps.forEach((step, i) => step.classList.toggle('is-current', i === current));
+ const system = hero.querySelector('.hero-system');
+ const surface = system.querySelector('img');
+ const orbit = system.querySelector('.orbit');
+ const satellite = orbit.querySelector('i');
+ const title = hero.querySelector('.hero-content');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const fine = matchMedia('(pointer: fine) and (hover: hover)');
+ const narrow = matchMedia('(max-width: 720px)');
+ let x = 0, y = 0, targetX = 0, targetY = 0;
+ let frame = 0, previous = 0, height = hero.offsetHeight;
+ let start = reduced.matches || scrollY > 0 ? null : performance.now();
 
+ function request() {
+  if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);
  }
- function schedule() { if (!pending) { pending = true; requestAnimationFrame(paint); } }
- root.classList.toggle('cinematic-motion', !media.matches);
- if (!media.matches && wordmark.animate) {
-  wordmark.animate([{translate:'0 110px',opacity:0},{translate:'0 0',opacity:1}],{duration:1500,easing:'cubic-bezier(.16,1,.3,1)'});
-  document.querySelector('.hero-content').animate([{translate:'0 24px',opacity:0},{translate:'0 0',opacity:1}],{duration:1000,delay:160,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'});
+
+ function paint(now) {
+  frame = 0;
+  const k = 1 - Math.exp(-Math.min(64, now - previous) / 135);
+  previous = now;
+  x += (targetX - x) * k;
+  y += (targetY - y) * k;
+  const depth = unit(scrollY / height);
+  const {landscape, wordmark} = sceneMotion(scrollY, height, narrow.matches);
+  const entry = start === null ? 0 : (1 - unit((now - start) / 1550)) ** 3;
+  if (!entry) start = null;
+
+  // The photo turns inside the stationary lighting mask. The orbit is nearer the viewer.
+  system.style.translate = x * 8 + 'px ' + (landscape + y * 6) + 'px';
+  surface.style.rotate = (depth * 3 + x * .35 - entry * 1.2) + 'deg';
+  title.style.transform = 'translateY(' + wordmark * .14 + 'px)';
+  orbit.style.translate = x * 12 + 'px ' + (wordmark - landscape + y * 10) + 'px';
+  orbit.style.rotate = (depth * 1.5 + y * .38) + 'deg';
+  const point = satellitePosition((narrow.matches ? 251 : 232) + depth * 9 - entry * 7 + x * 1.5);
+  satellite.style.left = point.x + '%';
+  satellite.style.top = point.y + '%';
+  if (depth < 1 && (entry || Math.abs(targetX - x) + Math.abs(targetY - y) > .002)) request();
  }
- addEventListener('scroll', schedule, {passive:true}); addEventListener('resize',schedule,{passive:true});
- media.addEventListener('change',()=>{
-  root.classList.toggle('cinematic-motion', !media.matches);
-  if (media.matches) document.getAnimations().forEach(animation=>animation.cancel());
-  paint();
+
+ function resetPointer() {
+  targetX = targetY = 0;
+  request();
+ }
+ hero.addEventListener('pointermove', event => {
+  if (reduced.matches || narrow.matches || !fine.matches || event.pointerType !== 'mouse') return;
+  targetX = 2 * unit(event.clientX / innerWidth) - 1;
+  targetY = 2 * unit(event.clientY / innerHeight) - 1;
+  request();
  });
- paint();
+ hero.addEventListener('pointerleave', resetPointer);
+ window.addEventListener('blur', resetPointer);
+ window.addEventListener('scroll', () => { if (scrollY <= height + innerHeight) request(); }, {passive:true});
+ window.addEventListener('resize', () => { height = hero.offsetHeight; resetPointer(); });
+ reduced.addEventListener('change', () => {
+  cancelAnimationFrame(frame);
+  frame = x = y = targetX = targetY = 0;
+  start = null;
+  system.style.translate = surface.style.rotate = title.style.transform = '';
+  orbit.style.translate = orbit.style.rotate = satellite.style.left = satellite.style.top = '';
+  request();
+ });
+ request();
 }
