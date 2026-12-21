@@ -28,6 +28,7 @@ for (const lang of ['zh','en']){
  assert.equal(await sel('#hero-title').textContent(),'Orbis');
  assert.equal(await sel('.optical-ranking tbody tr').count(),8);
  assert.equal(await sel('.guide').count(),5);
+ assert.deepEqual(await sel('[data-field-guide]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),Array(3).fill('manual/guide-'+lang+'.html'));
  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
  for(const a of await sel('a[href^="manual/"]').all())assert.ok(fs.existsSync((await a.getAttribute('href')).split('#')[0]));
  for(const tab of await sel('.view-tabs button').all()){
@@ -72,6 +73,27 @@ console.log('mouse',await pos());assert.ok(parseFloat(await pos())>6);const befo
 await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100);assert.equal(await pos(),'');assert.deepEqual(errors,[]);for (const path of ['manual/index.html','manual/en.html']) {
  const response=await page.goto(root+path,{waitUntil:'networkidle'});
  assert.ok(response.ok());
+}
+assert.deepEqual(errors,[]);
+for (const lang of ['zh','en']) {
+ await page.goto(root+'manual/guide-'+lang+'.html');
+ assert.equal(await sel('section').count(),18);
+ assert.deepEqual(await page.evaluate(()=>[...document.links].filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))).map(a=>a.href)),[]);
+ await sel('.shot img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
+ for (const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:850});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+' guide overflow '+width);
+  if(width<951)await click('.menu');
+  await click('nav [href="#profile"]');
+  assert.ok(page.url().endsWith('#profile'));
+  await click('#profile .shot');
+  await sel('dialog[open] img').evaluate(img=>img.decode());
+  await page.keyboard.press('Escape');
+  await sel('dialog[open]').waitFor({state:'detached'});
+  if(width<951)await page.evaluate(()=>window.scrollTo(0,0));
+ }
+ await click('.lang');
+ assert.ok(page.url().endsWith('guide-'+(lang==='zh'?'en':'zh')+'.html#profile'));
 }
 assert.deepEqual(errors,[]);
 // Reproduce the 4K desktop at 150% Windows scaling with an empty image cache.

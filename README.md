@@ -13,6 +13,7 @@ Visit **https://baozi-pei.github.io/Orbis/** for the product website and online 
 - English / Chinese language switch with saved preference.
 - Responsive layouts, keyboard navigation and reduced-motion support.
 - Downloads use a verified same-origin `downloads.json` snapshot, refreshed from the latest stable GitHub Release when its API is reachable. Drafts, incomplete uploads and zero-byte files are not advertised. Primary links download the installer directly, including when JavaScript is disabled.
+- Orbis 0.4.4 preview field guide in [English](manual/guide-en.html) and [Chinese](manual/guide-zh.html), illustrated with synthetic examples.
 - Illustrated manuals in English and Chinese, online and in PDF.
 - English and Chinese architecture descriptions and manuals cover the current ECHO segmentation core, optional measured DEM context and saved inference-scale recipes. See [the architecture content notes](docs/echo-architecture.md).
 

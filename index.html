@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080809">
-  <meta name="description" content="Orbis for Windows. Annotate planetary imagery, train models and map landforms. Preview Orbis 0.4.1 or download the stable POF Workbench release.">
+  <meta name="description" content="Orbis for Windows. Annotate planetary imagery, train models and map landforms. Preview Orbis 0.4.4 or download the stable POF Workbench release.">
   <meta property="og:title" content="Orbis — Planetary mapping, segmentation and detection">
   <meta property="og:description" content="Annotate planetary images, train segmentation models and process image collections in one desktop workbench.">
   <link rel="canonical" href="https://baozi-pei.github.io/Orbis/">
@@ -42,7 +42,7 @@
     </div>
     <div class="container hero-frame">
       <div class="hero-content">
-        <p class="eyebrow"><span data-i18n="pofDefinition">Planetary mapping &nbsp; / &nbsp; 0.4.1 preview</span></p>
+        <p class="eyebrow"><span data-i18n="pofDefinition">Planetary mapping  /  0.4.4 preview</span></p>
         <h1 id="hero-title" data-i18n="heroTitle1">Orbis</h1>
         <p class="hero-description" data-i18n="heroDescription">Annotate orbital images and map planetary landforms.</p>
         <div class="hero-cta">
@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="shortcuts">
-        <a href="#tutorial" data-i18n="quickStart">Tutorials</a>
+        <a href="manual/guide-en.html" data-field-guide data-i18n="quickStart">0.4.4 field guide</a>
         <a href="#comparison" data-i18n="quickCompare">Benchmarks</a>
         <a href="#workflow" data-i18n="quickTrain">Training guide</a>
         <div class="scene-meta">
@@ -74,9 +74,13 @@
   </section>
 <div class="guidebook container">
     <details class="guide" id="tutorial">
-      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l6 4-6 4Z M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0"/></svg><span id="tutorial-title" data-i18n="tutorialEntry">Interactive tutorials</span><small data-i18n="tutorialHint">Mapping Martian mesas</small></summary>
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l6 4-6 4Z M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0"/></svg><span id="tutorial-title" data-i18n="tutorialEntry">Tutorials</span><small data-i18n="tutorialHint">Field guide and interactive lessons</small></summary>
       <div class="guide-content">
-        <p data-i18n="tutorialIntro">Choose a lesson to practice. The tutorials use an earlier release. See the manual for current controls.</p>
+        <div class="field-intro">
+          <a class="study-link" href="manual/guide-en.html" data-field-guide data-i18n="guide044">Open the 0.4.4 field guide →</a>
+          <p data-i18n="guideDesc">Use the demo to select a region, correct missed detections, plot an elevation profile and check accuracy.</p>
+        </div>
+        <p data-i18n="tutorialIntro">Practice mapping Martian mesas in the earlier interface below.</p>
       <div class="tutorial-grid">
         <div class="tutorial-theater">
           <div class="tutorial-screen" id="tutorial-screen">
@@ -161,7 +165,7 @@
     </details>
 </div>
   <section class="download-section" id="download" aria-labelledby="download-title">
-    <div class="container download-layout"><div class="download-intro"><p class="eyebrow" data-i18n="downloadEyebrow">Downloads & documentation</p><h2 id="download-title" data-i18n="downloadTitle">Windows downloads</h2><p class="section-description" data-i18n="downloadDescription">The current download is POF Workbench 0.3.43. Detection and regional review are available only in the Orbis 0.4.1 preview.</p><span class="os-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5 10.5 3.3v8H2zm10-1.4L22 1.7v9.6H12zM2 12.8h8.5v8L2 19.6zm10 0h10v9.5l-10-1.4z"/></svg>Windows 10 / 11 · 64-bit</span><a class="manual-feature" href="manual/en.html" data-manual-link><svg class="arrow-icon manual-symbol" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg><div><strong data-i18n="manualFeatureTitle">Orbis 0.4.1 manual</strong><span data-i18n="manualFeatureDescription">Explore annotation, training, inference and review in the preview.</span></div></a></div>
+    <div class="container download-layout"><div class="download-intro"><p class="eyebrow" data-i18n="downloadEyebrow">Downloads & documentation</p><h2 id="download-title" data-i18n="downloadTitle">Windows downloads</h2><p class="section-description" data-i18n="downloadDescription">The public download is POF Workbench 0.3.43. The guide previews detection, regional review and survey tools in the Orbis 0.4.4 test build.</p><span class="os-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5 10.5 3.3v8H2zm10-1.4L22 1.7v9.6H12zM2 12.8h8.5v8L2 19.6zm10 0h10v9.5l-10-1.4z"/></svg>Windows 10 / 11 · 64-bit</span><a class="manual-feature" href="manual/guide-en.html" data-field-guide><svg class="arrow-icon manual-symbol" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg><div><strong data-i18n="manualFeatureTitle">Orbis 0.4.4 field guide</strong><span data-i18n="manualFeatureDescription">18 worked examples with screenshots in English and Chinese.</span></div></a></div>
       <div class="download-panel"><div class="release-top"><span class="eyebrow" data-i18n="releaseLabel">LATEST PUBLIC RELEASE</span><span class="release-version" id="release-version">v0.3.43</span></div><h3 data-i18n="downloadPanelTitle">POF Workbench</h3><p class="release-status" id="release-status" role="status" aria-live="polite" data-i18n="releaseChecking">Windows installer · v0.3.43</p><a class="button button-primary download-main" id="installer-download" data-installer-link href="https://github.com/Baozi-Pei/POF-Releases/releases/download/v0.3.43/POF-Workbench-Setup.exe"><span id="installer-label" data-i18n="downloadInstaller">Download installer</span><svg class="download-glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></a><a class="portable-link" id="portable-download" href="https://github.com/Baozi-Pei/POF-Releases/releases/download/v0.3.43/POF-Workbench-ECHO-0.3.43-portable.zip" target="_blank" rel="noopener noreferrer"><span data-i18n="downloadPortable">Portable edition</span><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg></a><p class="release-status" data-i18n="echoCompatibility">Keep your original imagery and labels. Models trained before ECHO require retraining.</p><a id="all-releases" href="https://github.com/Baozi-Pei/POF-Releases/releases" data-i18n="allReleases">Release history</a><div class="download-facts"><div><span data-i18n="runtimeLabel">BASE RUNTIME</span><p data-i18n="runtimeValue">Included. No Python setup.</p></div><div><span data-i18n="gpuLabel">GPU ACCELERATION</span><p data-i18n="gpuValue">Optional download in Settings.</p></div><div><span data-i18n="updatesLabel">UPDATES</span><p data-i18n="updatesValue">Delivered through GitHub Releases.</p></div></div><a class="manual-download" href="manual/Orbis-Manual-EN.pdf" data-manual-download download><span data-i18n="downloadManual">Orbis 0.4.1 manual · PDF</span><svg class="download-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M3 14h10"/></svg></a>
       <a class="manual-download" href="manual/POF-Workbench-Manual-EN.pdf" data-legacy-download download><span data-i18n="legacyManual">POF 0.3.43 manual · PDF</span><svg class="download-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M3 14h10"/></svg></a></div></div>
   </section>

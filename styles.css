@@ -369,3 +369,7 @@ dialog::backdrop{background:#050607de}
  .product-details p{font-size:14px}
  .guidebook{margin-top:10px}
 }
+
+.guide-content .field-intro{border-bottom:1px solid var(--line,#383a3c);padding:0 0 24px;margin:0 0 24px}
+.guide-content .field-intro a{font-size:clamp(19px,2.2vw,28px);margin:0 0 8px;display:inline-block;line-height:1.35}
+.guide-content .field-intro p{color:#bfc1c5;margin:0;max-width:65ch;line-height:1.65}

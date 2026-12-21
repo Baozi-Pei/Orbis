@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbis field guide · 0.4.4</title>
+<link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="guide-044/guide.css"><script defer src="guide-044/guide.js"></script></head>
+<body><div class="shell"><nav id="toc"><div class="brandline"><a class="logo" href="../index.html" title="Orbis home"><img src="../assets/logo.png" alt="">Orbis</a><a class="lang" href="guide-zh.html">中文</a><button class="menu" aria-expanded="false">Contents</button></div>
+<a href="#start">Orbis field guide · 0.4.4</a>
+<h3>Try the demo</h3>
+<a href="#stats"><small>01</small>Run your first analysis</a>
+<a href="#stats-result"><small>02</small>Read the survey report</a>
+<a href="#review"><small>03</small>Check individual predictions</a>
+<a href="#coverage"><small>04</small>Look for missed features</a>
+<a href="#profile"><small>05</small>Draw a terrain profile</a>
+<h3>Prepare your data</h3>
+<a href="#project"><small>06</small>Organize a project</a>
+<a href="#map"><small>07</small>Select a study area</a>
+<a href="#label-home"><small>08</small>Choose a label type</a>
+<a href="#seg-label"><small>09</small>Trace a boundary</a>
+<a href="#box-label"><small>10</small>Draw a rotated box</a>
+<h3>Train and predict</h3>
+<a href="#models"><small>11</small>Choose a model</a>
+<a href="#train"><small>12</small>Train a segmentation model</a>
+<a href="#predict"><small>13</small>Predict landform outlines</a>
+<a href="#detect-train"><small>14</small>Train an object detector</a>
+<a href="#detect-predict"><small>15</small>Locate individual objects</a>
+<h3>Validate and export</h3>
+<a href="#accuracy"><small>16</small>Compare segmentation masks</a>
+<a href="#accuracy-result"><small>17</small>Interpret the scores</a>
+<a href="#boxes"><small>18</small>Verify detections</a></nav>
+<main><header id="start"><div class="meta">ORBIS　/　0.4.4 PREVIEW</div><h1>Orbis field guide</h1><p>This guide covers the 0.4.4 test build. The public 0.3.43 installer lacks the new survey tools. To get started in the test build, inspect the simulated craters, check the statistics and draw an elevation profile. No training is needed.</p>
+<div class="jump"><a href="#stats">Try the demo ↓</a><a href="#project">Use my images</a><a href="#map">Select a region</a><a href="#models">Choose a model</a><a href="#review">Review results</a><a href="#accuracy">Check accuracy</a></div>
+<p>Use segmentation to measure outlines and areas. Use detection to locate and count objects. If you already have polygons in a GPKG or SHP file, skip to Landforms.</p>
+<p class="hint">Press Ctrl + F to find a topic. Click an image to enlarge it and Esc to close it. File paths in the demo will differ from yours.</p></header>
+<section id="stats">
+    <div class="meta">01 / 18　·　Try the demo</div>
+    <h2>Run your first analysis</h2><p class="path">Evaluation & stats → Landforms</p>
+    <ol><li>In the 0.4.4 test build, open Mars · DEMO or create a project in Evaluation &amp; stats → Demo.</li><li>Select results.gpkg for the outlines and terrain.tif for elevation. Keep the survey area at 629.1456 km².</li><li>Set the figure language and click Analyze. Leave overlap removal off for this exercise.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Run your first analysis"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-stats.png" alt="Run your first analysis"></button>
+    <p class="note">The six simulated images and their predictions are for practice only.</p>
+    </section>
+<section id="stats-result">
+    <div class="meta">02 / 18　·　Try the demo</div>
+    <h2>Read the survey report</h2><p class="path">Evaluation & stats → Landforms</p>
+    <ol><li>Expect 72 polygons covering about 53.93 km² in total.</li><li>Density uses the full survey area. Dividing 72 by 629.1456 gives 0.1144 objects per km². Median distance to the nearest other centroid is about 1.73 km.</li><li>Open Survey report to read or print it. Open results contains plots, tables and enriched.gpkg.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Read the survey report"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-stats-result.png" alt="Read the survey report"></button>
+    <p class="note">If you do not know your survey area, leave it blank.</p>
+    </section>
+<section id="review">
+    <div class="meta">03 / 18　·　Try the demo</div>
+    <h2>Check individual predictions</h2><p class="path">Review → Object list</p>
+    <ol><li>Select a row. Compare the highlighted boundary with the image.</li><li>A accepts a candidate, D rejects it and R restores pending status. Ctrl or Shift selects multiple rows. Decisions save automatically.</li><li>Export accepted objects to get accepted.gpkg and review.csv, or send them to statistics.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Check individual predictions"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-review.png" alt="Check individual predictions"></button>
+    <p class="note">Reviewing only the predicted objects cannot reveal missed features. Check coverage too.</p>
+    </section>
+<section id="coverage">
+    <div class="meta">04 / 18　·　Try the demo</div>
+    <h2>Look for missed features</h2><p class="path">Review → Coverage</p>
+    <ol><li>Select a grid cell. Grey means unchecked, blue sampled, green fully checked and black outside coverage. Scroll to zoom and Shift-drag to pan.</li><li>Use the tool menu to add or redraw a polygon. Click vertices, right-click to undo a point and apply. Ctrl-select to merge, or cut across a feature to split it.</li><li>Review new and revised objects in the list. Negative IDs mark manual edits. Mark a cell complete only after inspecting the entire cell.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Look for missed features"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-coverage.png" alt="Look for missed features"></button>
+    <p class="note">A reviewed region needs every valid cell checked and every candidate resolved before reporting full-area density.</p>
+    </section>
+<section id="profile">
+    <div class="meta">05 / 18　·　Try the demo</div>
+    <h2>Draw a terrain profile</h2><p class="path">Review → Coverage → Profile</p>
+    <ol><li>Choose a profile within one cell or across cells. Click two endpoints on opposite sides of a crater.</li><li>Apply and choose terrain.tif. Both distance along the line and elevation are in metres.</li><li>Find profile.svg and profile.csv in the profile folder. Gaps can indicate missing elevation data.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Draw a terrain profile"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-profile.png" alt="Draw a terrain profile"></button>
+    <p class="note">A DEM is an elevation raster. Polygon slope analysis requires a DEM in the same projected coordinate system as the polygons.</p>
+    </section>
+<section id="project">
+    <div class="meta">06 / 18　·　Prepare your data</div>
+    <h2>Organize a project</h2><p class="path">Projects → New project</p>
+    <ol><li>Choose a body, target and working folder. Keep your original images intact.</li><li>For segmentation training, select imagery and matching masks. Check names and pixel dimensions, then run the data check.</li><li>With a trained model you can go straight to batch prediction. Use georeferenced GeoTIFFs for map work.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Organize a project"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-project.png" alt="Organize a project"></button>
+    <p class="note">Keep independent test regions out of training and tuning.</p>
+    </section>
+<section id="map">
+    <div class="meta">07 / 18　·　Prepare your data</div>
+    <h2>Select a study area</h2><p class="path">Global map → Regional inference</p>
+    <ol><li>Match the map body to your project. Add georeferenced imagery under data and layers, then select the layer.</li><li>Choose the inference tool. Drag a rectangle or click polygon vertices. Right-click to undo and double-click to finish. Choose segmentation or detection, then select a model and start the queue.</li><li>In Review, choose the region and merge its results before checking predictions.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Select a study area"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-map.png" alt="Select a study area"></button>
+    <p class="note">Ordinary selection includes whole images. Split regions crossing ±180° for this test build.</p>
+    </section>
+<section id="label-home">
+    <div class="meta">08 / 18　·　Prepare your data</div>
+    <h2>Choose a label type</h2><p class="path">Annotation → Segmentation or detection</p>
+    <ol><li>Trace boundaries for area and shape. Use boxes to locate and count individual objects.</li><li>Open an image or folder, or resume a previous session. For practice, use an empty output folder.</li><li>Save one example and reopen it before marking the rest.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Choose a label type"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-label-home.png" alt="Choose a label type"></button>
+    <p class="note">You can label a single image outside a project.</p>
+    </section>
+<section id="seg-label">
+    <div class="meta">09 / 18　·　Prepare your data</div>
+    <h2>Trace a boundary</h2><p class="path">Annotation → Segmentation</p>
+    <ol><li>Press P, click at least three vertices and double-click or press Enter to close. Esc cancels.</li><li>V selects, R brushes, B marks background and Ctrl+Z undoes. Scroll to zoom and drag with the middle button to pan.</li><li>Press Ctrl+S to save. Verify that the mask matches the source image.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Trace a boundary"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-seg-label.png" alt="Trace a boundary"></button>
+    <p class="note">A and D navigate images here. In Review they accept and reject candidates.</p>
+    </section>
+<section id="box-label">
+    <div class="meta">10 / 18　·　Prepare your data</div>
+    <h2>Draw a rotated box</h2><p class="path">Annotation → Detection</p>
+    <ol><li>G toggles the crosshair. Drag a box, resize with the corners and use the round handle to rotate. H hides the overlay.</li><li>Label all visible objects of the target class. Explicitly confirm empty windows too.</li><li>Save and advance. Confirm positive examples on at least two distinct source images to enable training.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Draw a rotated box"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-box-label.png" alt="Draw a rotated box"></button>
+    <p class="note">The box includes background. Trace a polygon for surface area.</p>
+    </section>
+<section id="models">
+    <div class="meta">11 / 18　·　Train and predict</div>
+    <h2>Choose a model</h2><p class="path">Models → Library</p>
+    <ol><li>ECHO starts segmentation training. YOLO26-OBB starts oriented detection training in the test build.</li><li>For craters, try a built-in ACD detector. Mercury uses lunar weights and needs separate validation.</li><li>Choose a trained model for your own target. Import only supported files from trusted sources.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Choose a model"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-models.png" alt="Choose a model"></button>
+    <p class="note">Check the compute device in Settings. A detected GPU may still need runtime libraries.</p>
+    </section>
+<section id="train">
+    <div class="meta">12 / 18　·　Train and predict</div>
+    <h2>Train a segmentation model</h2><p class="path">Segmentation → Training</p>
+    <ol><li>Check your labels, name the run and try optical imagery alone first.</li><li>With a registered DEM, compare a separate run using 4× terrain context. The factor applies to window width.</li><li>Check the validation metrics and example edges. Data augmentation enables an orientation check.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Train a segmentation model"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-train.png" alt="Train a segmentation model"></button>
+    <p class="note">Use a separate region to test the model you choose.</p>
+    </section>
+<section id="predict">
+    <div class="meta">13 / 18　·　Train and predict</div>
+    <h2>Predict landform outlines</h2><p class="path">Segmentation → Batch prediction</p>
+    <ol><li>Choose a trained model, inputs and an output folder. Try one image first when available.</li><li>Check shadows and small features. Lowering the threshold may recover faint features but can increase false positives.</li><li>Correct mistakes and inspect samples saved in results/reviewed before retraining.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Predict landform outlines"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-predict.png" alt="Predict landform outlines"></button>
+    <p class="note">For a merged survey, start the queue on the global map.</p>
+    </section>
+<section id="detect-train">
+    <div class="meta">14 / 18　·　Train and predict</div>
+    <h2>Train an object detector</h2><p class="path">Detection → Training</p>
+    <ol><li>Confirm rotated boxes. Training and validation sets are split by source image.</li><li>Name your model. Start with m, try n for lower memory use, and compare x if resources allow.</li><li>Check the inputs with a short run. Once training finishes, select your project model for prediction.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Train an object detector"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-detect-train.png" alt="Train an object detector"></button>
+    <p class="note">Two positive images meet a minimum input requirement. You still need independent evaluation data.</p>
+    </section>
+<section id="detect-predict">
+    <div class="meta">15 / 18　·　Train and predict</div>
+    <h2>Locate individual objects</h2><p class="path">Detection → Batch prediction</p>
+    <ol><li>Choose ACD for craters or a trained detector for your target.</li><li>Select an image or folder and an output location. Inspect a small run for duplicates and missed objects.</li><li>Inspect tables and georeferenced vectors where available. Open the corrections tool to adjust boxes.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Locate individual objects"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-detect-predict.png" alt="Locate individual objects"></button>
+    <p class="note">Check objects crossing tile boundaries against the original image.</p>
+    </section>
+<section id="accuracy">
+    <div class="meta">16 / 18　·　Validate and export</div>
+    <h2>Compare segmentation masks</h2><p class="path">Evaluation & stats → Masks</p>
+    <ol><li>Use masks for the reference and predictions for model output. Pair files by name.</li><li>Run the evaluation. Use identical images and valid pixels when comparing two models.</li><li>Green marks correct positives, red false positives and yellow missed positives. Inspect the worst images first.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Compare segmentation masks"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-accuracy.png" alt="Compare segmentation masks"></button>
+    <p class="note">Provide a valid-area mask when unlabelled pixels should be excluded.</p>
+    </section>
+<section id="accuracy-result">
+    <div class="meta">17 / 18　·　Validate and export</div>
+    <h2>Interpret the scores</h2><p class="path">Evaluation & stats → Masks</p>
+    <ol><li>Precision measures how many predicted positives were correct. Recall measures how many reference positives were found.</li><li>Dice and IoU measure overlap. The demo gives about 0.912 Dice and 0.838 IoU.</li><li>Check metrics.csv and confusion_maps for each image. Use Export for the experiment record.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Interpret the scores"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-accuracy-result.png" alt="Interpret the scores"></button>
+    <p class="note">The record may contain local paths and omits original images and weights. Check it before sharing.</p>
+    </section>
+<section id="boxes">
+    <div class="meta">18 / 18　·　Validate and export</div>
+    <h2>Verify detections</h2><p class="path">Evaluation & stats → Boxes</p>
+    <ol><li>Choose a detection batch and check the boxes. Only unchanged images with every window confirmed qualify.</li><li>Inspect box_errors.csv and box_counts.csv for errors and skipped images. Matches are one-to-one at rotated IoU of at least 0.5.</li><li>Keep accepted.gpkg with the original survey directory and its parent coverage.tif for spatial analysis. Complete the review before running regional comparisons.</li></ol>
+    <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Verify detections"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-boxes.png" alt="Verify detections"></button>
+    <p class="note">Precision and recall here use one confidence threshold. These scores are not mAP.</p>
+    </section>
+<footer>Screenshots use simulated data. The example scores are for checking your workflow only.　<a href="en.html">Read the 0.4.1 manual</a>　<a href="../index.html">Orbis home</a></footer>
+</main></div><button class="top">Contents ↑</button><dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body></html>

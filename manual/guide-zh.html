@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbis 使用指南 · 0.4.4</title>
+<link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="guide-044/guide.css"><script defer src="guide-044/guide.js"></script></head>
+<body><div class="shell"><nav id="toc"><div class="brandline"><a class="logo" href="../index.html" title="返回官网"><img src="../assets/logo.png" alt="">Orbis</a><a class="lang" href="guide-en.html">EN</a><button class="menu" aria-expanded="false">目录</button></div>
+<a href="#start">Orbis 使用指南 · 0.4.4</a>
+<h3>先用示例跑一遍</h3>
+<a href="#stats"><small>01</small>做第一张统计图</a>
+<a href="#stats-result"><small>02</small>读懂统计结果</a>
+<a href="#review"><small>03</small>确认模型找对了什么</a>
+<a href="#coverage"><small>04</small>把模型漏掉的也查一遍</a>
+<a href="#profile"><small>05</small>画一条穿过撞击坑的剖面</a>
+<h3>拿自己的影像工作</h3>
+<a href="#project"><small>06</small>建工程，分开训练和推理数据</a>
+<a href="#map"><small>07</small>在地图上圈出研究区</a>
+<a href="#label-home"><small>08</small>选标注方式和保存位置</a>
+<a href="#seg-label"><small>09</small>沿地貌轮廓做分割标注</a>
+<a href="#box-label"><small>10</small>用旋转框标记单个目标</a>
+<h3>训练和推理</h3>
+<a href="#models"><small>11</small>判断手里的模型能否直接使用</a>
+<a href="#train"><small>12</small>训练 ECHO 分割模型</a>
+<a href="#predict"><small>13</small>批量提取地貌边界</a>
+<a href="#detect-train"><small>14</small>训练自己的识别模型</a>
+<a href="#detect-predict"><small>15</small>批量定位撞击坑或其他目标</a>
+<h3>验证和交付</h3>
+<a href="#accuracy"><small>16</small>核对分割掩膜</a>
+<a href="#accuracy-result"><small>17</small>看懂精度与召回</a>
+<a href="#boxes"><small>18</small>核对识别框与整理科研成果</a></nav>
+<main><header id="start"><div class="meta">ORBIS　/　0.4.4　测试版预览</div>
+<h1>Orbis 使用指南</h1><p>本教程对应 0.4.4 测试版，公开下载的 0.3.43 不含新版科研分析。第一次用，先拿示例里的撞击坑练习。看一张统计图，核对几个候选，再画一条穿过坑心的高程剖面。全程不用训练模型。</p>
+<div class="jump"><a href="#stats">跟着示例做 ↓</a><a href="#project">我有原图</a><a href="#map">圈定研究区</a><a href="#models">我有标注或模型</a><a href="#review">审核预测</a><a href="#accuracy">验证精度</a></div>
+<p>想量面积和边界，选「分割」。想定位和计数，选「识别」。已有地貌面文件（GPKG 或 SHP），直接去「地貌统计」。</p>
+<p class="hint">按 Ctrl + F 查找功能，点击截图放大，Esc 退出。截图使用独立的模拟示例，文件路径以你自己的工程为准。</p></header>
+<section id="stats">
+    <div class="meta">01 / 18　·　先用示例跑一遍</div>
+    <h2>做第一张统计图</h2><p class="path">评估与统计 → 地貌统计</p>
+    <ol><li>打开 Orbis 0.4.4 测试版，在最近工程中打开 Mars · DEMO。没有示例时，去「评估与统计 → 示例工程」创建一份。</li><li>进入「地貌统计」。示例会带入 results.gpkg（地貌轮廓）、terrain.tif（地形高程）和 629.1456 km²（有效覆盖面积）。如果之前做过审核，请重新选择这两个文件。</li><li>图件语言可选中文或英文。保留示例默认值，暂不勾选重叠去重，点「开始统计」。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 做第一张统计图"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-stats.png" alt="做第一张统计图"></button>
+    <p class="note">这一步不需要训练，也不用联网。示例中的影像和预测是模拟数据。</p>
+    </section>
+<section id="stats-result">
+    <div class="meta">02 / 18　·　先用示例跑一遍</div>
+    <h2>读懂统计结果</h2><p class="path">评估与统计 → 地貌统计 → 科研报告</p>
+    <ol><li>先看图斑数，再看面积。示例中有 72 个图斑，合计约 53.93 km²。图斑是地图上一块有边界的地貌。</li><li>密度是数量除以调查覆盖面积。72 ÷ 629.1456 ≈ 0.1144 个/km²。最近邻中位数约 1.73 km，指各图斑中心到最近其他图斑中心距离的中位数。</li><li>点「科研报告」阅读或打印，点「分布图」看直径和纬度分布。「图斑明细」打开逐对象表。到「打开成果目录」取 SVG、PNG、CSV 和带属性的 enriched.gpkg。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 读懂统计结果"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-stats-result.png" alt="读懂统计结果"></button>
+    <p class="note">换用自己的数据时，不知道调查面积就留空。估错分母会直接改变密度。</p>
+    </section>
+<section id="review">
+    <div class="meta">03 / 18　·　先用示例跑一遍</div>
+    <h2>确认模型找对了什么</h2><p class="path">成果审核 → 目标列表</p>
+    <ol><li>选一行，左侧会显示原图和绿色轮廓。先判断是否真有这个地貌，再判断轮廓是否合理。</li><li>按 A 确认、D 排除、R 恢复待审核。Ctrl 或 Shift 可多选，审核决定自动保存。先确认两三个练习目标。</li><li>点「导出已确认」可得到 accepted.gpkg、review.csv 和审核摘要。点「统计已确认」将确认过的对象送到统计页。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 确认模型找对了什么"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-review.png" alt="确认模型找对了什么"></button>
+    <p class="note">列表只列出已有候选。要检查漏检，点右上「覆盖与查漏」。</p>
+    </section>
+<section id="coverage">
+    <div class="meta">04 / 18　·　先用示例跑一遍</div>
+    <h2>把模型漏掉的也查一遍</h2><p class="path">成果审核 → 覆盖与查漏</p>
+    <ol><li>在右侧网格选位置。灰色未查，蓝色抽查，绿色完查，黑色无覆盖。滚轮缩放，Shift 加拖动平移。「下一个未查格」优先寻找没有候选范围的网格。</li><li>左上「浏览」下拉可选补画、重画、合并、拆分。补画时逐点点击，右键撤点，再点「应用」。合并用 Ctrl 多选，拆分时画线穿过目标。</li><li>切回「返回目标列表」，人工修订的图斑用负编号表示，也要审核。只抽看了部分区域就选「抽查」，整格都看过才选「已查完」。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 把模型漏掉的也查一遍"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-coverage.png" alt="把模型漏掉的也查一遍"></button>
+    <p class="note">进入「统计已确认」后密度显示横线，先看是否仍有待审目标或未完查的格子。不要为了得到数字把没看过的格子标为已查完。</p>
+    </section>
+<section id="profile">
+    <div class="meta">05 / 18　·　先用示例跑一遍</div>
+    <h2>画一条穿过撞击坑的剖面</h2><p class="path">成果审核 → 覆盖与查漏 → 跨格剖面</p>
+    <ol><li>在左上角工具下拉中选「本格剖面」或「跨格剖面」。点坑外平地作为起点，越过坑心，点另一侧平地作为终点。</li><li>点「应用」，选择示例工程根目录的 terrain.tif。横轴为沿线距离，纵轴为高程，单位均为米。</li><li>在当前成果目录的 profile 子目录查找 profile.svg 和 profile.csv。曲线中断时，先检查 DEM 是否覆盖整条线。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 画一条穿过撞击坑的剖面"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-profile.png" alt="画一条穿过撞击坑的剖面"></button>
+    <p class="note">DEM 是数字高程模型。彩色底图不能用作高程数据。图斑坡度统计要求 DEM 与矢量采用相同的投影坐标系。</p>
+    </section>
+<section id="project">
+    <div class="meta">06 / 18　·　拿自己的影像工作</div>
+    <h2>建工程，分开训练和推理数据</h2><p class="path">工程 → 新建工程</p>
+    <ol><li>一个工程先研究一种目标，例如月球撞击坑或火星台地。选好天体、工程位置和目标，保留原始影像。</li><li>要训练分割模型，在「训练数据」选原图和对应掩膜，点「检查数据」。同名对应、像素尺寸匹配最容易排查。DEM 可选。</li><li>已有适用模型时，直接选「推理影像」或进入批量推理。要在地图上使用结果，优先选带坐标的 GeoTIFF。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 建工程，分开训练和推理数据"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-project.png" alt="建工程，分开训练和推理数据"></button>
+    <p class="note">示例工程只用来练习。独立测试影像不要拿去训练或反复调参。</p>
+    </section>
+<section id="map">
+    <div class="meta">07 / 18　·　拿自己的影像工作</div>
+    <h2>在地图上圈出研究区</h2><p class="path">全球查看 → 框选推理</p>
+    <ol><li>顶部「天体」切换地图。月球研究建议新建月球工程，地图也切到月球。「数据与图层」加载同一天体、带坐标的光学原图，选择要用的图层。</li><li>点「框选推理」，拖矩形或逐点画多边形。多边形右键撤回，双击结束。检查图幅数，选「框内分割」或「框内识别」，再在队列选模型并启动。</li><li>完成后到「成果审核」选择这次研究区，点「合并区域成果」。合并结束可审核和查漏。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 在地图上圈出研究区"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-map.png" alt="在地图上圈出研究区"></button>
+    <p class="note">普通「框选」按整幅图选择。只想计算圈内部分，用「框选推理」。跨 ±180° 的区域先分开画。单独跑普通文件夹不会自动产生研究区。</p>
+    </section>
+<section id="label-home">
+    <div class="meta">08 / 18　·　拿自己的影像工作</div>
+    <h2>选标注方式和保存位置</h2><p class="path">影像标注 → 分割标注 / 识别标注</p>
+    <ol><li>要测边界、面积、坡度，优先做分割标注。只想知道物体在哪里、有多少个，优先做识别标注。</li><li>打开影像、文件夹，或继续已有标注。可以在工程里选「标注本工程」。练习时选空的输出目录，别覆盖已有人工真值。</li><li>先做一张，保存，再重新打开确认结果能读回。批量标注前检查文件名和输出格式。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 选标注方式和保存位置"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-label-home.png" alt="选标注方式和保存位置"></button>
+    <p class="note">图中为分割标注入口。单独打开影像也能标注，工程负责把后续训练与结果组织在一起。</p>
+    </section>
+<section id="seg-label">
+    <div class="meta">09 / 18　·　拿自己的影像工作</div>
+    <h2>沿地貌轮廓做分割标注</h2><p class="path">影像标注 → 分割标注</p>
+    <ol><li>按 P 选择目标多边形，沿轮廓单击至少三个点，双击或 Enter 收尾。Esc 取消未完成轮廓。</li><li>V 选择编辑，R 切换画笔，B 切换背景或擦除，Ctrl+Z 撤销。滚轮缩放，中键拖动。</li><li>Ctrl+S 保存。切换下一张之前确认输出目录。分割训练通常使用与原图对应的掩膜。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 沿地貌轮廓做分割标注"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-seg-label.png" alt="沿地貌轮廓做分割标注"></button>
+    <p class="note">这里的 A、D 用于切图，在成果审核页则是确认与排除。</p>
+    </section>
+<section id="box-label">
+    <div class="meta">10 / 18　·　拿自己的影像工作</div>
+    <h2>用旋转框标记单个目标</h2><p class="path">影像标注 → 识别标注</p>
+    <ol><li>按 G 开启辅助十字线。拖出矩形，拖角点改大小，拖圆点调整方向。按 H 隐藏标注层，可检查遮住的细节。</li><li>一张图里同类目标尽量标全。确认没有目标的窗口也要明确保存。未完成的草稿不能当作已核对样本。</li><li>点「保存并下一张」。至少在两幅不同原图上确认有目标，才满足识别训练的最低输入要求。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 用旋转框标记单个目标"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-box-label.png" alt="用旋转框标记单个目标"></button>
+    <p class="note">框的面积是外接范围。研究不规则地貌真实面积时，请用轮廓面。</p>
+    </section>
+<section id="models">
+    <div class="meta">11 / 18　·　训练和推理</div>
+    <h2>判断手里的模型能否直接使用</h2><p class="path">模型资源 → 模型库</p>
+    <ol><li>ECHO 用于分割训练。YOLO26-OBB 用于旋转框识别训练。仅有训练起点时，模型还没学过你的研究目标。</li><li>ACD 是内置撞击坑识别模型，可以直接试跑。核对天体，水星选项复用月球权重，需要单独验证。</li><li>自己已经训练过的结果在对应任务里选择。外部模型只导入可信、受支持的格式。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 判断手里的模型能否直接使用"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-models.png" alt="判断手里的模型能否直接使用"></button>
+    <p class="note">设置 → 模型与计算可选计算设备。检测到显卡不等于 GPU 运行库已配置，先用 CPU 跑小样例也可以。</p>
+    </section>
+<section id="train">
+    <div class="meta">12 / 18　·　训练和推理</div>
+    <h2>训练 ECHO 分割模型</h2><p class="path">分割 → 模型训练</p>
+    <ol><li>先检查训练数据，给模型命名，例如 Mesa_optical_01。第一次建议选「仅光学」，保持其余参数默认，便于对照。</li><li>有已配准的 DEM 再另开一组「光学 + 4× DEM」。4× 指地形窗口边长，不能把地形分辨率提高四倍。</li><li>开始训练后看验证指标和固定样例边界。数据增强开关会启用方向探针。先看保留区表现，再决定是否保留这一设置。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 训练 ECHO 分割模型"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-train.png" alt="训练 ECHO 分割模型"></button>
+    <p class="note">验证样例拟合得好，仍要用独立地区检查。不要只凭 Loss 下降选择模型。</p>
+    </section>
+<section id="predict">
+    <div class="meta">13 / 18　·　训练和推理</div>
+    <h2>批量提取地貌边界</h2><p class="path">分割 → 批量推理</p>
+    <ol><li>选择能预测当前目标的工程模型、输入影像和输出目录。普通多图队列可先试第一张，确认结果合理再跑整批。</li><li>检查细小地貌是否被抹掉、阴影是否被误判。降低阈值通常会保留更多候选，同时也可能增加误报。</li><li>需要修正可进入「修正标注」。保存收录的样本在 results/reviewed，核对后再将其用作新一轮训练数据。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 批量提取地貌边界"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-predict.png" alt="批量提取地貌边界"></button>
+    <p class="note">试跑首张不适用于全部拼接或网格模式。需要区域合并时从全球查看发起框选推理。</p>
+    </section>
+<section id="detect-train">
+    <div class="meta">14 / 18　·　训练和推理</div>
+    <h2>训练自己的识别模型</h2><p class="path">识别 → 模型训练</p>
+    <ol><li>先在识别标注里确认旋转框。模型训练页会检查可用标注，按原图划分训练和验证。</li><li>输入模型名，先用默认 m。显存紧张可选 n，x 更大，需要另做比较。</li><li>先用少量训练检查数据能否正常读取。完成后选择对应工程模型，进入识别的批量推理。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 训练自己的识别模型"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-detect-train.png" alt="训练自己的识别模型"></button>
+    <p class="note">两张原图是最低门槛。要评估泛化，还要准备独立的影像和地区。</p>
+    </section>
+<section id="detect-predict">
+    <div class="meta">15 / 18　·　训练和推理</div>
+    <h2>批量定位撞击坑或其他目标</h2><p class="path">识别 → 批量推理</p>
+    <ol><li>直接试撞击坑可选 ACD。识别自己的类别时，选训练好的识别模型。</li><li>点输入影像选择文件或目录，选输出位置。先试一张，再检查置信度、密集区漏检和重复框。</li><li>普通识别结果含表格，带地理参考时支持地理矢量输出。可通过「查看与修正」回到标注页。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 批量定位撞击坑或其他目标"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-detect-predict.png" alt="批量定位撞击坑或其他目标"></button>
+    <p class="note">跨窗口边界的目标要回看原图，不能仅凭当前显示的框判断是否完整。</p>
+    </section>
+<section id="accuracy">
+    <div class="meta">16 / 18　·　验证和交付</div>
+    <h2>核对分割掩膜</h2><p class="path">评估与统计 → 分割精度</p>
+    <ol><li>示例里人工标注掩膜选择 masks，预测掩膜选择 predictions。换自己的数据时，选择配对的二值掩膜或同名文件夹。</li><li>点击「开始评估」。如果要比较两个模型，展开对照选项，加入第二组预测，保持有效评价范围相同。</li><li>绿色为命中，红色为误检，黄色为漏检。选错漏多的图回去看原图，比单看平均值更容易确定问题。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 核对分割掩膜"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-accuracy.png" alt="核对分割掩膜"></button>
+    <p class="note">未标注区需要排除时添加有效区掩膜。两个模型必须使用同一批样本和有效像元。</p>
+    </section>
+<section id="accuracy-result">
+    <div class="meta">17 / 18　·　验证和交付</div>
+    <h2>看懂精度与召回</h2><p class="path">评估与统计 → 分割精度 → 逐图指标</p>
+    <ol><li>Precision 看模型报出来的像元有多少是对的。误报很多时先看它。Recall 看人工标注的目标像元有多少被找到了。漏检多时先看它。</li><li>Dice 和 IoU 都衡量边界所围区域的重合程度。当前模拟数据的 Dice 约 0.912，IoU 约 0.838，可用来检查操作是否一致。</li><li>到成果目录打开 metrics.csv 和 confusion_maps，按图复核。实验配置可在「评估与统计 → 导出记录」打包。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 看懂精度与召回"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-accuracy-result.png" alt="看懂精度与召回"></button>
+    <p class="note">ZIP 会保留本机路径，不含全部原始影像和权重。对外分享前请检查。</p>
+    </section>
+<section id="boxes">
+    <div class="meta">18 / 18　·　验证和交付</div>
+    <h2>核对识别框与整理科研成果</h2><p class="path">评估与统计 → 识别核对</p>
+    <ol><li>选择识别批次，点「核对识别框」。仅统计所有窗口都已人工确认且原图未变的影像。</li><li>查看 box_errors.csv 的错漏坐标，以及 box_counts.csv 的逐图计数和跳过原因。匹配采用旋转框 IoU 至少 0.5 的一对一匹配。</li><li>做区域空间统计时，用成果审核导出的 accepted.gpkg，保留它所在目录及上一级 coverage.tif。完整审核且满足条件后，报告会显示分区对比和随机模拟。</li></ol>
+    <button class="shot" title="点击放大" aria-label="点击放大 · 核对识别框与整理科研成果"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-boxes.png" alt="核对识别框与整理科研成果"></button>
+    <p class="note">识别核对是当前置信度下的精确率和召回率，不能直接当作多阈值 mAP。</p>
+    </section>
+<footer>本页截图均使用模拟数据。示例数值仅用于核对操作。　<a href="index.html">查看 0.4.1 手册</a>　<a href="../index.html">返回官网</a></footer>
+</main></div><button class="top">目录 ↑</button><dialog id="zoom"><button>关闭 ×</button><img alt=""></dialog></body></html>
