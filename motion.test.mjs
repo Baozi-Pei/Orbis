@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { sceneMotion, readingProgress, satellitePosition } from './motion.mjs';
 test('scene movement is bounded even outside the hero', () => {
@@ -23,5 +24,15 @@ test('the marker follows the elliptical track during entry and scroll', () => {
   const {x,y} = satellitePosition(angle);
   assert.ok(Math.abs(Math.hypot(x-50,y-50)-50) < 1e-8);
   assert.ok(y < 17);
+ }
+});
+
+test('navigation and accessibility references have unique destinations', () => {
+ const page = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+ const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+ const destinations = new Set(ids);
+ assert.equal(destinations.size, ids.length);
+ for (const [,id] of page.matchAll(/(?:href="#|aria-(?:controls|labelledby)=")([^"]+)"/g)) {
+  assert.ok(destinations.has(id), id);
  }
 });
