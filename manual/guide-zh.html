@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbis 使用指南 · 0.4.5</title>
+<title>Orbis 使用指南 · 0.4.6</title>
 <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="guide-044/guide.css"><script defer src="guide-044/guide.js"></script></head>
 <body><div class="shell"><nav id="toc"><div class="brandline"><a class="logo" href="../index.html" title="返回官网"><img src="../assets/logo.png" alt="">Orbis</a><a class="lang" href="guide-en.html">EN</a><button class="menu" aria-expanded="false">目录</button></div>
-<a href="#start">Orbis 使用指南 · 0.4.5</a>
+<a href="#start">Orbis 使用指南 · 0.4.6</a>
 <h3>先用示例跑一遍</h3>
 <a href="#stats"><small>01</small>做第一张统计图</a>
 <a href="#stats-result"><small>02</small>读懂统计结果</a>
@@ -26,7 +26,7 @@
 <a href="#accuracy"><small>16</small>核对分割掩膜</a>
 <a href="#accuracy-result"><small>17</small>看懂精度与召回</a>
 <a href="#boxes"><small>18</small>核对识别框与整理科研成果</a></nav>
-<main><header id="start"><div class="meta">ORBIS　/　0.4.5</div>
+<main><header id="start"><div class="meta">ORBIS　/　0.4.6</div>
 <h1>Orbis 使用指南</h1><p>第一次用，先拿示例里的撞击坑练习。看一张统计图，核对几个候选，再画一条穿过坑心的高程剖面。全程不用训练模型。</p>
 <div class="jump"><a href="#stats">跟着示例做 ↓</a><a href="#project">我有原图</a><a href="#map">圈定研究区</a><a href="#models">我有标注或模型</a><a href="#review">审核预测</a><a href="#accuracy">验证精度</a></div>
 <p>想量面积和边界，选「分割」。想定位和计数，选「识别」。已有地貌面文件（GPKG 或 SHP），直接去「地貌统计」。</p>
@@ -34,7 +34,7 @@
 <section id="stats">
     <div class="meta">01 / 18　·　先用示例跑一遍</div>
     <h2>做第一张统计图</h2><p class="path">评估与统计 → 地貌统计</p>
-    <ol><li>打开 Orbis 0.4.5，在最近工程中打开 Mars · DEMO。没有示例时，去「评估与统计 → 示例工程」创建一份。</li><li>进入「地貌统计」。示例会带入 results.gpkg（地貌轮廓）、terrain.tif（地形高程）和 629.1456 km²（有效覆盖面积）。如果之前做过审核，请重新选择这两个文件。</li><li>图件语言可选中文或英文。保留示例默认值，暂不勾选重叠去重，点「开始统计」。</li></ol>
+    <ol><li>打开 Orbis 0.4.6，在最近工程中打开 Mars · DEMO。没有示例时，去「评估与统计 → 示例工程」创建一份。</li><li>进入「地貌统计」。示例会带入 results.gpkg（地貌轮廓）、terrain.tif（地形高程）和 629.1456 km²（有效覆盖面积）。如果之前做过审核，请重新选择这两个文件。</li><li>图件语言可选中文或英文。保留示例默认值，暂不勾选重叠去重，点「开始统计」。</li></ol>
     <button class="shot" title="点击放大" aria-label="点击放大 · 做第一张统计图"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/zh-stats.png" alt="做第一张统计图"></button>
     <p class="note">这一步不需要训练，也不用联网。示例中的影像和预测是模拟数据。</p>
     </section>
@@ -76,6 +76,8 @@
 <section id="map">
     <div class="meta">07 / 18　·　拿自己的影像工作</div>
     <h2>在地图上圈出研究区</h2><p class="path">全球查看 → 框选推理</p>
+    <p>打开影像后，Orbis 自动拉伸灰度。要对比不同位置的亮度，可在「设置 → 地图与图层 → 影像显示」选择「全图范围」，平移时保持同一幅图的灰度范围不变。这里也可以调整亮度、对比度和伽马。显示设置不会改写源文件，也不影响训练或推理。</p>
+    <p>在「最近的地图工程」中点「删除」，核对地图名称后确认。只移除这份地图记录，保留影像、SHP、标注和训练工程。</p>
     <p>打开独立大图，选择最近的地图或新建地图。拖入影像和 SHP 后，若天体不一致，可切换并定位，或保留当前天体。缺少 .prj 的 SHP 需先确认天体和经纬度单位。</p>
     <p>地图工程会在本机自动保存图层、样式、投影和视野。按 Ctrl+S 立即保存，或在「地图工程」中另存副本。请保留原始文件，地图工程只记录路径。切换地图天体不会改变训练工程的天体。</p>
     <ol><li>顶部「天体」切换地图。月球研究建议新建月球工程，地图也切到月球。「数据与图层」加载同一天体、带坐标的光学原图，选择要用的图层。</li><li>点「框选推理」，拖矩形或逐点画多边形。多边形右键撤回，双击结束。检查图幅数，选「框内分割」或「框内识别」，再在队列选模型并启动。</li><li>完成后到「成果审核」选择这次研究区，点「合并区域成果」。合并结束可审核和查漏。</li></ol>

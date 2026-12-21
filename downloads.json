@@ -1,20 +1,20 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "v0.4.5",
+  "tag_name": "v0.4.6",
   "assets": [
     {
-      "name": "Orbis-0.4.5-portable.zip",
-      "size": 1255353857,
-      "digest": "sha256:924fde7e9676c2f848e23ac251edc0cfadc05ebec8983b6451e3e6869593c23d",
-      "browser_download_url": "https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.5/Orbis-0.4.5-portable.zip",
+      "name": "Orbis-0.4.6-portable.zip",
+      "size": 1255366239,
+      "digest": "sha256:2c256bf1587aa6b8beaf43ba5493852e2f52b02e571978b80d702941656710b2",
+      "browser_download_url": "https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.6/Orbis-0.4.6-portable.zip",
       "state": "uploaded"
     },
     {
       "name": "Orbis-Setup.exe",
-      "size": 1147962998,
-      "digest": "sha256:a06f4aa64f77d12e707fd108a1999baceca508b792a63abf4c48747b04baa25a",
-      "browser_download_url": "https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.5/Orbis-Setup.exe",
+      "size": 1147978649,
+      "digest": "sha256:4655351f86a2602e40d986e9384e36d4fcc946440dae182ca73c591ec402dc2c",
+      "browser_download_url": "https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.6/Orbis-Setup.exe",
       "state": "uploaded"
     }
   ]
