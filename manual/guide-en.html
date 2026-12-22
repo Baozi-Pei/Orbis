@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbis field guide · 0.4.6</title>
+<title>Orbis field guide · 0.4.8</title>
 <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="guide-044/guide.css"><script defer src="guide-044/guide.js"></script></head>
 <body><div class="shell"><nav id="toc"><div class="brandline"><a class="logo" href="../index.html" title="Orbis home"><img src="../assets/logo.png" alt="">Orbis</a><a class="lang" href="guide-zh.html">中文</a><button class="menu" aria-expanded="false">Contents</button></div>
-<a href="#start">Orbis field guide · 0.4.6</a>
+<a href="#start">Orbis field guide · 0.4.8</a>
 <h3>Try the demo</h3>
 <a href="#stats"><small>01</small>Run your first analysis</a>
 <a href="#stats-result"><small>02</small>Read the survey report</a>
@@ -26,14 +26,14 @@
 <a href="#accuracy"><small>16</small>Compare segmentation masks</a>
 <a href="#accuracy-result"><small>17</small>Interpret the scores</a>
 <a href="#boxes"><small>18</small>Verify detections</a></nav>
-<main><header id="start"><div class="meta">ORBIS　/　0.4.6</div><h1>Orbis field guide</h1><p>To get started, inspect the simulated craters, check the statistics and draw an elevation profile. No training is needed.</p>
+<main><header id="start"><div class="meta">ORBIS　/　0.4.8</div><h1>Orbis field guide</h1><p>To get started, inspect the simulated craters, check the statistics and draw an elevation profile. No training is needed.</p>
 <div class="jump"><a href="#stats">Try the demo ↓</a><a href="#project">Use my images</a><a href="#map">Select a region</a><a href="#models">Choose a model</a><a href="#review">Review results</a><a href="#accuracy">Check accuracy</a></div>
 <p>Use segmentation to measure outlines and areas. Use detection to locate and count objects. If you already have polygons in a GPKG or SHP file, skip to Landforms.</p>
 <p class="hint">Press Ctrl + F to find a topic. Click an image to enlarge it and Esc to close it. File paths in the demo will differ from yours.</p></header>
 <section id="stats">
     <div class="meta">01 / 18　·　Try the demo</div>
     <h2>Run your first analysis</h2><p class="path">Evaluation & stats → Landforms</p>
-    <ol><li>In Orbis 0.4.6, open Mars · DEMO or create a project in Evaluation &amp; stats → Demo.</li><li>Select results.gpkg for the outlines and terrain.tif for elevation. Keep the survey area at 629.1456 km².</li><li>Set the figure language and click Analyze. Leave overlap removal off for this exercise.</li></ol>
+    <ol><li>In Orbis 0.4.8, open Mars · DEMO or create a project in Evaluation &amp; stats → Demo.</li><li>Select results.gpkg for the outlines and terrain.tif for elevation. Keep the survey area at 629.1456 km².</li><li>Set the figure language and click Analyze. Leave overlap removal off for this exercise.</li></ol>
     <button class="shot" title="Enlarge screenshot" aria-label="Enlarge screenshot · Run your first analysis"><img width="1380" height="860" style="height:auto" loading="lazy" src="guide-044/en-stats.png" alt="Run your first analysis"></button>
     <p class="note">The six simulated images and their predictions are for practice only.</p>
     </section>
@@ -75,6 +75,8 @@
 <section id="map">
     <div class="meta">07 / 18　·　Prepare your data</div>
     <h2>Select a study area</h2><p class="path">Global map → Regional inference</p>
+    <p><strong>Organize layers</strong>　Ctrl-click individual layers, Shift-click a range or press Ctrl+A to select all added layers. Press Ctrl+G to group them. Click the arrow to collapse or expand the group. Select its name and press F2 to rename it or Ctrl+Shift+G to ungroup. The map project saves the groups and their order.</p>
+    <p>Drag a group to change its stacking order. Click the eye to show or hide the group, or adjust opacity to compare layers with the basemap. Press Delete and confirm to remove selected layers from the map. Source files stay in place.</p>
     <p>Orbis adjusts contrast automatically. To compare brightness across a single image, select Full image under Settings → Map &amp; layers → Image display. This keeps the display range fixed as you pan. Brightness, contrast and gamma only affect the display. Training, inference and source files stay unchanged.</p>
     <p>To remove a recent map, select Delete and confirm its name. Images, shapefiles, annotations and training projects stay in place.</p>
     <p>Open the separate viewer and choose a recent map or create one. Drop images and shapefiles onto the map. If the body differs, switch and locate the layer or keep it hidden. For a missing .prj, confirm the body and longitude/latitude units first.</p>

@@ -13,7 +13,7 @@ Visit **https://baozi-pei.github.io/Orbis/** for the product website and online 
 - English / Chinese language switch with saved preference.
 - Responsive layouts, keyboard navigation and reduced-motion support.
 - Downloads use a verified same-origin `downloads.json` snapshot, refreshed from the latest stable GitHub Release when its API is reachable. Drafts, incomplete uploads and zero-byte files are not advertised. Primary links download the installer directly, including when JavaScript is disabled.
-- Orbis 0.4.6 field guide in [English](manual/guide-en.html) and [Chinese](manual/guide-zh.html), illustrated with synthetic examples.
+- Orbis 0.4.8 field guide in [English](manual/guide-en.html) and [Chinese](manual/guide-zh.html), illustrated with synthetic examples.
 - Illustrated manuals in English and Chinese, online and in PDF.
 - English and Chinese architecture descriptions and manuals cover the current ECHO segmentation core, optional measured DEM context and saved inference-scale recipes. See [the architecture content notes](docs/echo-architecture.md).
 
@@ -30,9 +30,9 @@ The workflow tests release selection, stages only public website files and deplo
 Create a stable GitHub Release and attach the signed/verified Windows installer and, optionally, a portable ZIP. Recommended names:
 
 - `Orbis-Setup.exe`
-- `Orbis-0.4.6-portable.zip`
+- `Orbis-0.4.8-portable.zip`
 
-The website resolves the release's asset URLs automatically. Publish an identical installer as `POF-Workbench-Setup.exe` for older clients. The desktop updater requires a tag such as `v0.4.6`, a version newer than the installed application, and the SHA-256 digest supplied by GitHub for the fully uploaded asset. No separate update JSON manifest is currently required. If GitHub has not supplied the digest yet, the application postpones the update.
+The website resolves the release's asset URLs automatically. Publish an identical installer as `POF-Workbench-Setup.exe` for older clients. The desktop updater requires a tag such as `v0.4.8`, a version newer than the installed application, and the SHA-256 digest supplied by GitHub for the fully uploaded asset. No separate update JSON manifest is currently required. If GitHub has not supplied the digest yet, the application postpones the update.
 
 See [the release guide](docs/releasing.md) for the complete publishing checklist and the difference between application releases and website/manual updates.
 
