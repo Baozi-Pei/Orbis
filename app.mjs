@@ -80,7 +80,7 @@ const zh = {
   "downloadManual": "Orbis 0.4.4 图文教程 · PDF",
   "releaseMissing": "安装包尚未在 GitHub Releases 正式发布。你可以先浏览工作台和使用手册；发布后这里会自动提供最新版下载。",
   "releaseError": "暂时无法读取下载信息，请刷新页面，或查看下方的所有版本。",
-  "releaseReady": "选择安装包，或解压便携版直接运行。",
+  "releaseReady": "下载安装包并运行。",
   "downloadInstaller": "下载安装包",
   "downloadPortable": "下载便携版",
   "faqEyebrow": "使用帮助",
@@ -143,7 +143,7 @@ const zh = {
   "lessonTrainingDetail": "配对影像与标签，启动训练并查看曲线。",
   "lessonInference": "推理",
   "lessonInferenceDetail": "批量运行，检查分割结果和输出文件。",
-  "releaseVerified": "可下载安装包，或解压便携版直接运行。",
+  "releaseVerified": "下载安装包并运行。",
   "studyLabel": "内部对比  /  火星纯光学影像",
   "studyTitle": "ECHO 平均 Dice 排名第一",
   "studyMeaning": "8 款模型在 7 项地貌分割任务上的平均 Dice。ECHO 在台地、坡纹、多边形地貌等 5 项任务中得分最高。",
@@ -164,7 +164,7 @@ Object.assign(english, {
   "predictNote": "Example project · simulated results",
   "releaseMissing": "The installer has not been published on GitHub Releases yet. Explore the workbench and manual for now; the latest download will appear here when a release is published.",
   "releaseError": "Download information is temporarily unavailable. Refresh this page or view all releases below.",
-  "releaseReady": "Run the installer or unzip the portable edition.",
+  "releaseReady": "Run the Windows installer.",
   "downloadInstaller": "Download installer",
   "downloadPortable": "Portable edition",
   "navAbout": "ECHO model",
@@ -197,7 +197,7 @@ Object.assign(english, {
   "lessonTrainingDetail": "Pair data, start training and read the curves.",
   "lessonInference": "Inference",
   "lessonInferenceDetail": "Run a batch and inspect segmentation masks.",
-  "releaseVerified": "Run the installer or unzip the portable edition.",
+  "releaseVerified": "Run the Windows installer.",
   "faq3A": "DEM is optional in ECHO. Use optical imagery alone, or choose a DEM-capable model and provide measured elevation over a four-times wider footprint. ECHO does not generate super-resolution or monocular terrain.",
   "cap1Title": "See your current view first",
   "cap1": "Explore CTX and large TIFFs. The viewer loads the visible area first, then nearby tiles, and updates priorities as you pan.",
@@ -348,7 +348,7 @@ function renderRelease() {
   byId('all-releases').href='https://github.com/Baozi-Pei/Orbis/releases';
   document.querySelector('[data-i18n="downloadPanelTitle"]').textContent='Orbis';
  }
- byId('portable-download').hidden=Boolean(release && !release.portable);
+ byId('portable-download').hidden=!release?.portable;
  const primary=release?.installer || release?.portable;
  document.querySelectorAll('[data-installer-link]').forEach(link=>{
   if(primary) {link.href=primary.browser_download_url;link.removeAttribute('aria-disabled');}

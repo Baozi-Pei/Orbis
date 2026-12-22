@@ -14,7 +14,7 @@
 
 旧版安装器会检查下载链接里的仓库名和文件名。保留 `Baozi-Pei/POF-Releases` 的历史版本、最新正式版接口和原路径 `/POF-Releases/downloads.json`。
 
-0.4.8 使用同一份安装器。先验证两个仓库上传的 SHA-256 与本地一致，再公开发布并更新各站 downloads.json。后续旧仓库保留过渡包与安装器原路径，Orbis 提供后续更新。
+旧通道停留在 0.4.6。POF Workbench 用户先安装 0.4.6，重启后由 Orbis 检查最新版本。也可以直接运行官网安装包。自 0.4.8 起只向 Orbis 上传安装包并更新本站 downloads.json。
 
 ## 首次上线
 
@@ -32,7 +32,7 @@
 2. 打开仓库 **Releases → Draft a new release**。
 3. 创建对应版本标签，例如 `v0.2.1`；使用标准的三段版本号。
 4. 填写版本标题和本次更新说明。
-5. 上传 `Orbis-Setup.exe`，在 POF-Releases 仓库上传同一文件的旧版兼容副本 **`POF-Workbench-Setup.exe`**。
+5. 上传 `Orbis-Setup.exe` 和 SHA256SUMS.txt，核对 GitHub 的校验值。
 6. 如需便携版，再上传 **`Orbis-0.4.8-portable.zip`**。
 7. 等附件完整上传后，发布为正式版本。需要面向普通用户时，不要标为预发布；确认 GitHub 将其设为 Latest。
 8. 打开网站确认显示新版本，并实际下载一次。检查安装包大小和 SHA-256 与本地发布文件一致。
