@@ -50,7 +50,7 @@ async function run(){
     const alreadySelected=await tab.getAttribute('aria-pressed')==='true';
     await tab.click();
     const movie=p.locator('#preview');
-    assert.ok((await movie.getAttribute('src')).endsWith(lang==='en'?'-zh.mp4':'-en.mp4'));
+    assert.ok((await movie.getAttribute('src')).split('?')[0].endsWith(lang==='en'?'-zh.mp4':'-en.mp4'));
     await movie.evaluate(v=>v.scrollIntoView({behavior:'instant',block:'center'}));
     if(reduce && !alreadySelected){assert.ok(await movie.evaluate(v=>v.paused));await p.locator('#play').click()}
     await p.waitForFunction(()=>{const v=document.querySelector('#preview');return v.readyState>=2&&!v.paused&&v.currentTime>0&&v.duration===10},null,{timeout:6000});
@@ -58,7 +58,20 @@ async function run(){
     assert.ok(await movie.evaluate(v=>v.paused));
     await p.locator('#seek').evaluate(s=>{s.value=7.6;s.dispatchEvent(new Event('input'))});
     await p.waitForFunction(()=>Math.abs(document.querySelector('#preview').currentTime-7.6)<.1);
-    await p.locator('#play').click();
+    if(await tab.getAttribute('data-z')==='模型训练'){
+     await p.locator('#video-language [data-lang='+lang+']').click();
+     await p.waitForFunction(l=>{
+      const v=document.querySelector('#preview');
+      return v.currentSrc.includes('train-'+l+'.mp4')&&v.readyState>=2&&!v.seeking;
+     },lang,{timeout:5000});
+     assert.ok(await movie.evaluate(v=>v.paused&&Math.abs(v.currentTime-7.6)<.1));
+     assert.equal(new URL(p.url()).searchParams.get('lang'),lang);
+     await p.locator('#seek').evaluate(s=>{s.value=.7;s.dispatchEvent(new Event('input'))});
+     await p.locator('#start-demo').click();
+     await p.waitForFunction(()=>document.querySelector('#preview').currentTime>=2.2,null,{timeout:2000});
+     await p.locator('#video-language [data-lang='+(lang==='en'?'zh':'en')+']').click();
+     await p.waitForFunction(()=>{const v=document.querySelector('#preview');return v.readyState>=2&&!v.paused&&v.currentTime>=2.2},null,{timeout:4000});
+    }else await p.locator('#play').click();
    }
    await p.locator('#screen').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}));
    if(!reduce)await p.waitForFunction(()=>document.querySelector('#screen').style.getPropertyValue('--scale')==='1.0000',null,{timeout:4000});

@@ -241,3 +241,20 @@ footer:after{background:linear-gradient(#050506,rgba(5,5,6,.65) 20%,rgba(5,5,6,.
  footer{min-height:310px;padding-bottom:26px}
 }
 @media(max-width:540px){.byline>a{bottom:60px}}
+
+.workbench-tools{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:38px 0 28px}
+.workbench-tools .tabs{margin:0;grid-column:2}
+#video-language{display:flex;align-items:center;justify-self:end;flex:none}
+#video-language button{font-size:14px;line-height:1;padding:0 10px;height:40px;width:auto;min-width:40px;color:#aaaab0;font-weight:500}
+#video-language button[aria-pressed=true],#video-language button:hover{color:white;font-weight:700}
+#video-language:before{content:"";width:1px;height:13px;background:#ffffff42;order:1}
+#video-language button:last-child{order:2}
+#start-demo{position:absolute;border-radius:10px;min-height:26px;min-width:50px}
+#start-demo:hover{box-shadow:0 0 0 2px #fff7}
+@media(max-width:740px){
+ .workbench-tools{display:block;margin:28px 0 19px}
+ .workbench-tools .tabs{margin:auto}
+ .player{grid-template-columns:44px 1fr auto 44px;gap:0}
+ #video-language button{font-size:13px;padding:0 6px;min-width:34px}
+ #stamp{display:none}
+}

@@ -11,7 +11,7 @@ const views=[
  ['annotate','label-home','Trace the rim of a Martian mesa, adjust a vertex and save the mask.','沿火星台地边缘勾画，调整顶点后保存掩膜。',
   [[0,'Trace the rim','沿边缘勾画'],[5.3,'Adjust a vertex','微调顶点'],[7.45,'Save the mask','保存掩膜']]],
  ['train','train','ECHO training replay. Green shows the reference outline and red shows the prediction.','ECHO 训练记录回放。绿色为人工标注，红色为模型预测。',
-  [[0,'Track training loss','观察损失变化'],[3.2,'Compare the outlines','对照预测与标注'],[6.65,'Check peak validation Dice','回看验证集最高 Dice']]],
+  [[0,'Start training','点击开始训练'],[2.2,'Track training loss','观察损失变化'],[4.5,'Compare the outlines','对照预测与标注'],[7.35,'Check peak validation Dice','回看验证集最高 Dice']]],
  ['predict','predict','Batch inference example with three CTX scenes. Red outlines show candidate mesas.','批量推理示例。依次处理三幅 CTX 影像，红线标出候选台地。',
   [[0,'Start the batch','开始批量推理'],[1.25,'Inspect the outlines','检查台地轮廓'],[4.1,'Track the queue','查看队列进度'],[8.2,'Open the results','查看结果']]],
  ['review','predict','Review example. Check the candidate against the original image before accepting it.','成果复核示例。对照原图核实台地边界，确认后查看下一个目标。',
@@ -28,8 +28,34 @@ one('tbody').innerHTML=benchmark.map(([model,v])=>'<tr><td>'+model+'</td><td>'+v
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const screenBox=one('#screen'),play=one('#play'),seek=one('#seek'),expand=one('#expand'),fallback=one('#fallback');
 let inView=!('IntersectionObserver' in window),paused=reduced.matches,selected='';
+const languages=one('#video-language'),startDemo=one('#start-demo');
+const compactPlayer=matchMedia('(max-width:740px)');
+function placeLanguages(){
+ if(compactPlayer.matches||document.fullscreenElement===screenBox)expand.before(languages);
+ else one('.workbench-tools').append(languages);
+}
+placeLanguages();
+compactPlayer.addEventListener('change',placeLanguages);
+document.addEventListener('fullscreenchange',placeLanguages);
+function positionStart(){
+ // Align the interactive button with the 1440 × 810 frame, including letterboxing.
+ const w=preview.clientWidth,h=preview.clientHeight,k=Math.min(w/1440,h/810);
+ Object.assign(startDemo.style,{
+  left:(w/2+561*k)+'px',top:(h/2-362.5*k)+'px',transform:'translate(-50%,-50%)',
+  width:242*k+'px',height:63*k+'px'
+ });
+}
+new ResizeObserver(positionStart).observe(preview);
+startDemo.onclick=()=>{
+ if(index!==1)return;
+ preview.currentTime=1.83;
+ paused=false;
+ inView=true;
+ playback();
+};
 function updateControls(){
  const t=preview.currentTime||0;
+ startDemo.hidden=index!==1||t>=2.2;
  const cue=views[index][4].filter(([at])=>at<=t).pop();
  one('#cue').textContent=pick(cue[1],cue[2]);
  seek.value=t;
@@ -46,6 +72,7 @@ function playback(){
  }else preview.pause();
 }
 function show(i){
+ const resume=i===index?preview.currentTime:0;
  index=i;
  const [name,chapter,enText,cnText]=views[i];
  const base='assets/workbench/'+name+'-'+pick('en','zh');
@@ -57,10 +84,13 @@ function show(i){
  if(selected!==base){
   selected=base;
   preview.pause();
-  preview.poster=base+'.jpg';
+  const version=name==='train'?'?v=start2':'';
+  preview.poster=base+'.jpg'+version;
   fallback.hidden=true;
-  fallback.href=preview.src=base+'.mp4';
+  preview.preload=resume?'auto':'none';
+  fallback.href=preview.src=base+'.mp4'+version;
   preview.load();
+  if(resume)preview.currentTime=resume;
  }
  updateControls();playback();
 }
@@ -138,6 +168,9 @@ function render(){
  document.documentElement.lang=pick('en','zh-CN');
  document.title=pick('Orbis — Planetary mapping for Windows','Orbis · 行星影像制图与地貌分析');
  lang.textContent=pick('中文','EN');
+ languages.ariaLabel=pick('Language','语言');
+ for(const el of languages.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el.dataset.lang===pick('en','zh')));
+ startDemo.ariaLabel=pick('Start the training demo','开始训练演示');
  for(const [el,en] of translations)el.textContent=pick(en,el.dataset.z);
  one('.skill-links .guide').href=pick('https://github.com/Baozi-Pei/Orbis/blob/main/skills/README.en.md','https://github.com/Baozi-Pei/Orbis/tree/main/skills');
  all('[data-manual]').forEach(el=>el.href='manual/'+(el.hash?pick('en.html','index.html'):pick('guide-en.html','guide-zh.html'))+el.hash);
@@ -150,7 +183,20 @@ function render(){
  show(index);
 }
 render();
-lang.onclick=()=>{zh=!zh;try{localStorage.setItem('pof-site-language',pick('en','zh'))}catch{}render()};
+function switchLanguage(chinese){
+ if(zh===chinese)return;
+ const before=screenBox.getBoundingClientRect().top;
+ zh=chinese;
+ const code=pick('en','zh');
+ try{localStorage.setItem('pof-site-language',code)}catch{}
+ const url=new URL(location.href);
+ url.searchParams.set('lang',code);
+ history.replaceState(history.state,'',url);
+ render();
+ if(inView&&!document.fullscreenElement)window.scrollBy({top:screenBox.getBoundingClientRect().top-before,behavior:'instant'});
+}
+lang.onclick=()=>switchLanguage(!zh);
+for(const el of languages.querySelectorAll('button'))el.onclick=()=>switchLanguage(el.dataset.lang==='zh');
 all('.tabs button').forEach((el,i)=>el.onclick=()=>{
  if(i===index){preview.currentTime=0;paused=false;playback();return}
  paused=reduced.matches;
