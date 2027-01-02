@@ -1,0 +1,1713 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "command": {
+      "enum": [
+        "agent reply",
+        "agent say",
+        "annotation draft",
+        "annotation export",
+        "annotation info",
+        "annotation inspect",
+        "annotation list",
+        "annotation locate",
+        "annotation open",
+        "annotation review",
+        "annotation statistics",
+        "annotation validate",
+        "attribute edit",
+        "attribute export",
+        "attribute fields",
+        "attribute filter",
+        "attribute query",
+        "attribute search",
+        "attribute sort",
+        "attribute statistics",
+        "attribute unique",
+        "coord area",
+        "coord bearing",
+        "coord distance",
+        "coord geo-to-image",
+        "coord geo-to-screen",
+        "coord image-to-geo",
+        "coord image-to-screen",
+        "coord screen-to-geo",
+        "coord screen-to-image",
+        "coord transform",
+        "dataset coverage",
+        "dataset info",
+        "dataset split",
+        "dataset statistics",
+        "dataset validate",
+        "detect batch",
+        "detect multiscale",
+        "detect region",
+        "detect results",
+        "detect run",
+        "evaluate compare",
+        "evaluate errors",
+        "evaluate report",
+        "evaluate run",
+        "extension capabilities",
+        "extension info",
+        "extension list",
+        "extension run",
+        "extension status",
+        "feature geometry",
+        "feature get",
+        "feature identify",
+        "feature intersect",
+        "feature list",
+        "feature locate",
+        "feature nearby",
+        "feature related",
+        "feature select",
+        "gis area",
+        "gis autocorrelation",
+        "gis buffer",
+        "gis centroid",
+        "gis clip",
+        "gis cluster",
+        "gis density",
+        "gis difference",
+        "gis dissolve",
+        "gis distance",
+        "gis duplicates",
+        "gis intersect",
+        "gis length",
+        "gis merge",
+        "gis nearest",
+        "gis spatial-join",
+        "gis transform",
+        "gis union",
+        "gis validate",
+        "gis zonal-statistics",
+        "layer activate",
+        "layer active",
+        "layer add",
+        "layer filter",
+        "layer hide",
+        "layer info",
+        "layer isolate",
+        "layer labels",
+        "layer list",
+        "layer locate",
+        "layer opacity",
+        "layer order",
+        "layer refresh",
+        "layer restore",
+        "layer show",
+        "layer style",
+        "map bookmark",
+        "map bookmarks",
+        "map capture",
+        "map capture-layer",
+        "map capture-raw",
+        "map capture-region",
+        "map center",
+        "map create",
+        "map cursor",
+        "map extent",
+        "map fit",
+        "map goto",
+        "map history",
+        "map identify",
+        "map info",
+        "map list",
+        "map loading",
+        "map next",
+        "map observe",
+        "map observe-multiscale",
+        "map open",
+        "map pan",
+        "map previous",
+        "map prioritize",
+        "map projection",
+        "map resolution",
+        "map restore",
+        "map save-as",
+        "map snapshot",
+        "map state",
+        "map wait-ready",
+        "map zoom-at",
+        "map zoom-extent",
+        "map zoom-factor",
+        "map zoom-feature",
+        "map zoom-in",
+        "map zoom-layer",
+        "map zoom-native",
+        "map zoom-out",
+        "map zoom-resolution",
+        "map zoom-selection",
+        "model capabilities",
+        "model compare",
+        "model info",
+        "model list",
+        "model validate",
+        "overlay arrow",
+        "overlay circle",
+        "overlay clear",
+        "overlay create",
+        "overlay export",
+        "overlay focus",
+        "overlay hide",
+        "overlay highlight",
+        "overlay line",
+        "overlay list",
+        "overlay next",
+        "overlay point",
+        "overlay polygon",
+        "overlay previous",
+        "overlay rectangle",
+        "overlay show",
+        "overlay style",
+        "overlay text",
+        "page current",
+        "page list",
+        "page open",
+        "predict compare",
+        "predict execute",
+        "predict plan",
+        "predict preview",
+        "project create",
+        "project current",
+        "project history",
+        "project info",
+        "project list",
+        "project open",
+        "project resources",
+        "pyramid build",
+        "pyramid current",
+        "pyramid info",
+        "pyramid levels",
+        "pyramid read",
+        "pyramid validate",
+        "raster bands",
+        "raster compare",
+        "raster coverage",
+        "raster crop",
+        "raster info",
+        "raster mask",
+        "raster mosaic",
+        "raster pixel",
+        "raster read",
+        "raster resample",
+        "raster sample",
+        "raster sources",
+        "raster statistics",
+        "raster window",
+        "research artifacts",
+        "research create",
+        "research export",
+        "research history",
+        "research note",
+        "research resume",
+        "research status",
+        "segment batch",
+        "segment region",
+        "segment results",
+        "segment run",
+        "selection circle",
+        "selection clear",
+        "selection create",
+        "selection export",
+        "selection features",
+        "selection get",
+        "selection info",
+        "selection polygon",
+        "selection rectangle",
+        "session attach",
+        "session current",
+        "session detach",
+        "session list",
+        "session permissions",
+        "survey candidates",
+        "survey coverage",
+        "survey create",
+        "survey export",
+        "survey grid",
+        "survey pause",
+        "survey plan",
+        "survey results",
+        "survey resume",
+        "survey start",
+        "survey status",
+        "survey stop",
+        "system capabilities",
+        "system diagnostics",
+        "system events",
+        "system resources",
+        "system status",
+        "system version",
+        "task cancel",
+        "task info",
+        "task list",
+        "task logs",
+        "task progress",
+        "task results",
+        "task resume",
+        "task retry",
+        "task status",
+        "task wait",
+        "terrain aspect",
+        "terrain compare",
+        "terrain elevation",
+        "terrain export",
+        "terrain info",
+        "terrain measure",
+        "terrain profile",
+        "terrain reconstruct",
+        "terrain relief",
+        "terrain roughness",
+        "terrain slope",
+        "terrain surface",
+        "terrain volume",
+        "train config",
+        "train history",
+        "train metrics",
+        "train plan",
+        "train resume",
+        "train start",
+        "train status",
+        "train stop",
+        "window current",
+        "window focus",
+        "window list"
+      ]
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "map_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "params": {
+      "properties": {
+        "authorize": {
+          "type": "boolean"
+        },
+        "bounds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "model": {
+          "type": "string"
+        },
+        "radius_m": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "project_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "window_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "request_id",
+    "command",
+    "params"
+  ],
+  "title": "Orbis CLI logical request (before transport)",
+  "type": "object",
+  "x-orbis-commands": {
+    "agent reply": {
+      "access": "read",
+      "async_task": false,
+      "params": "id from agent say; --wait to poll once per second"
+    },
+    "agent say": {
+      "access": "control",
+      "async_task": false,
+      "params": "text, optional listen_seconds=0..300 to accept one user reply"
+    },
+    "annotation draft": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=模型编号 layer=原图，生成待人工核验的独立草稿"
+    },
+    "annotation export": {
+      "access": "read",
+      "async_task": true,
+      "params": "导出当前工程标注清单及待审状态，保留来源"
+    },
+    "annotation info": {
+      "access": "read",
+      "async_task": true,
+      "params": "id=标注编号 查看影像、像素窗口和审核状态"
+    },
+    "annotation inspect": {
+      "access": "read",
+      "async_task": true,
+      "params": "id=标注编号 检查标注位置、框或掩膜编码"
+    },
+    "annotation list": {
+      "access": "read",
+      "async_task": true,
+      "params": "当前工程框、草稿和配对掩膜，可选 limit=100 offset=0"
+    },
+    "annotation locate": {
+      "access": "read",
+      "async_task": true,
+      "params": "id=标注编号 返回定位中心及经纬度包络"
+    },
+    "annotation open": {
+      "access": "control",
+      "async_task": false,
+      "params": "kind=seg|detect"
+    },
+    "annotation review": {
+      "access": "read",
+      "async_task": true,
+      "params": "列出待审核、异常和待补标影像，按问题优先级排序"
+    },
+    "annotation statistics": {
+      "access": "read",
+      "async_task": true,
+      "params": "统计当前工程标注、目标与审核状态"
+    },
+    "annotation validate": {
+      "access": "read",
+      "async_task": true,
+      "params": "核验几何、重复、源影像版本及掩膜对齐"
+    },
+    "attribute edit": {
+      "access": "control",
+      "async_task": true,
+      "params": "layer, fids=[0], field=NOTE value=checked (new copy)"
+    },
+    "attribute export": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, scope=filtered, format=gpkg|csv|shp"
+    },
+    "attribute fields": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, search=Valley, field, value, where, sort, desc=true, offset=0 limit=100"
+    },
+    "attribute filter": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, search=Valley, field, value, where, sort, desc=true, offset=0 limit=100"
+    },
+    "attribute query": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, search=Valley, field, value, where, sort, desc=true, offset=0 limit=100"
+    },
+    "attribute search": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, search=Valley, field, value, where, sort, desc=true, offset=0 limit=100"
+    },
+    "attribute sort": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, search=Valley, field, value, where, sort, desc=true, offset=0 limit=100"
+    },
+    "attribute statistics": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, field=Type, scope=filtered"
+    },
+    "attribute unique": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, field=Type, scope=filtered"
+    },
+    "coord area": {
+      "access": "read",
+      "async_task": true,
+      "params": "points=[[179,0],[-179,0],[-179,1]], optional a_m,b_m"
+    },
+    "coord bearing": {
+      "access": "read",
+      "async_task": true,
+      "params": "points=[[179,0],[-179,0],[-179,1]], optional a_m,b_m"
+    },
+    "coord distance": {
+      "access": "read",
+      "async_task": true,
+      "params": "points=[[179,0],[-179,0],[-179,1]], optional a_m,b_m"
+    },
+    "coord geo-to-image": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon=12 lat=5"
+    },
+    "coord geo-to-screen": {
+      "access": "read",
+      "async_task": false,
+      "params": "lon,lat"
+    },
+    "coord image-to-geo": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, x=0 y=0 (pixel centres), file_index=0"
+    },
+    "coord image-to-screen": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer,x,y"
+    },
+    "coord screen-to-geo": {
+      "access": "read",
+      "async_task": false,
+      "params": "x,y in canvas logical pixels"
+    },
+    "coord screen-to-image": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer,x,y"
+    },
+    "coord transform": {
+      "access": "read",
+      "async_task": true,
+      "params": "x,y, source=geo target=layer, layer, west=false, latitude=centric|graphic"
+    },
+    "dataset coverage": {
+      "access": "read",
+      "async_task": true,
+      "params": "导出标注窗口覆盖 GeoJSON，标记缺少地理参考的影像"
+    },
+    "dataset info": {
+      "access": "read",
+      "async_task": true,
+      "params": "工程数据来源和版本，可选 kind=detect 或 seg"
+    },
+    "dataset split": {
+      "access": "read",
+      "async_task": true,
+      "params": "kind=detect 或 seg，按来源、空间交叠、保留测试区分组并导出划分"
+    },
+    "dataset statistics": {
+      "access": "read",
+      "async_task": true,
+      "params": "工程标注统计和配对情况"
+    },
+    "dataset validate": {
+      "access": "read",
+      "async_task": true,
+      "params": "逐图检查标注及独立样区，可选 kind=detect 或 seg"
+    },
+    "detect batch": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=acd:mars layer=影像目录，批量检测全部图幅，可选 reuse=true 校验并复用已完成图幅"
+    },
+    "detect multiscale": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=已训练检测器 layer=原图，多尺度检测并去重"
+    },
+    "detect region": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=acd:mars layer=原图，bounds=[西,南,东,北] 或 selection=true，默认当前视野"
+    },
+    "detect results": {
+      "access": "read",
+      "async_task": true,
+      "params": "当前工程检测批次、计数和索引，可选 batch=批次名"
+    },
+    "detect run": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=acd:mars layer=原图，可选 threshold、device=cpu、index=0"
+    },
+    "evaluate compare": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer=预测A other=预测B reference=人工参考，仅比较三图共同有效像素，编码参数同 evaluate run"
+    },
+    "evaluate errors": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer=预测 reference=人工参考，导出误检和漏检定位图"
+    },
+    "evaluate report": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer=预测 reference=人工参考，输出统计和可复核报告"
+    },
+    "evaluate run": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer=预测 reference=人工参考，栅格 threshold=0.5 foreground=1 ignore_value=255，0/255 参考掩膜设 foreground=255，预测另设 prediction_foreground，或矢量 iou=0.5"
+    },
+    "extension capabilities": {
+      "access": "read",
+      "async_task": true,
+      "params": "可选 extension=terrain，查看输入、操作和科学限制"
+    },
+    "extension info": {
+      "access": "read",
+      "async_task": true,
+      "params": "extension=crater 查看拓展清单及版本"
+    },
+    "extension list": {
+      "access": "read",
+      "async_task": true,
+      "params": "拓展目录和安装校验状态"
+    },
+    "extension run": {
+      "access": "research",
+      "async_task": true,
+      "params": "extension=crater operation=score layer=光学 vector=坑位，或 batch=已有ACD批次名。terrain 用 operation=sr dem=高程 domain=ctx"
+    },
+    "extension status": {
+      "access": "read",
+      "async_task": true,
+      "params": "可选 extension=crater，核验本机安装包和文件摘要"
+    },
+    "feature geometry": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, fid=0 or fids=[0,2], scope=raw|filtered|view|selection|selected|search, bounds, sort, nth=1"
+    },
+    "feature get": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, fid=0 or fids=[0,2], scope=raw|filtered|view|selection|selected|search, bounds, sort, nth=1"
+    },
+    "feature identify": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat,radius_m=1000"
+    },
+    "feature intersect": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, fid=0 or fids=[0,2], scope=raw|filtered|view|selection|selected|search, bounds, sort, nth=1"
+    },
+    "feature list": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, fid=0 or fids=[0,2], scope=raw|filtered|view|selection|selected|search, bounds, sort, nth=1"
+    },
+    "feature locate": {
+      "access": "control",
+      "async_task": true,
+      "params": "layer, fid=0 or fids=[0,2], scope=raw|filtered|view|selection|selected|search, bounds, sort, nth=1"
+    },
+    "feature nearby": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat,radius_m=1000"
+    },
+    "feature related": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects"
+    },
+    "feature select": {
+      "access": "control",
+      "async_task": true,
+      "params": "layer, fid=0 or fids=[0,2], scope=raw|filtered|view|selection|selected|search, bounds, sort, nth=1"
+    },
+    "gis area": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis autocorrelation": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, radius_m=5000, field (Moran I), min_samples=3"
+    },
+    "gis buffer": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis centroid": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis clip": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis cluster": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, radius_m=5000, field (Moran I), min_samples=3"
+    },
+    "gis density": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, radius_m=5000, field (Moran I), min_samples=3"
+    },
+    "gis difference": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis dissolve": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis distance": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis duplicates": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis intersect": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis length": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis merge": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis nearest": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis spatial-join": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis transform": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis union": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other, predicate=intersects, bounds"
+    },
+    "gis validate": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, metres=500 (buffer), field (dissolve), target=geo (transform)"
+    },
+    "gis zonal-statistics": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, dem, band=1, slope=false, fids=[0,1]"
+    },
+    "layer activate": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer active": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "layer add": {
+      "access": "research",
+      "async_task": false,
+      "params": "task,id or path inside local research outputs, authorize=true"
+    },
+    "layer filter": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer,field,values=[...] or where expression. Omit field and where to reset"
+    },
+    "layer hide": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer info": {
+      "access": "read",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer isolate": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer labels": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer,field (omit to reset)"
+    },
+    "layer list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "layer locate": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer opacity": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer,opacity=0..100"
+    },
+    "layer order": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer,direction=up|down"
+    },
+    "layer refresh": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer restore": {
+      "access": "control",
+      "async_task": false,
+      "params": "restore view and layers"
+    },
+    "layer show": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "layer style": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer,outline,fill,width,class_field"
+    },
+    "map bookmark": {
+      "access": "research",
+      "async_task": false,
+      "params": "name, authorize=true"
+    },
+    "map bookmarks": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map capture": {
+      "access": "read",
+      "async_task": false,
+      "params": "mode=canvas|window|map"
+    },
+    "map capture-layer": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or lon,lat, optional scales_m and pixels"
+    },
+    "map capture-raw": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or lon,lat, optional scales_m and pixels"
+    },
+    "map capture-region": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or lon,lat, optional scales_m and pixels"
+    },
+    "map center": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map create": {
+      "access": "research",
+      "async_task": false,
+      "params": "name, authorize=true"
+    },
+    "map cursor": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map extent": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map fit": {
+      "access": "control",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map goto": {
+      "access": "control",
+      "async_task": false,
+      "params": "lon,lat,optional mpp"
+    },
+    "map history": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map identify": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer,lon,lat,radius_m=500"
+    },
+    "map info": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map loading": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map next": {
+      "access": "control",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map observe": {
+      "access": "read",
+      "async_task": false,
+      "params": "mode=canvas|window|map"
+    },
+    "map observe-multiscale": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or lon,lat, optional scales_m and pixels"
+    },
+    "map open": {
+      "access": "control",
+      "async_task": false,
+      "params": "name or id of saved workspace, omit for global map"
+    },
+    "map pan": {
+      "access": "control",
+      "async_task": false,
+      "params": "dx,dy logical screen pixels or dlon,dlat degrees"
+    },
+    "map previous": {
+      "access": "control",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map prioritize": {
+      "access": "control",
+      "async_task": false,
+      "params": "lon,lat in current visible extent or omit for view centre"
+    },
+    "map projection": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map resolution": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map restore": {
+      "access": "control",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map save-as": {
+      "access": "research",
+      "async_task": false,
+      "params": "name, authorize=true"
+    },
+    "map snapshot": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map state": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map wait-ready": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "map zoom-at": {
+      "access": "control",
+      "async_task": false,
+      "params": "factor=2, optional x,y or lon,lat"
+    },
+    "map zoom-extent": {
+      "access": "control",
+      "async_task": false,
+      "params": "bounds=[west,south,east,north]"
+    },
+    "map zoom-factor": {
+      "access": "control",
+      "async_task": false,
+      "params": "factor=2, optional x,y or lon,lat"
+    },
+    "map zoom-feature": {
+      "access": "control",
+      "async_task": true,
+      "params": "layer,fid"
+    },
+    "map zoom-in": {
+      "access": "control",
+      "async_task": false,
+      "params": "factor=2, optional x,y or lon,lat"
+    },
+    "map zoom-layer": {
+      "access": "control",
+      "async_task": false,
+      "params": "layer"
+    },
+    "map zoom-native": {
+      "access": "control",
+      "async_task": true,
+      "params": "layer"
+    },
+    "map zoom-out": {
+      "access": "control",
+      "async_task": false,
+      "params": "factor=2, optional x,y or lon,lat"
+    },
+    "map zoom-resolution": {
+      "access": "control",
+      "async_task": false,
+      "params": "mpp=200"
+    },
+    "map zoom-selection": {
+      "access": "control",
+      "async_task": false,
+      "params": "{}"
+    },
+    "model capabilities": {
+      "access": "read",
+      "async_task": true,
+      "params": "可选 model=rtmdet，返回各模型的训练及推理能力"
+    },
+    "model compare": {
+      "access": "read",
+      "async_task": true,
+      "params": "models=[\"acd:mars\",\"acd:moon\"] 比较适用范围、指标及依赖"
+    },
+    "model info": {
+      "access": "read",
+      "async_task": true,
+      "params": "model=acd:mars 查询输入、版本、约束及输出"
+    },
+    "model list": {
+      "access": "read",
+      "async_task": true,
+      "params": "已安装、缺失和项目模型。installed=true 仅列本机已具备文件的模型"
+    },
+    "model validate": {
+      "access": "read",
+      "async_task": true,
+      "params": "model=acd:mars，实际载入本地权重，检查运行环境。可选 layer、bounds、device"
+    },
+    "overlay arrow": {
+      "access": "control",
+      "async_task": false,
+      "params": "geometry (GeoJSON) or coordinates, label,color,reason"
+    },
+    "overlay circle": {
+      "access": "control",
+      "async_task": false,
+      "params": "lon,lat,radius_m,label"
+    },
+    "overlay clear": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay create": {
+      "access": "control",
+      "async_task": false,
+      "params": "geometry (GeoJSON) or coordinates, label,color,reason"
+    },
+    "overlay export": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "overlay focus": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay hide": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay highlight": {
+      "access": "control",
+      "async_task": false,
+      "params": "geometry (GeoJSON) or coordinates, label,color,reason"
+    },
+    "overlay line": {
+      "access": "control",
+      "async_task": false,
+      "params": "geometry (GeoJSON) or coordinates, label,color,reason"
+    },
+    "overlay list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "overlay next": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay point": {
+      "access": "control",
+      "async_task": false,
+      "params": "lon,lat,label,color,evidence,reason,alternatives,uncertainty,layer,fid"
+    },
+    "overlay polygon": {
+      "access": "control",
+      "async_task": false,
+      "params": "geometry (GeoJSON) or coordinates, label,color,reason"
+    },
+    "overlay previous": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay rectangle": {
+      "access": "control",
+      "async_task": false,
+      "params": "bounds=[west,south,east,north],label"
+    },
+    "overlay show": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay style": {
+      "access": "control",
+      "async_task": false,
+      "params": "id optional, color for style"
+    },
+    "overlay text": {
+      "access": "control",
+      "async_task": false,
+      "params": "lon,lat,label,color,evidence,reason,alternatives,uncertainty,layer,fid"
+    },
+    "page current": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "page list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "page open": {
+      "access": "control",
+      "async_task": false,
+      "params": "page=map|project|train|models|settings|review|analysis"
+    },
+    "predict compare": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer=概率A reference=概率B，生成同网格概率分歧与不确定性图"
+    },
+    "predict execute": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=模型编号 layer=原图，可选 bounds、selection、threshold、multiscale"
+    },
+    "predict plan": {
+      "access": "read",
+      "async_task": true,
+      "params": "model=模型编号 layer=原图，检查数据、图幅、版本、范围、独立输出目录"
+    },
+    "predict preview": {
+      "access": "read",
+      "async_task": true,
+      "params": "model=模型编号 layer=原图，可选 bounds，核对原始窗口并生成预览"
+    },
+    "project create": {
+      "access": "control",
+      "async_task": false,
+      "params": "open the native form for user completion"
+    },
+    "project current": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "project history": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "project info": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "project list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "project open": {
+      "access": "research",
+      "async_task": false,
+      "params": "id=recent project id, authorize=true"
+    },
+    "project resources": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "pyramid build": {
+      "access": "research",
+      "async_task": true,
+      "params": "layer, authorize=true, factors=[2,4,8] (external sidecar in output only)"
+    },
+    "pyramid current": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat, full=false (sample validation)"
+    },
+    "pyramid info": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat, full=false (sample validation)"
+    },
+    "pyramid levels": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat, full=false (sample validation)"
+    },
+    "pyramid read": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, level=1 (0 native), window=[0,0,128,128] in level pixels"
+    },
+    "pyramid validate": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat, full=false (sample validation)"
+    },
+    "raster bands": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat or bounds, max_mpp=50"
+    },
+    "raster compare": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other or layers, bounds, band=1"
+    },
+    "raster coverage": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat or bounds, max_mpp=50"
+    },
+    "raster crop": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32"
+    },
+    "raster info": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat or bounds, max_mpp=50"
+    },
+    "raster mask": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32"
+    },
+    "raster mosaic": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, other or layers, bounds, band=1"
+    },
+    "raster pixel": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, x,y or lon,lat or points=[[0,0],[1,2]], band=1"
+    },
+    "raster read": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32"
+    },
+    "raster resample": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32"
+    },
+    "raster sample": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, x,y or lon,lat or points=[[0,0],[1,2]], band=1"
+    },
+    "raster sources": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, lon,lat or bounds, max_mpp=50"
+    },
+    "raster statistics": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32"
+    },
+    "raster window": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32"
+    },
+    "research artifacts": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "research create": {
+      "access": "control",
+      "async_task": false,
+      "params": "goal"
+    },
+    "research export": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "research history": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "research note": {
+      "access": "control",
+      "async_task": false,
+      "params": "text, optional script or parameters"
+    },
+    "research resume": {
+      "access": "control",
+      "async_task": false,
+      "params": "id"
+    },
+    "research status": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "segment batch": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=分割模型编号 layer=影像目录，可选 multiscale=true"
+    },
+    "segment region": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=分割模型编号 layer=原图，支持 bounds 或 selection=true"
+    },
+    "segment results": {
+      "access": "read",
+      "async_task": true,
+      "params": "工程分割结果，含影像索引及报告"
+    },
+    "segment run": {
+      "access": "research",
+      "async_task": true,
+      "params": "model=模型编号 layer=原图。SlimSAM 需 rect=[左,顶,右,底] 原图像素"
+    },
+    "selection circle": {
+      "access": "control",
+      "async_task": false,
+      "params": "lon,lat,radius_m"
+    },
+    "selection clear": {
+      "access": "control",
+      "async_task": false,
+      "params": "{}"
+    },
+    "selection create": {
+      "access": "control",
+      "async_task": false,
+      "params": "coordinates=[[lon,lat],...] or geometry"
+    },
+    "selection export": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "selection features": {
+      "access": "control",
+      "async_task": true,
+      "params": "layer,fids=[1,2]"
+    },
+    "selection get": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "selection info": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "selection polygon": {
+      "access": "control",
+      "async_task": false,
+      "params": "coordinates=[[lon,lat],...] or geometry"
+    },
+    "selection rectangle": {
+      "access": "control",
+      "async_task": false,
+      "params": "bounds=[west,south,east,north]"
+    },
+    "session attach": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "session current": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "session detach": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "session list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "session permissions": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "survey candidates": {
+      "access": "read",
+      "async_task": true,
+      "params": "prior_task=survey task id, limit=20"
+    },
+    "survey coverage": {
+      "access": "read",
+      "async_task": true,
+      "params": "prior_task=survey task id, limit=20"
+    },
+    "survey create": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or vector+fids, cell_m=5000, overlap=0.1, max_cells=100, max_bytes, max_seconds, prior_task"
+    },
+    "survey export": {
+      "access": "read",
+      "async_task": true,
+      "params": "prior_task=survey task id, limit=20"
+    },
+    "survey grid": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or vector+fids, cell_m=5000, overlap=0.1, max_cells=100, max_bytes, max_seconds, prior_task"
+    },
+    "survey pause": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "survey plan": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or vector+fids, cell_m=5000, overlap=0.1, max_cells=100, max_bytes, max_seconds, prior_task"
+    },
+    "survey results": {
+      "access": "read",
+      "async_task": true,
+      "params": "prior_task=survey task id, limit=20"
+    },
+    "survey resume": {
+      "access": "research",
+      "async_task": false,
+      "params": "id=task_id,authorize=true"
+    },
+    "survey start": {
+      "access": "research",
+      "async_task": true,
+      "params": "layer, bounds or vector+fids, cell_m=5000, overlap=0.1, max_cells=100, max_bytes, max_seconds, prior_task"
+    },
+    "survey status": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "survey stop": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "system capabilities": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "system diagnostics": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "system events": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "system resources": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "system status": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "system version": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "task cancel": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "task info": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "task list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "task logs": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "task progress": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "task results": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "task resume": {
+      "access": "research",
+      "async_task": false,
+      "params": "id=task_id, authorize=true (new run)"
+    },
+    "task retry": {
+      "access": "research",
+      "async_task": false,
+      "params": "id=task_id, authorize=true (new run)"
+    },
+    "task status": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "task wait": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "terrain aspect": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain compare": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain elevation": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer (DEM), lon,lat or window=[0,0,128,128], unit=m"
+    },
+    "terrain export": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer (DEM), lon,lat or window=[0,0,128,128], unit=m"
+    },
+    "terrain info": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer (DEM), lon,lat or window=[0,0,128,128], unit=m"
+    },
+    "terrain measure": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain profile": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, points=[[0,0],[1,1]] or radial=8 radius_m=5000, samples=100, parallel=1 spacing_m=100"
+    },
+    "terrain reconstruct": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain relief": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain roughness": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain slope": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain surface": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "terrain volume": {
+      "access": "read",
+      "async_task": true,
+      "params": "layer, bounds or selection, size=3, base_m, other (compare), unit=m. reconstruct interpolates gaps"
+    },
+    "train config": {
+      "access": "read",
+      "async_task": true,
+      "params": "训练配置，默认 model=rtmdet variant=tiny size=320 epochs=1"
+    },
+    "train history": {
+      "access": "read",
+      "async_task": true,
+      "params": "列出当前工程训练历史与最佳模型"
+    },
+    "train metrics": {
+      "access": "read",
+      "async_task": true,
+      "params": "可选 run=实验目录名，读取损失和验证指标"
+    },
+    "train plan": {
+      "access": "read",
+      "async_task": true,
+      "params": "model=rtmdet 或已安装的训练模型编号，预检独立样区、样本和参数"
+    },
+    "train resume": {
+      "access": "research",
+      "async_task": true,
+      "params": "authorize=true model=rtmdet，按相同划分从最佳合格权重继续微调。ECHO 使用可恢复模型编号"
+    },
+    "train start": {
+      "access": "research",
+      "async_task": true,
+      "params": "经用户授权后 authorize=true model=rtmdet epochs=1，独立目录训练"
+    },
+    "train status": {
+      "access": "read",
+      "async_task": true,
+      "params": "工程训练记录和完成状态。实时进度使用 task status"
+    },
+    "train stop": {
+      "access": "read",
+      "async_task": false,
+      "params": "id=task_id"
+    },
+    "window current": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    },
+    "window focus": {
+      "access": "control",
+      "async_task": false,
+      "params": "--window ID"
+    },
+    "window list": {
+      "access": "read",
+      "async_task": false,
+      "params": "{}"
+    }
+  },
+  "x-orbis-version": "1.2.0"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orbis"
+  short_description: "Inspect planetary maps and analyze real Orbis data"
+  default_prompt: "Use $orbis to inspect the active planetary map and verify evidence."
