@@ -11,7 +11,7 @@ Visit **https://baozi-pei.github.io/Orbis/** for the product website and online 
 - Cinematic Mars imagery with original NASA credits and publication dates.
 - Orbis annotation, training, detection and review examples.
 - [Orbis Agent Skill](skills/) and [optional extensions](https://github.com/Baozi-Pei/Orbis/releases/tag/extensions-0.4.10).
-- 南方科技大学 · 行星与人工智能实验室 / SUSTech · PAI Lab.
+- 南方科技大学 · 行星与人工智能实验室 / SUSTech · Planetary and Artificial Intelligence Lab.
 - English / Chinese language switch with saved preference.
 - Responsive layouts, keyboard navigation and reduced-motion support.
 - Downloads use a verified same-origin `downloads.json` snapshot, refreshed from the latest stable GitHub Release when its API is reachable. Drafts, incomplete uploads and zero-byte files are not advertised. Primary links download the installer directly, including when JavaScript is disabled.

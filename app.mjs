@@ -83,6 +83,7 @@ function render(){
  document.title=pick('Orbis — Planetary mapping for Windows','Orbis · 行星影像制图与地貌分析');
  lang.textContent=pick('中文','EN');
  for(const [el,en] of translations)el.textContent=pick(en,el.dataset.z);
+ one('.skill-links .guide').href=pick('https://github.com/Baozi-Pei/Orbis/blob/main/skills/README.en.md','https://github.com/Baozi-Pei/Orbis/tree/main/skills');
  all('[data-manual]').forEach(el=>el.href='manual/'+(el.hash?pick('en.html','index.html'):pick('guide-en.html','guide-zh.html'))+el.hash);
  toggle.ariaLabel=pick('Menu','菜单'); one('#screen').ariaLabel=pick('Enlarge preview','放大预览'); one('dialog button').ariaLabel=pick('Close','关闭');
  one('#files').innerHTML=tools.map(([key,en,cn,desc,detail,size])=>'<a class="file" href="https://github.com/Baozi-Pei/Orbis/releases/download/extensions-0.4.10/orbis-'+key+'-0.4.10.zip"><div><strong>'+pick(en,cn)+'</strong><small>'+pick(desc,detail)+'</small></div><span class="bytes">'+size+'</span><svg aria-hidden="true"><use href="#down"/></svg></a>').join('');

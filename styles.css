@@ -183,3 +183,41 @@ figcaption{font-size:13px;color:#a5a5aa;margin-top:15px}
   @keyframes rise{from{transform:translateY(6%) scale(.95)}to{transform:none}}
  }
 }
+#download{text-align:left;background:linear-gradient(#050506,#101012 23%,#101012 82%,#050506)}
+.distribution{display:grid;grid-template-columns:37% 55%;column-gap:8%;padding-block:clamp(72px,8vw,132px) 42px}
+.product,.endlinks,.signature,.up{display:flex;align-items:center}
+.product{gap:12px}
+#download .product img{margin:0}
+#download .product h2{font-size:clamp(48px,4.5vw,72px);letter-spacing:-.065em}
+#download .build{font-size:15px;margin:16px 0 27px}
+.release .links{justify-content:start;gap:16px 24px;flex-wrap:wrap;margin-bottom:0;font-size:14px}
+.packages{margin:0}
+#packages,#faq{scroll-margin-top:32px}
+#faq{grid-column:1/-1;margin:clamp(56px,6vw,92px) 0 0;max-width:none;display:grid;grid-template-columns:37% 55%;column-gap:8%}
+#faq h3,#faq h3:lang(zh-CN){font-size:28px;padding-top:17px}
+footer{isolation:isolate;position:relative;min-height:clamp(280px,30vw,560px);padding-block:0 38px;align-items:end;overflow:hidden}
+footer:before,footer:after{content:"";position:absolute;inset:0;z-index:-1}
+footer:before{background:url(assets/martian-dawn.webp) center 74%/cover;filter:grayscale(1) brightness(.67)}
+footer:after{background:linear-gradient(#050506,rgba(5,5,6,.65) 20%,rgba(5,5,6,.05) 51%,rgba(5,5,6,.95) 100%)}
+.signature{justify-content:space-between;gap:22px;flex-wrap:wrap;color:#f5f5f7}
+.endlinks{gap:28px;font-size:14px}
+.up{gap:8px}
+.up svg{width:19px;height:19px}
+@media(max-width:960px){
+ .distribution,#faq{grid-template-columns:39% 56%;column-gap:5%}
+ .endlinks{gap:18px}
+ .signature .institution{font-size:14px}
+}
+@media(max-width:780px){
+ .distribution,#faq{display:block}
+ .packages{margin-top:55px}
+ #faq h3{padding:0 0 18px}
+ .release .links{margin-top:18px}
+ .signature{align-items:start;flex-direction:column}
+ .endlinks{width:100%;justify-content:space-between;font-size:13px}
+ .signature .institution{font-size:12px}
+ .byline .institution:lang(en){max-width:100%;text-wrap:balance}
+ .byline .institution:lang(en) span+span{max-width:230px}
+ footer{min-height:310px;padding-bottom:26px}
+}
+@media(max-width:540px){.byline>a{bottom:60px}}

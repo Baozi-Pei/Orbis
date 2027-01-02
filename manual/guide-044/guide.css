@@ -23,3 +23,16 @@ header{padding-top:44px}.hint a, footer a{text-decoration:underline;text-underli
 footer{font-size:14px}nav{scrollbar-color:#484c4f transparent}
 
 @media print{header{padding:10pt 0}h1{font-size:30pt}section#map{break-before:auto}section{break-inside:avoid}a{color:black}.shot{break-inside:avoid;width:86%;margin-top:14pt}li{margin:9pt 0}footer{margin-top:12pt} }
+
+#practice{padding:0 0 44px}
+#practice video{display:block;background:#09090b;width:100%;height:auto;border-radius:12px;margin-top:22px}
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 20px}
+.chapters button{background:none;color:#afb5bb;border:0;border-top:2px solid #36383c;cursor:pointer;font:inherit;font-size:15px;text-align:left;padding:11px 0;line-height:1.4}
+.chapters time{display:inline-block;font:13px Consolas,monospace;color:#989ea5;margin-right:10px}
+.chapters button:hover,.chapters [aria-current=true]{border-color:#ff996c;color:white}
+.chapters [aria-current=true] time{color:#ff996c}
+#practice p{color:#c9ced2;max-width:72ch}
+.try{display:flex;gap:12px 26px;flex-wrap:wrap}
+.try a{color:#f2bd9c}.try a:hover{text-decoration:underline}
+@media(max-width:630px){.chapters time{display:block;margin:0 0 5px}.chapters button{font-size:14px}#practice h2{font-size:23px}.try{font-size:14px}}
+@media print{#practice{display:none}}

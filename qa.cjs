@@ -24,7 +24,8 @@ async function run(){
    assert.equal(await p.locator('tbody tr').count(),8);
    assert.equal(await p.locator('h1').textContent(),'Orbis');
    assert.equal(await p.evaluate(()=>document.body.scrollWidth),width);
-   assert.equal((await p.locator('.institution').innerText()).includes('PAI'),lang==='en');
+   const signature=lang==='en'?'SUSTech · Planetary and Artificial Intelligence Lab':'南方科技大学 · 行星与人工智能实验室';
+   assert.deepEqual(await p.locator('.institution').allInnerTexts(),[signature,signature]);
    assert.ok(await p.evaluate(()=>document.querySelector('.ridge').naturalWidth>1500));
    assert.deepEqual(await p.evaluate(()=>[...document.links].filter(a=>a.hash && a.pathname===location.pathname && !document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);
    const before=await p.locator('.ridge').evaluate(el=>getComputedStyle(el).transform);
