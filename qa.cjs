@@ -41,6 +41,24 @@ async function run(){
    await p.locator('#screen').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}));
    if(!reduce)await p.waitForFunction(()=>document.querySelector('#screen').style.getPropertyValue('--scale')==='1.0000',null,{timeout:4000});
    await p.locator('#screen').click();assert.ok(await p.locator('dialog').isVisible());await p.keyboard.press('Escape');
+   for(const i of [0,1,2]){
+    await p.locator('.views button').nth(i).click();
+    const active=p.locator('.mesh img[aria-hidden=false]');
+    await active.evaluate(el=>el.decode());
+    assert.equal(await active.getAttribute('src'),'assets/mesa-'+['base','relief','drape'][i]+'.webp');
+    await p.locator('.sections button').nth(i).click();
+    assert.ok((await p.locator('#angles').innerText()).includes(['9.2','10.3','9.5'][i]));
+   }
+   await p.locator('.sections button').nth(1).click();
+   const area=p.locator('.cross-section');
+   await area.click({position:{x:3,y:20}});
+   assert.ok((await p.locator('output').innerText()).includes('-2912 m'));
+   await p.keyboard.press('End');
+   assert.ok((await p.locator('output').innerText()).includes('-2687 m'));
+   await p.locator('.interpret summary').click();
+   assert.ok(await p.locator('.interpret p').isVisible());
+   assert.equal(await p.evaluate(()=>document.body.scrollWidth),width);
+   assert.deepEqual(await p.locator('#packages .file').evaluateAll(links=>links.map(a=>a.href.split('/').pop())),['crater','terrain','statistics','figures'].map(key=>'orbis-'+key+'-0.4.10.zip'));
    const guide=await p.locator('nav a[data-manual]').evaluate(el=>el.href);
    assert.ok(guide.includes('guide-'+(lang==='en'?'zh':'en')));
    await p.goto(guide);

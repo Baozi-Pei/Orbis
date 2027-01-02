@@ -44,21 +44,70 @@
 <details id="about"><summary data-z="ECHO 在火星影像上的分割表现">ECHO on Mars imagery</summary>
 <div id="comparison"><div><strong>74.60%</strong><p data-z="ECHO 在 7 项火星光学影像分割任务上的平均 Dice。数据来自实验室内部对照，不能代表其他地区或数据集的精度。">Mean Dice across seven Mars optical segmentation tasks in our internal comparison. Results may differ on other regions and datasets.</p><a href="manual/en.html#chapter-04" data-manual data-z="查看评估方法 ↗">Evaluation method ↗</a></div><table><thead><tr><th data-z="模型">Model</th><th data-z="平均 Dice">Mean Dice</th></tr></thead><tbody></tbody></table></div></details>
 </section>
-<section class="landscape" id="extensions">
-<div class="wrap modules block"><div><h3 data-z="四个研究拓展">Research extensions</h3><p data-z="在 Orbis 的「拓展」里直接安装，无需登录。离线使用时，下载对应 ZIP，保留原文件名，在「从本地安装拓展包」中选择它。">Install in Orbis under Extensions without signing in. For offline setup, keep the original ZIP filename and choose Install from file.</p></div><div id="files"></div></div>
+<section id="extensions" class="wrap relief">
+<div class="field-copy">
+<span class="eyebrow" data-z="地形分析拓展">Terrain extension</span>
+<h2 data-z="火星台地">A mesa on Mars</h2>
+<p data-z="圈选台地，用 CTX 影像辅助重建更精细的高程模型。把影像叠在三维地表上，查看台顶、陡坎和坡脚。">Select a mesa on the map. Use CTX imagery to guide DEM super-resolution, then drape the image over the terrain to trace the summit, scarp and foot of the slope.</p>
+<a class="guide" href="#packages"><span data-z="查看全部拓展">Explore all extensions</span><svg><use href="#arrow"/></svg></a>
+</div>
+<figure class="relief-demo">
+<div class="mesh">
+<img loading="lazy" src="assets/mesa-base.webp" alt="HRSC/MOLA" aria-hidden="true">
+<img loading="lazy" src="assets/mesa-relief.webp" alt="Orbis DEM SR" aria-hidden="true">
+<img loading="lazy" src="assets/mesa-drape.webp" alt="CTX + Orbis DEM SR" aria-hidden="false">
+</div>
+<div class="views" role="group" aria-label="Terrain">
+<button aria-pressed="false" data-z="原始 DEM">Original DEM</button>
+<button aria-pressed="false" data-z="超分 DEM">Enhanced DEM</button>
+<button aria-pressed="true" data-z="超分 + 影像">With CTX</button>
+</div>
+<figcaption id="surface-note" aria-live="polite"></figcaption>
+</figure>
 </section>
-<section class="wrap block pair" id="skill">
-<div><span class="eyebrow">Agent Skill</span><h2 data-z="在地图上与 Agent 协作">An Agent on your map.</h2>
-<p data-z="让 Agent 在地图上临时圈出候选目标、读取高程剖面或查阅相关论文。你来修订标注，确认后再按授权启动训练。">Ask your Agent to mark a candidate, read an elevation profile or look up related papers. Refine the labels yourself before authorizing a training run.</p>
-<a class="button" href="https://github.com/Baozi-Pei/Orbis/raw/refs/heads/main/skills/orbis-skill.zip"><svg><use href="#down"/></svg><span data-z="下载 Skill">Download Skill</span></a>
-<a class="guide" href="https://github.com/Baozi-Pei/Orbis/tree/main/skills" data-z="安装说明 ↗">Setup guide ↗</a></div>
-<div class="example"><img src="assets/tutorial/assets/annotation-mesa/mesa.webp" loading="lazy" alt="Mars mesa"><svg class="target" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg><div class="prompt"><span data-z="示例指令 · 点击复制">Example · click to copy</span><button id="copy" data-z="$orbis 圈出视野中最完整的台地，检查附近是否有 DEM。">$orbis Circle the most complete mesa in view and check for nearby elevation data.</button></div></div>
+<section class="wrap analysis" id="skill">
+<div class="field-copy">
+<span class="eyebrow">Agent Skill</span>
+<h2 data-z="西坡为何更陡？">Why is the west steeper?</h2>
+<p data-z="让 Agent 沿边缘标出候选轮廓，再用原始 DEM 比较三条剖面。三处都是西侧更陡。切换剖面，移动白点查看高程。">Ask your Agent to trace the mesa and compare three profiles on the original DEM. The west is steeper on all three. Switch profiles and move the marker to inspect elevations.</p>
+<details class="interpret"><summary data-z="是侵蚀造成的吗？">Did erosion cause this?</summary>
+<p data-z="中线最高点到西端下降约 380 米，到东端下降约 160 米。图示坡角按最高点到各端的高差和水平距离估算。三条剖面可能共用部分原始格网。区域倾斜也能造成类似差异。需先扣除周围地形趋势，再核对岩层和坡脚堆积，才能判断两侧侵蚀是否不同。">On the central profile, the drop is about 380 m to the west and 160 m to the east. Each angle uses the rise and horizontal run between the highest point and one endpoint. The profiles may share source cells. Regional tilt could explain the difference. Remove the surrounding trend and examine bedding and debris before inferring differential erosion.</p></details>
+<div class="prompt"><button id="copy" data-z="$orbis 沿台地边缘标出临时轮廓。用原始 DEM 对比多条东西向剖面的坡度，查阅相关研究，列出可能成因、反例和还需要的数据。">$orbis Trace a temporary outline of the mesa. Compare slopes along several east–west profiles on the original DEM. Check the literature for possible origins, conflicting evidence and missing data.</button><span data-z="复制研究指令">Copy research prompt</span></div>
+<div class="skill-links"><a class="button" href="https://github.com/Baozi-Pei/Orbis/raw/refs/heads/main/skills/orbis-skill.zip"><svg><use href="#down"/></svg><span data-z="下载 Skill">Download Skill</span></a>
+<a class="guide" href="https://github.com/Baozi-Pei/Orbis/tree/main/skills" data-z="安装说明 ↗">Setup guide ↗</a></div></div>
+<figure class="example">
+<div class="cross-section"><div class="transect">
+<img loading="lazy" src="assets/mesa-transect.webp" width="960" height="680" alt="Mars CTX">
+<svg viewBox="60 300 960 680" aria-hidden="true">
+<path class="boundary" pathLength="1" d="M515 459 L492 469 L472 483 L439 524 L429 548 L423 580 L422 624 L425 637 L461 720 L483 803 L505 846 L518 862 L533 875 L548 882 L578 888 L621 889 L644 884 L657 878 L675 862 L716 801 L741 754 L758 695 L760 602 L756 586 L744 559 L717 520 L664 479 L624 458 L540 454 Z"/>
+<g class="slice"><path class="baseline" d="M150 640H970"/>
+<text x="97" y="651">W</text><text x="978" y="651">E</text>
+<circle class="sample" cx="560" cy="640" r="12"/></g>
+</svg></div>
+<div class="readout"><span data-z="原始 DEM 剖面">Original DEM profile</span><output for="station"></output></div>
+<svg class="plot" viewBox="60 0 960 172" aria-hidden="true">
+<path d="M150 147H970" stroke="#535359"/>
+<path id="ground" stroke="#ffbd79" stroke-width="3"/>
+<path id="cursor" stroke="#fff9"/><circle class="sample" r="9"/>
+<text x="148" y="170">0</text><text x="905" y="170">4 km</text>
+</svg>
+<input type="range" id="station" min="0" max="100" value="50" aria-label="Profile position">
+</div><div class="compare"><div class="sections" role="group" aria-label="Profiles">
+<button data-z="北" aria-pressed="false">North</button><button data-z="中" aria-pressed="true">Centre</button><button data-z="南" aria-pressed="false">South</button></div>
+<span id="angles" aria-live="polite"></span></div>
+<figcaption data-z="金色为样本标注 · 白线为剖面 · 角度按原始 DEM 估算">Reference outline in gold · Angles estimated on the original DEM</figcaption>
+</figure>
 </section>
 <section id="download">
 <div class="wrap block"><img src="assets/logo.png" alt="" width="64" height="64"><h2>Orbis <span data-version>0.4.10</span></h2>
 <p>Windows 10 / 11 · x64 · <span id="size">972 MB</span></p>
 <a class="button" id="installer-download" data-setup href="https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.10/Orbis-Setup.exe"><svg><use href="#win"/></svg><span data-z="下载 Windows 版">Download for Windows</span></a>
 <div class="links"><a href="https://github.com/Baozi-Pei/Orbis/releases/latest" data-z="更新记录与校验值 ↗">Release notes &amp; checksums ↗</a><a href="manual/guide-en.html" data-manual data-z="使用教程 ↗">Field guide ↗</a></div>
+<section class="packages" id="packages">
+<h3 data-z="安装拓展">Install extensions</h3>
+<p data-z="可直接在 Orbis 的「拓展」里安装。离线使用时，下载 ZIP 并保留原文件名，选择「从本地安装拓展包」。">Install under Extensions in Orbis. For offline use, download a ZIP, keep its filename and choose Install from file.</p>
+<div id="files"></div>
+</section>
 <div id="faq">
 <details><summary data-z="我已安装旧版，如何升级？">How do I update?</summary><p data-z="先保存工程并关闭软件。0.4.9 可以直接检查更新。旧版 POF Workbench 可先升级至 0.4.6，也可直接运行新版安装包。需要专业工具时，请在拓展页重新安装。">Save your project and quit before installing. Update directly from 0.4.9. Earlier POF Workbench clients can update via 0.4.6 or use this installer. Install the extensions you need after updating.</p></details>
 <details><summary data-z="需要显卡或联网吗？">Do I need a GPU or internet access?</summary><p data-z="查看地图和标注可使用 CPU。部分训练和推理任务建议使用独立显卡。首次下载模型、运行组件或拓展时需要网络。">Maps and annotation work on CPU. A GPU helps with training and inference. Some models, runtimes and extensions require an initial download.</p></details>

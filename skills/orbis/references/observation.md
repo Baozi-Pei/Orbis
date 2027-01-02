@@ -16,11 +16,21 @@ Open the PNG in an image tool. Review graticule, image seams, illumination, over
 
 Inspect regional context, local structure and native detail. Choose layer ID from the response. Call raster sources at the target, pyramid info, then map observe-multiscale @{layer=$layer;pixels=512} @target. Inspect each returned image and extent. Centre coverage never proves full coverage. Compare native spacing to display metres per pixel. No finer source means no new detail from zoom. If authorized use map zoom-feature @{layer=$vector;fid=$fid} or map goto with lon,lat,mpp. After each change wait, observe, read PNG and refresh target IDs. Use control marks only when authorized.
 
+Use a temporary polygon for an irregular landform when the boundary is supported. Prefer an existing reviewed geometry or a registered mask, identifying its source. Otherwise trace visible breaks in slope at native detail. Check for shadows, use only supported vertices, simplify within the source resolution and verify the ring for self-intersections. Supply longitude, latitude pairs in the active map frame. Convert from pixels with coord image-to-geo or screen-to-geo and verify alignment. Split at the longitude seam. If parts are ambiguous, use separate line segments on supported edges and identify the gaps. Reserve circles for genuinely round targets or approximate locations.
+
+For a verified ring, set $vertices to an array of at least three distinct coordinate pairs without repeating the start. For a partial trace use an ordered $segment of two or more positions. Choose one applicable command per fresh snapshot.
+
 ~~~powershell
-& $call overlay circle @{lon=$lon;lat=$lat;radius_m=$radius;label='Candidate A';evidence=$evidence;uncertainty=$limits} @target
+& $call overlay polygon @{coordinates=$vertices;label='Candidate boundary';evidence=$evidence;uncertainty=$limits} @target
 ~~~
 
-Verify the circle on a fresh PNG. A temporary mark is a hypothesis. Keep its ID and report the extent and uncertainty. Export via overlay export only on request. Cross-check valleys against relief and connected drainage. Contrast crater rims against shadows, pits and circular albedo features. Test mesa edges for relief, plateau continuity and illumination bias. Consider seams, projection distortion, interpolation, season, registration and sensor artifacts before interpreting processes.
+~~~powershell
+& $call overlay line @{coordinates=$segment;label='Visible edge';evidence=$evidence;uncertainty=$limits} @target
+~~~
+
+For relief and origin questions, read [measurement](measurement.md) and [investigation](investigation.md). Check original DEM support, then compare multiple transects across the mapped landform at matched distances. Extract heights and compute slope using horizontal ground distances in metres. Report how endpoints were chosen, profile angles versus local slope, sampling, uncertainty and any regional trend. Neighbouring interpolated transects may share the same source cells. Use enhanced terrain for visualization only. Compare possible mechanisms with the literature and state what evidence could separate them. If elevations are unavailable, say which measurements are missing.
+
+Verify the mark on a fresh PNG. A temporary mark is a hypothesis. Keep its ID and report the extent and uncertainty. Export via overlay export only on request. Cross-check valleys against relief and connected drainage. Contrast crater rims against shadows, pits and circular albedo features. Test mesa edges for relief, plateau continuity and illumination bias. Consider seams, projection distortion, interpolation, season, registration and sensor artifacts before interpreting processes.
 
 ## Loading priority and a local exchange
 
