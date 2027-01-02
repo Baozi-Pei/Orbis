@@ -1,4 +1,4 @@
-# Orbis CLI 1.2.0 · protocol 1.0
+# Orbis CLI 0.4.10 · protocol 1.0
 
 Use orbis-cli.exe GROUP ACTION --json --input request.json --wait --timeout 90. The input file is a UTF-8 JSON object of parameters only. Alternatively --input - reads stdin or --params accepts inline JSON. Avoid shell interpolation. --session, --window, --map, --project and --snapshot take IDs. --output writes a new response file. --verbose logs to stderr. --dry-run checks dispatch permission only. --version prints the application version.
 
@@ -144,7 +144,7 @@ See [protocol.json](protocol.json) for envelope schema and parameter hints. Matc
 |---|---|---|---|
 | layer activate | control | direct | layer |
 | layer active | read | direct | {} |
-| layer add | research | direct | task,id or path inside local research outputs, authorize=true |
+| layer add | research | direct | path from a completed task, source_snapshot, authorize=true |
 | layer filter | control | direct | layer,field,values=[...] or where expression. Omit field and where to reset |
 | layer hide | control | direct | layer |
 | layer info | read | direct | layer |
@@ -287,6 +287,7 @@ See [protocol.json](protocol.json) for envelope schema and parameter hints. Matc
 | raster coverage | read | async | layer, lon,lat or bounds, max_mpp=50 |
 | raster crop | read | async | layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32 |
 | raster info | read | async | layer, lon,lat or bounds, max_mpp=50 |
+| raster ingest | research | async | filename in output_root/incoming, sha256, source (public HTTPS without query), authorize=true; stage a planetary GeoTIFF |
 | raster mask | read | async | layer, window=[0,0,128,128] or bounds or geometry, bands=[1], resolution=50 (m), bins=32 |
 | raster mosaic | read | async | layer, other or layers, bounds, band=1 |
 | raster pixel | read | async | layer, x,y or lon,lat or points=[[0,0],[1,2]], band=1 |

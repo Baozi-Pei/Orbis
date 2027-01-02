@@ -16,7 +16,7 @@ if (!$Cli) {
  $candidates+=Join-Path $env:LOCALAPPDATA 'Programs\Orbis\orbis-cli.exe'
  $Cli=$candidates | Where-Object {Test-Path -LiteralPath $_ -PathType Leaf} | Select-Object -First 1
 }
-if (!$Cli -or [IO.Path]::GetFileName($Cli) -ne 'orbis-cli.exe') { throw "Start Orbis 1.2+ or specify -Cli with the full orbis-cli.exe path." }
+if (!$Cli -or [IO.Path]::GetFileName($Cli) -ne 'orbis-cli.exe') { throw "Start Orbis 0.4.10 with Bridge v1 or specify -Cli with the full orbis-cli.exe path." }
 $argv=@($Group,$Action,'--json','--timeout',$Timeout,'--input','-')
 if (!$Async) { $argv+='--wait' }
 if ($DryRun) { $argv+='--dry-run' }

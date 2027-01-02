@@ -1,13 +1,13 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "v0.4.9",
+  "tag_name": "v0.4.10",
   "assets": [
     {
       "name": "Orbis-Setup.exe",
-      "size": 1148652741,
-      "digest": "sha256:dc1dbeaa69a224a73f209770becf596ebda1d386fd661d87c8a663b09f32eafc",
-      "browser_download_url": "https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.9/Orbis-Setup.exe",
+      "size": 971503488,
+      "digest": "sha256:c1a01c15b518e984cdba64e30ca325fa54fdc76b821c573127b13cbfecfb6cc6",
+      "browser_download_url": "https://github.com/Baozi-Pei/Orbis/releases/download/v0.4.10/Orbis-Setup.exe",
       "state": "uploaded"
     }
   ]

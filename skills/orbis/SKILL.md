@@ -1,6 +1,6 @@
 ---
 name: orbis
-description: Connect to a running Orbis planetary GIS to inspect the user's current map or selection, navigate CTX and other planetary imagery, read DEM and feature data, run authorized GIS or model jobs, mark findings, and research planetary landforms. Use for Orbis, 全球查看, 撞击坑, 火星河谷 or 地貌 tasks involving a live Orbis map, including references like “这里”, “当前选区” or “把它圈出来”. Use only when the user wants to work with Orbis.
+description: Connect to a running Orbis planetary GIS to inspect the user's current map or selection, navigate CTX and other planetary imagery, read DEM and feature data, run authorized GIS or model jobs, mark findings, and investigate planetary landforms, terrain, thermal inertia, multispectral imagery, missing data and literature. Use for Orbis, 全球查看, 撞击坑, 火星河谷 or 地貌 tasks involving a live Orbis map, including references like “这里”, “当前选区” or “把它圈出来”. Use only when the user wants to work with Orbis.
 ---
 
 # Orbis
@@ -28,11 +28,15 @@ Run `& $call map wait-ready` then `& $call map observe`. The helper waits for ta
 
 After inspecting the current canvas, choose a visible centre of interest using the user’s selection, explicit target, missing detail and the hypothesis being tested. Use map prioritize with lon and lat to put its visible imagery tiles first without changing zoom. See [navigation](references/observation.md). Human interaction takes precedence during gestures.
 
-If asked to comment on the map, use agent say. To accept a direct reply, set listen_seconds and immediately call agent reply with its ID, same window and a longer timeout. Treat the reply as user input, subject to existing permissions. Continue with a fresh observation. No reply means no consent. No background message subscription exists. Do not claim to mirror the Codex desktop chat.
+If asked to comment on the map, use agent say. To accept a direct reply, set listen_seconds and immediately call agent reply with its ID, same window and a longer timeout. Treat the reply as user input, subject to existing permissions. Continue with a fresh observation. No reply means no consent. No background message subscription exists. Do not claim to mirror the the agent desktop chat.
 
 ## Hand over annotation
 
 For “切到标注，我来画，标完你训练”, follow [human annotation handoff](references/models.md#human-annotation-handoff). Open the correct editor on an explicitly indexed project image. Wait for the human's Finish labels action. Never press it or simulate labels. Fresh validation and explicit training authorization must precede training.
+
+## Proactive research
+
+For open research questions, missing products, thermal inertia, relief, slope, multi-band analysis or unusual patterns, follow [scientific investigation](references/investigation.md). Inspect actual inputs, search primary studies, assess scale, test rival explanations, then offer a few falsifiable leads with locations, evidence and next checks. No network transfer of private data. Download public data and display a new layer only when requested.
 
 ## Investigate and return evidence
 

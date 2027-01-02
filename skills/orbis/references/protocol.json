@@ -189,6 +189,7 @@
         "raster coverage",
         "raster crop",
         "raster info",
+        "raster ingest",
         "raster mask",
         "raster mosaic",
         "raster pixel",
@@ -778,7 +779,7 @@
     "layer add": {
       "access": "research",
       "async_task": false,
-      "params": "task,id or path inside local research outputs, authorize=true"
+      "params": "path from a completed task, source_snapshot, authorize=true"
     },
     "layer filter": {
       "access": "control",
@@ -1290,6 +1291,11 @@
       "async_task": true,
       "params": "layer, lon,lat or bounds, max_mpp=50"
     },
+    "raster ingest": {
+      "access": "research",
+      "async_task": true,
+      "params": "filename in output_root/incoming, sha256, source (public HTTPS without query), authorize=true; stage a planetary GeoTIFF"
+    },
     "raster mask": {
       "access": "read",
       "async_task": true,
@@ -1721,5 +1727,5 @@
       "params": "{}"
     }
   },
-  "x-orbis-version": "1.2.0"
+  "x-orbis-version": "0.4.10"
 }

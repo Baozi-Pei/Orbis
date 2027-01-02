@@ -1,6 +1,6 @@
 # Connect to the intended instance
 
-Requires the **desktop build with Orbis Bridge v1** and its adjacent orbis-cli.exe, starting at 1.2.0. Keep the whole application directory together. The skill supplies no model, executable or runtime. If multiple installations run, set ORBIS_CLI to the trusted installed binary. Invoke scripts by absolute path if the working directory differs.
+Requires the **desktop build with Orbis Bridge v1** and its adjacent orbis-cli.exe, available in public 0.4.10 and local 1.2.0. Keep the whole application directory together. The skill supplies no model, executable or runtime. If multiple installations run, set ORBIS_CLI to the trusted installed binary. Invoke scripts by absolute path if the working directory differs.
 
 1. Call session list, check version and access. If empty, ask the user to start the compatible build under their own account. An unresponsive window may time out. Never inspect token files, impersonate users, automate consent or change security policy.
 2. On multiple matches, use -Session on every command. Call system capabilities. Expect protocol_version 1.0. If incompatible, stop and obtain a compatible version. Match the advertised command, parameters and permission each time.

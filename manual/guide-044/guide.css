@@ -21,3 +21,5 @@ nav .brandline{display:flex;align-items:center;gap:4px}
 @media print{.brandline,.top,.menu{display:none}}
 header{padding-top:44px}.hint a, footer a{text-decoration:underline;text-underline-offset:4px;color:#efc1aa}
 footer{font-size:14px}nav{scrollbar-color:#484c4f transparent}
+
+@media print{header{padding:10pt 0}h1{font-size:30pt}section#map{break-before:auto}section{break-inside:avoid}a{color:black}.shot{break-inside:avoid;width:86%;margin-top:14pt}li{margin:9pt 0}footer{margin-top:12pt} }

@@ -35,4 +35,4 @@ if ($q.ok) {
 }
 ~~~
 
-Inspect waiting and reply. The local panel is temporary, one question at a time. Changing maps, disconnecting or expiry invalidates a pending exchange. It cannot initiate a separate Codex session. Do not display private paths or model reasoning.
+Inspect waiting and reply. The local panel is temporary, one question at a time. Changing maps, disconnecting or expiry invalidates a pending exchange. It cannot initiate a separate agent session. Do not display private paths or model reasoning.
