@@ -24,7 +24,11 @@ one('tbody').innerHTML=benchmark.map(([model,v])=>'<tr><td>'+model+'</td><td>'+v
 function show(i){
  index=i;const [file,cn,enText,cnText]=views[i];
  all('.tabs button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
- preview.src='assets/'+(zh&&cn||file);preview.alt=one('#description').textContent=pick(enText,cnText);
+ preview.src='assets/'+(zh&&cn||file);
+ if(document.readyState==='complete'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  preview.decode().then(()=>preview.animate([{opacity:.55,transform:'scale(1.012)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'})).catch(()=>{});
+ }
+ preview.alt=one('#description').textContent=pick(enText,cnText);
  one('[data-lesson]').href='manual/guide-'+pick('en','zh')+'.html#'+['label-home','train','predict','predict'][i];
 }
 function render(){
@@ -52,14 +56,45 @@ one('#copy').onclick=async()=>{
  catch{const range=document.createRange();range.selectNodeContents(one('#copy'));getSelection().removeAllRanges();getSelection().addRange(range);note.textContent=pick('Select Copy','请复制选中文字')}
  setTimeout(()=>note.textContent=pick('Example · click to copy',note.dataset.z),2400);
 };
-const motion=matchMedia('(prefers-reduced-motion: reduce)'), globe=one('.vista');
-let frame=0;
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),hero=one('#top'),globe=one('.vista');
+const workbench=one('#workbench'),panel=one('#screen'),extensionSection=one('#extensions');
+const precise=matchMedia('(hover:hover) and (pointer:fine)');
+let frame=0, targetX=0,targetY=0, x=0, y=0;
+const px=v=>v.toFixed(2)+'px';
+function requestFrame(){if(!frame)frame=requestAnimationFrame(position)}
 function position(){
- frame=0;header.classList.toggle('glass',scrollY>8);
- globe.style.setProperty('--parallax',!motion.matches?Math.min(Math.max(scrollY,0),1150)*.13+'px':'0px');
+ frame=0;
+ if(document.hidden)return;
+ const toolsRect=extensionSection.getBoundingClientRect();
+ const light=scrollY<hero.offsetHeight*.44||(toolsRect.top<=32&&toolsRect.bottom>32);
+ header.classList.toggle('light',light);
+ header.classList.toggle('glass',scrollY>8);
+ if(motion.matches)return;
+ const distance=workbench.getBoundingClientRect().top+panel.offsetTop;
+ const progress=Math.min(1,Math.max(0,(innerHeight-distance)/(innerHeight*.78)));
+ const remaining=(1-progress)**2;
+ panel.style.setProperty('--tilt',(remaining*7).toFixed(2)+'deg');
+ panel.style.setProperty('--scale',(1-remaining*.066).toFixed(4));
+ if(scrollY>hero.offsetHeight+20)return;
+ const travel=Math.max(0,Math.min(scrollY,hero.offsetHeight));
+ x+=(targetX-x)*.085;y+=(targetY-y)*.085;
+ // Keep the nearer crest above the matching pixels in the distant panorama.
+ globe.style.setProperty('--dx',px(x*2.8));
+ globe.style.setProperty('--dy',px(travel*.19+y*1.8));
+ globe.style.setProperty('--nx',px(x*7.2));
+ globe.style.setProperty('--ny',px(travel*.19-Math.min(48,travel*.115)+y*1.8-Math.abs(x)*4));
+ hero.style.setProperty('--title-y',px(travel*.052));
+ if(Math.abs(targetX-x)+Math.abs(targetY-y)>.006)requestFrame();
 }
-addEventListener('scroll',()=>{frame||=requestAnimationFrame(position)},{passive:true});
-motion.addEventListener('change',position);position();
+hero.addEventListener('pointermove',e=>{
+ if(motion.matches||!precise.matches||e.pointerType!=='mouse')return;
+ targetX=1-2*e.clientX/innerWidth;targetY=1-2*e.clientY/innerHeight;requestFrame();
+},{passive:true});
+hero.addEventListener('pointerleave',()=>{targetX=targetY=0;requestFrame()});
+addEventListener('scroll',requestFrame,{passive:true});
+addEventListener('resize',requestFrame,{passive:true});
+document.addEventListener('visibilitychange',requestFrame);
+motion.addEventListener('change',requestFrame);position();
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){one('.example').classList.add('visible');observer.disconnect()}},{threshold:.4});
  observer.observe(one('.example'));

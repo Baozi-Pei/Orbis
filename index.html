@@ -17,14 +17,14 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
 <symbol id="win" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h8.4v8.4H1zm9.6 0H19v8.4h-8.4zM1 10.6h8.4V19H1zm9.6 0H19V19h-8.4z"/></symbol>
 </defs></svg>
-<header><div class="nav wrap">
+<header class="light"><div class="nav wrap">
 <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34">Orbis</a>
 <nav id="menu"><a href="#workbench" data-z="工作台">Workbench</a><a href="#extensions" data-z="拓展">Extensions</a><a href="#skill">Agent Skill</a><a href="manual/guide-en.html" data-manual data-z="使用教程">Guide</a></nav>
 <div class="end"><button id="language">中文</button><a class="small" href="#download"><span data-z="下载">Download</span><svg><use href="#down"/></svg></a><button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div>
 </div></header>
 <main id="main">
 <section id="top">
-<div class="vista" aria-hidden="true"><img src="assets/martian-dawn.webp" fetchpriority="high" alt=""></div>
+<div class="vista" aria-hidden="true"><div class="range"><img src="assets/martian-dawn.webp" fetchpriority="high" alt=""><img class="ridge" src="assets/martian-dawn.webp" alt=""></div></div>
 <div class="heroLayout wrap">
 <div class="intro">
 <h1>Orbis</h1>
@@ -35,7 +35,7 @@
 </div><div class="byline wrap"><div class="institution"><span class="seal" role="img" aria-label="南方科技大学 · SUSTech"></span><span data-z="南方科技大学 · 行星与人工智能实验室">SUSTech · PAI Lab</span></div><a href="credits.html#dawn">Curiosity &nbsp; / &nbsp; Sol 4982 <svg><use href="#arrow"/></svg></a></div>
 </section>
 <section id="workbench" class="wrap block">
-<div class="lead"><h2 data-z="高分辨率影像上的地貌制图">Mapping at native resolution.</h2>
+<div class="lead"><h2 data-z="在原始分辨率下核对地貌">Mapping at native resolution.</h2>
 <p data-z="在行星底图上圈定研究区，按原始分辨率查看影像。用手工标注训练模型，批量处理图幅，再回到原图修正错检和漏检。">Select a study area on the map. Inspect it at native resolution, train a model on your annotations, then check each detection against the original image.</p></div>
 <div class="tabs" role="group" aria-label="Workbench">
 <button aria-pressed="true" data-z="手工标注">Annotate</button><button aria-pressed="false" data-z="模型训练">Train</button><button aria-pressed="false" data-z="批量推理">Detect</button><button aria-pressed="false" data-z="成果复核">Review</button></div>
@@ -45,10 +45,10 @@
 <div id="comparison"><div><strong>74.60%</strong><p data-z="ECHO 在 7 项火星光学影像分割任务上的平均 Dice。数据来自实验室内部对照，不能代表其他地区或数据集的精度。">Mean Dice across seven Mars optical segmentation tasks in our internal comparison. Results may differ on other regions and datasets.</p><a href="manual/en.html#chapter-04" data-manual data-z="查看评估方法 ↗">Evaluation method ↗</a></div><table><thead><tr><th data-z="模型">Model</th><th data-z="平均 Dice">Mean Dice</th></tr></thead><tbody></tbody></table></div></details>
 </section>
 <section class="landscape" id="extensions">
-<div class="wrap modules block"><div><h3 data-z="四个研究拓展">Research extensions</h3><p data-z="在 Orbis 的「拓展」里直接安装，无需登录。离线使用时，下载右侧 ZIP，保留原文件名，在「从本地安装拓展包」中选择它。">Install in Orbis under Extensions without signing in. For offline setup, keep the original ZIP filename and choose Install from file.</p></div><div id="files"></div></div>
+<div class="wrap modules block"><div><h3 data-z="四个研究拓展">Research extensions</h3><p data-z="在 Orbis 的「拓展」里直接安装，无需登录。离线使用时，下载对应 ZIP，保留原文件名，在「从本地安装拓展包」中选择它。">Install in Orbis under Extensions without signing in. For offline setup, keep the original ZIP filename and choose Install from file.</p></div><div id="files"></div></div>
 </section>
 <section class="wrap block pair" id="skill">
-<div><span class="eyebrow">Agent Skill</span><h2 data-z="在地图上与 Agent 协作。">Work with your Agent.</h2>
+<div><span class="eyebrow">Agent Skill</span><h2 data-z="在地图上与 Agent 协作">An Agent on your map.</h2>
 <p data-z="让 Agent 在地图上临时圈出候选目标、读取高程剖面或查阅相关论文。你来修订标注，确认后再按授权启动训练。">Ask your Agent to mark a candidate, read an elevation profile or look up related papers. Refine the labels yourself before authorizing a training run.</p>
 <a class="button" href="https://github.com/Baozi-Pei/Orbis/raw/refs/heads/main/skills/orbis-skill.zip"><svg><use href="#down"/></svg><span data-z="下载 Skill">Download Skill</span></a>
 <a class="guide" href="https://github.com/Baozi-Pei/Orbis/tree/main/skills" data-z="安装说明 ↗">Setup guide ↗</a></div>
