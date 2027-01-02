@@ -7,11 +7,13 @@
         "agent say",
         "annotation draft",
         "annotation export",
+        "annotation handoff",
         "annotation info",
         "annotation inspect",
         "annotation list",
         "annotation locate",
         "annotation open",
+        "annotation queue",
         "annotation review",
         "annotation statistics",
         "annotation validate",
@@ -378,6 +380,11 @@
       "async_task": true,
       "params": "导出当前工程标注清单及待审状态，保留来源"
     },
+    "annotation handoff": {
+      "access": "read",
+      "async_task": false,
+      "params": "id from annotation open, --wait until human finishes or closes"
+    },
     "annotation info": {
       "access": "read",
       "async_task": true,
@@ -401,7 +408,12 @@
     "annotation open": {
       "access": "control",
       "async_task": false,
-      "params": "kind=seg|detect"
+      "params": "kind=seg|detect, optional queue=task_id from annotation queue, index=0 in page"
+    },
+    "annotation queue": {
+      "access": "read",
+      "async_task": true,
+      "params": "当前工程影像队列。kind=detect|seg offset=0 limit=100，返回 task_id 和本页 items"
     },
     "annotation review": {
       "access": "read",

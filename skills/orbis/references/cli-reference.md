@@ -20,11 +20,13 @@ See [protocol.json](protocol.json) for envelope schema and parameter hints. Matc
 |---|---|---|---|
 | annotation draft | research | async | model=模型编号 layer=原图，生成待人工核验的独立草稿 |
 | annotation export | read | async | 导出当前工程标注清单及待审状态，保留来源 |
+| annotation handoff | read | direct | id from annotation open, --wait until human finishes or closes |
 | annotation info | read | async | id=标注编号 查看影像、像素窗口和审核状态 |
 | annotation inspect | read | async | id=标注编号 检查标注位置、框或掩膜编码 |
 | annotation list | read | async | 当前工程框、草稿和配对掩膜，可选 limit=100 offset=0 |
 | annotation locate | read | async | id=标注编号 返回定位中心及经纬度包络 |
-| annotation open | control | direct | kind=seg\|detect |
+| annotation open | control | direct | kind=seg\|detect, optional queue=task_id from annotation queue, index=0 in page |
+| annotation queue | read | async | 当前工程影像队列。kind=detect\|seg offset=0 limit=100，返回 task_id 和本页 items |
 | annotation review | read | async | 列出待审核、异常和待补标影像，按问题优先级排序 |
 | annotation statistics | read | async | 统计当前工程标注、目标与审核状态 |
 | annotation validate | read | async | 核验几何、重复、源影像版本及掩膜对齐 |

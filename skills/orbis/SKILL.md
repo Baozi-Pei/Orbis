@@ -30,6 +30,10 @@ After inspecting the current canvas, choose a visible centre of interest using t
 
 If asked to comment on the map, use agent say. To accept a direct reply, set listen_seconds and immediately call agent reply with its ID, same window and a longer timeout. Treat the reply as user input, subject to existing permissions. Continue with a fresh observation. No reply means no consent. No background message subscription exists. Do not claim to mirror the Codex desktop chat.
 
+## Hand over annotation
+
+For “切到标注，我来画，标完你训练”, follow [human annotation handoff](references/models.md#human-annotation-handoff). Open the correct editor on an explicitly indexed project image. Wait for the human's Finish labels action. Never press it or simulate labels. Fresh validation and explicit training authorization must precede training.
+
 ## Investigate and return evidence
 
 - For queries, raw data, DEMs and surveys read [planetary measurement](references/measurement.md). For model selection, inference, evaluation and drafts read [models](references/models.md).

@@ -22,3 +22,9 @@ Extract the orbis directory to ~/.codex/skills/orbis so SKILL.md is directly ins
 Try “$orbis inspect my current map, prioritize the selected location, mark one candidate temporarily and explain the evidence.” Ask for a map question if you want to respond inside the viewer during a listening turn. The panel does not mirror chat history.
 
 The local bridge is available to processes under your Windows account. The new local build starts in Research mode. Choose Observe or Disconnect on shared machines. Ctrl+Alt+Space pauses and resumes. Ctrl+Alt+O opens access controls. Review data policy before allowing a third-party agent to process your imagery.
+
+## 标注交接 / Human handoff
+
+在已打开的工程中，可以说「$orbis 把第 2 张工程影像打开到识别标注，我画完再检查数据」。确认保存后点「标注完成」。训练需另有明确指令，也可在同一条请求中预先指定模型和训练参数。关闭窗口或超时不会自动启动。分割需要工程内已关联的掩膜文件夹。
+
+For project annotation ask Codex to open a specific image and wait. Save and choose Finish labels. Training is a separate explicitly authorized action. Closing the editor or a timeout never starts training. Check system capabilities for annotation queue and annotation handoff support.
