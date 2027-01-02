@@ -38,8 +38,18 @@
 <div class="lead"><h2 data-z="在原始分辨率下核对地貌">Mapping at native resolution.</h2>
 <p data-z="在行星底图上圈定研究区，按原始分辨率查看影像。用手工标注训练模型，批量处理图幅，再回到原图修正错检和漏检。">Select a study area on the map. Inspect it at native resolution, train a model on your annotations, then check each detection against the original image.</p></div>
 <div class="tabs" role="group" aria-label="Workbench">
-<button aria-pressed="true" data-z="手工标注">Annotate</button><button aria-pressed="false" data-z="模型训练">Train</button><button aria-pressed="false" data-z="批量推理">Detect</button><button aria-pressed="false" data-z="成果复核">Review</button></div>
-<button id="screen" aria-label="Enlarge"><img id="preview" src="assets/tutorial-annotation.webp" alt="Mars mesa annotation" loading="lazy"><span>＋</span></button>
+<button aria-pressed="true" data-z="手工标注">Annotate</button><button aria-pressed="false" data-z="模型训练">Train</button><button aria-pressed="false" data-z="批量推理">Predict</button><button aria-pressed="false" data-z="成果复核">Review</button></div>
+<div id="screen">
+<video id="preview" playsinline muted loop preload="none" aria-describedby="description"></video>
+<div class="player">
+<button id="play" type="button"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z"/></svg></button>
+<span id="cue"></span>
+<input id="seek" type="range" min="0" max="10" value="0" step="0.01">
+<span id="stamp">0:00 / 0:10</span>
+<button id="expand" type="button"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
+</div>
+<a id="fallback" hidden></a>
+</div>
 <div class="caption"><p id="description" aria-live="polite"></p><a href="manual/guide-en.html#label-home" data-lesson><span data-z="阅读本节教程">Read the guide</span> <svg><use href="#arrow"/></svg></a></div>
 <details id="about"><summary data-z="ECHO 在火星影像上的分割表现">ECHO on Mars imagery</summary>
 <div id="comparison"><div><strong>74.60%</strong><p data-z="ECHO 在 7 项火星光学影像分割任务上的平均 Dice。数据来自实验室内部对照，不能代表其他地区或数据集的精度。">Mean Dice across seven Mars optical segmentation tasks in our internal comparison. Results may differ on other regions and datasets.</p><a href="manual/en.html#chapter-04" data-manual data-z="查看评估方法 ↗">Evaluation method ↗</a></div><table><thead><tr><th data-z="模型">Model</th><th data-z="平均 Dice">Mean Dice</th></tr></thead><tbody></tbody></table></div></details>
@@ -120,4 +130,4 @@
 <div class="endlinks"><a href="credits.html" data-z="影像来源">Credits</a><a href="https://github.com/Baozi-Pei/Orbis">GitHub ↗</a>
 <a class="up" href="#top"><span data-z="返回顶部">Back to top</span><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
 </div></footer>
-<dialog><button aria-label="Close">×</button><img alt=""></dialog></body></html>
+</body></html>

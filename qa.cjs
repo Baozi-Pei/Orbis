@@ -4,8 +4,17 @@ const http=require('node:http'),path=require('node:path'),fs=require('node:fs'),
 const server=http.createServer((req,res)=>{
  const file=path.resolve('.'+decodeURI(new URL(req.url,'http://localhost').pathname));
  if(!file.startsWith(process.cwd()+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile()){res.writeHead(404);return res.end()}
- const types={'.html':'text/html;charset=utf-8','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png'};
- res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
+ const types={'.mp4':'video/mp4','.html':'text/html;charset=utf-8','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png'};
+ res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');if(file.endsWith('.mp4')){
+  const size=fs.statSync(file).size;
+  res.setHeader('Accept-Ranges','bytes');
+  if(req.headers.range){
+   const start=Number(req.headers.range.split('=')[1].split('-')[0]);
+   res.writeHead(206,{'Content-Range':'bytes '+start+'-'+(size-1)+'/'+size,'Content-Length':size-start});
+   return fs.createReadStream(file,{start}).pipe(res);
+  }
+ }
+ fs.createReadStream(file).pipe(res);
 });
 async function run(){
  const browser=await chromium.launch({headless:true,executablePath:process.env.POF_BROWSER_PATH||undefined});
@@ -36,12 +45,26 @@ async function run(){
    assert.equal(before===after,reduce);
    if(width<780){await p.locator('#toggle').click();assert.ok(await p.locator('nav').isVisible());await p.keyboard.press('Escape')}
    await p.locator('#language').click();
+   if(reduce)assert.ok(await p.locator('#preview').evaluate(v=>v.paused));
    for(const tab of await p.locator('.tabs button').all()){
-    await tab.click();await p.locator('#preview').evaluate(el=>el.decode());
+    const alreadySelected=await tab.getAttribute('aria-pressed')==='true';
+    await tab.click();
+    const movie=p.locator('#preview');
+    assert.ok((await movie.getAttribute('src')).endsWith(lang==='en'?'-zh.mp4':'-en.mp4'));
+    await movie.evaluate(v=>v.scrollIntoView({behavior:'instant',block:'center'}));
+    if(reduce && !alreadySelected){assert.ok(await movie.evaluate(v=>v.paused));await p.locator('#play').click()}
+    await p.waitForFunction(()=>{const v=document.querySelector('#preview');return v.readyState>=2&&!v.paused&&v.currentTime>0&&v.duration===10},null,{timeout:6000});
+    await p.locator('#play').click();
+    assert.ok(await movie.evaluate(v=>v.paused));
+    await p.locator('#seek').evaluate(s=>{s.value=7.6;s.dispatchEvent(new Event('input'))});
+    await p.waitForFunction(()=>Math.abs(document.querySelector('#preview').currentTime-7.6)<.1);
+    await p.locator('#play').click();
    }
    await p.locator('#screen').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}));
    if(!reduce)await p.waitForFunction(()=>document.querySelector('#screen').style.getPropertyValue('--scale')==='1.0000',null,{timeout:4000});
-   await p.locator('#screen').click();assert.ok(await p.locator('dialog').isVisible());await p.keyboard.press('Escape');
+   await p.locator('#expand').click();
+   await p.waitForFunction(()=>document.fullscreenElement?.id==='screen',null,{timeout:2500});
+   await p.evaluate(()=>document.exitFullscreen());
    for(const i of [0,1,2]){
     await p.locator('.views button').nth(i).click();
     const active=p.locator('.mesh img[aria-hidden=false]');

@@ -1,6 +1,6 @@
 import { discoverRelease } from './release.mjs';
 const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const header=one('header'), toggle=one('#toggle'), lang=one('#language'), preview=one('#preview'), dialog=one('dialog');
+const header=one('header'), toggle=one('#toggle'), lang=one('#language'), preview=one('#preview');
 const pick=(en,cn)=>zh?cn:en;
 let zh=navigator.language.startsWith('zh'), index=0;
 try{const saved=localStorage.getItem('pof-site-language');if(saved)zh=saved==='zh'}catch{}
@@ -8,10 +8,14 @@ const explicit=new URLSearchParams(location.search).get('lang');
 if(['en','zh'].includes(explicit))zh=explicit==='zh';
 const translations=all('[data-z]').map(el=>[el,el.textContent]);
 const views=[
- ['tutorial-annotation.webp',null,'Trace the edge of a mesa and save the outline as a training mask. Tutorial image.','沿台地边缘勾画轮廓，保存为训练掩膜。图为教程示例。','annotation'],
- ['training.webp',null,'Compare predictions with reference labels during training. Earlier interface.','训练时对照人工标注与预测边界，检查模型漏掉的位置。图为早期界面。','training'],
- ['orbis-detection-en.png','orbis-detection.png','Review the image queue and examine the detected craters. Example project.','按图幅查看批量推理进度，检查撞击坑的位置。图为演示工程。','inference'],
- ['orbis-review-en.png','orbis-review.png','Check the outline against the source image before accepting a result. Example project.','回到原图核对轮廓，再决定是否保留这条结果。图为演示工程。','inference']
+ ['annotate','label-home','Trace the rim of a Martian mesa, adjust a vertex and save the mask.','沿火星台地边缘勾画，调整顶点后保存掩膜。',
+  [[0,'Trace the rim','沿边缘勾画'],[5.3,'Adjust a vertex','微调顶点'],[7.45,'Save the mask','保存掩膜']]],
+ ['train','train','ECHO training replay. Green shows the reference outline and red shows the prediction.','ECHO 训练记录回放。绿色为人工标注，红色为模型预测。',
+  [[0,'Track training loss','观察损失变化'],[3.2,'Compare the outlines','对照预测与标注'],[6.65,'Check peak validation Dice','回看验证集最高 Dice']]],
+ ['predict','predict','Batch inference example with three CTX scenes. Red outlines show candidate mesas.','批量推理示例。依次处理三幅 CTX 影像，红线标出候选台地。',
+  [[0,'Start the batch','开始批量推理'],[1.25,'Inspect the outlines','检查台地轮廓'],[4.1,'Track the queue','查看队列进度'],[8.2,'Open the results','查看结果']]],
+ ['review','predict','Review example. Check the candidate against the original image before accepting it.','成果复核示例。对照原图核实台地边界，确认后查看下一个目标。',
+  [[0,'Inspect the candidate','查看候选目标'],[1.9,'Check the source image','隐藏轮廓看原图'],[4.25,'Check the outline','核对轮廓'],[6.1,'Accept the candidate','确认目标'],[7.1,'Inspect the next one','检查下一个目标']]]
 ];
 const tools=[
  ['crater','Crater','撞击坑分析','Detect craters, assess preservation and measure diameters.','检测圆形撞击坑，评估保存程度，统计坑径分布。','261 MB'],
@@ -21,15 +25,67 @@ const tools=[
 ];
 const benchmark=[['ECHO','74.60'],['SegFormer-B5','72.68'],['U-Net (R50)','69.06'],['U-Net++ (R50)','68.97'],['HRNet-W48 + OCR','68.31'],['DeepLabV3+ (R101)','67.64'],['MOMO (ViT-S/16)','66.16'],['DINOv3 (ViT-S/16)','64.14']];
 one('tbody').innerHTML=benchmark.map(([model,v])=>'<tr><td>'+model+'</td><td>'+v+'%</td></tr>').join('');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const screenBox=one('#screen'),play=one('#play'),seek=one('#seek'),expand=one('#expand'),fallback=one('#fallback');
+let inView=!('IntersectionObserver' in window),paused=reduced.matches,selected='';
+function updateControls(){
+ const t=preview.currentTime||0;
+ const cue=views[index][4].filter(([at])=>at<=t).pop();
+ one('#cue').textContent=pick(cue[1],cue[2]);
+ seek.value=t;
+ seek.style.setProperty('--played',Math.min(100,t*10)+'%');
+ one('#stamp').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:10';
+ const stopped=preview.paused;
+ play.ariaLabel=stopped?pick('Play','播放'):pick('Pause','暂停');
+ play.querySelector('path').setAttribute('d',stopped?'M6 4 20 12 6 20Z':'M6 5H9V19H6Z M15 5H18V19H15Z');
+ expand.ariaLabel=document.fullscreenElement?pick('Exit fullscreen','退出全屏'):pick('Fullscreen','全屏');
+}
+function playback(){
+ if(!paused && !document.hidden && (inView||document.fullscreenElement===screenBox)){
+  preview.play().catch(()=>updateControls());
+ }else preview.pause();
+}
 function show(i){
- index=i;const [file,cn,enText,cnText]=views[i];
+ index=i;
+ const [name,chapter,enText,cnText]=views[i];
+ const base='assets/workbench/'+name+'-'+pick('en','zh');
  all('.tabs button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
- preview.src='assets/'+(zh&&cn||file);
- if(document.readyState==='complete'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  preview.decode().then(()=>preview.animate([{opacity:.55,transform:'scale(1.012)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'})).catch(()=>{});
+ preview.ariaLabel=one('#description').textContent=pick(enText,cnText);
+ one('[data-lesson]').href='manual/guide-'+pick('en','zh')+'.html#'+chapter;
+ seek.ariaLabel=pick('Video position in seconds','视频进度（秒）');
+ fallback.textContent=pick('Open the MP4 file','打开 MP4 视频');
+ if(selected!==base){
+  selected=base;
+  preview.pause();
+  preview.poster=base+'.jpg';
+  fallback.hidden=true;
+  fallback.href=preview.src=base+'.mp4';
+  preview.load();
  }
- preview.alt=one('#description').textContent=pick(enText,cnText);
- one('[data-lesson]').href='manual/guide-'+pick('en','zh')+'.html#'+['label-home','train','predict','predict'][i];
+ updateControls();playback();
+}
+preview.muted=true;
+play.onclick=preview.onclick=()=>{paused=!preview.paused;if(!paused)inView=true;playback()};
+for(const event of ['play','pause','timeupdate','loadedmetadata','seeked'])preview.addEventListener(event,updateControls);
+preview.onerror=()=>{fallback.hidden=false};
+seek.oninput=()=>{preview.currentTime=Number(seek.value);updateControls()};
+expand.onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(screenBox.requestFullscreen)await screenBox.requestFullscreen();
+  else if(preview.webkitEnterFullscreen)preview.webkitEnterFullscreen();
+  else window.open(preview.src,'_blank','noopener');
+ }catch{fallback.hidden=false}
+};
+document.addEventListener('fullscreenchange',updateControls);
+document.addEventListener('visibilitychange',playback);
+reduced.addEventListener('change',()=>{paused=reduced.matches;playback()});
+if('IntersectionObserver' in window){
+ const watch=new IntersectionObserver(entries=>{
+  inView=entries[entries.length-1].intersectionRatio>=.25;
+  playback();
+ },{threshold:[0,.25]});
+ watch.observe(screenBox);
 }
 const surfaces=[
  ['HRSC/MOLA · 200 m grid · 3× vertical exaggeration','HRSC/MOLA · 200 米格网 · 垂直夸张 3 倍'],
@@ -85,7 +141,7 @@ function render(){
  for(const [el,en] of translations)el.textContent=pick(en,el.dataset.z);
  one('.skill-links .guide').href=pick('https://github.com/Baozi-Pei/Orbis/blob/main/skills/README.en.md','https://github.com/Baozi-Pei/Orbis/tree/main/skills');
  all('[data-manual]').forEach(el=>el.href='manual/'+(el.hash?pick('en.html','index.html'):pick('guide-en.html','guide-zh.html'))+el.hash);
- toggle.ariaLabel=pick('Menu','菜单'); one('#screen').ariaLabel=pick('Enlarge preview','放大预览'); one('dialog button').ariaLabel=pick('Close','关闭');
+ toggle.ariaLabel=pick('Menu','菜单'); one('.tabs').ariaLabel=pick('Workbench videos','工作台视频');
  one('#files').innerHTML=tools.map(([key,en,cn,desc,detail,size])=>'<a class="file" href="https://github.com/Baozi-Pei/Orbis/releases/download/extensions-0.4.10/orbis-'+key+'-0.4.10.zip"><div><strong>'+pick(en,cn)+'</strong><small>'+pick(desc,detail)+'</small></div><span class="bytes">'+size+'</span><svg aria-hidden="true"><use href="#down"/></svg></a>').join('');
  one('.views').ariaLabel=pick('Terrain layers','地形图层');
  station.ariaLabel=pick('Profile position','剖面位置');
@@ -95,9 +151,11 @@ function render(){
 }
 render();
 lang.onclick=()=>{zh=!zh;try{localStorage.setItem('pof-site-language',pick('en','zh'))}catch{}render()};
-all('.tabs button').forEach((el,i)=>el.onclick=()=>show(i));
-one('#screen').onclick=()=>{one('dialog img').src=preview.src;one('dialog img').alt=preview.alt;dialog.showModal()};
-dialog.onclick=()=>dialog.close();
+all('.tabs button').forEach((el,i)=>el.onclick=()=>{
+ if(i===index){preview.currentTime=0;paused=false;playback();return}
+ paused=reduced.matches;
+ show(i);
+});
 function menu(state){header.classList.toggle('open',state);toggle.setAttribute('aria-expanded',String(state))}
 toggle.onclick=()=>menu(!header.classList.contains('open'));
 header.querySelectorAll('a').forEach(a=>a.onclick=()=>menu(false));
@@ -108,7 +166,7 @@ one('.prompt').onclick=async()=>{
  catch{const range=document.createRange();range.selectNodeContents(one('#copy'));getSelection().removeAllRanges();getSelection().addRange(range);note.textContent=pick('Select Copy','请复制选中文字')}
  setTimeout(()=>note.textContent=pick('Copy research prompt',note.dataset.z),2400);
 };
-const motion=matchMedia('(prefers-reduced-motion: reduce)'),hero=one('#top'),globe=one('.vista');
+const motion=reduced,hero=one('#top'),globe=one('.vista');
 const workbench=one('#workbench'),panel=one('#screen');
 const precise=matchMedia('(hover:hover) and (pointer:fine)');
 let frame=0, targetX=0,targetY=0, x=0, y=0;
